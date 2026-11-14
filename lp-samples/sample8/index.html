@@ -395,6 +395,7 @@ h1,h2,h3{text-wrap:balance}
 h1,h2,h3,p,li,dt,dd,summary{word-break:auto-phrase}
 @media (min-width:768px){.faq_text,.callout p,.fine,.list-disc li{word-break:normal}}
 .nw{white-space:nowrap}
+@supports not (word-break:auto-phrase){.nwp{white-space:nowrap}}
 a[href^="tel:"]{white-space:nowrap}
 @media(max-width:359px){.header-inner{gap:6px;padding:0 6px 0 12px}.header-logo b{font-size:15px}}
 </style>
@@ -422,15 +423,15 @@ a[href^="tel:"]{white-space:nowrap}
 <section class="mv">
   <div class="pic"><img src="img/hero.jpg" alt="付箋と資料を広げた机でノートパソコンに向かう女性" fetchpriority="high"></div>
   <div class="mv-inner">
-    <p class="catch">検針票<span class="nw">12か月</span>分から、<br class="pcnone"><span class="nw">切り替え</span>後の電気代を月ごとに試算します</p>
+    <p class="catch">検針票<span class="nw">12か月</span>分から、<br class="pcnone"><span class="nw">切り替え</span>後の電気代を<span class="nwp">月ごとに</span>試算します</p>
     <h1>法人・高圧の<br><span class="text-line">電気代の無料診断</span></h1>
-    <p class="lead">東京・中部・関西<span class="nw">エリア</span>の高圧・特別高圧に対応し、検針票のご送付から<span class="nw">10営業日</span>以内に、電力会社ごとの比較表をお届けします。<br class="smanone">年間では電気代が下がる場合でも、月によっては<span class="nw">切り替え</span>前より上がることがあるため、上がる月とその金額も比較表でお知らせします。</p>
+    <p class="lead">東京・中部・関西<span class="nw">エリア</span>の高圧・特別高圧に<span class="nwp">対応し、</span><span class="nwp">検針票の</span>ご送付から<span class="nwp"><span class="nw">10営業日</span>以内に、</span><span class="nwp">電力会社ごとの</span><span class="nwp">比較表を</span>お届けします。<br class="smanone"><span class="nwp">年間では</span><span class="nwp">電気代が</span><span class="nwp">下がる場合でも、</span><span class="nwp">月によっては</span><span class="nwp"><span class="nw">切り替え</span>前より</span><span class="nwp">上がることがあるため、</span><span class="nwp">上がる</span><span class="nwp">月と</span><span class="nwp">その金額も</span><span class="nwp">比較表で</span><span class="nwp">お知らせします。</span></p>
     <ul class="mv-rewards">
       <li><p>診断実績<b>312<small>社※</small></b></p></li>
       <li><p>削減見込みのあった企業の割合<b>78<small>%※</small></b></p></li>
       <li><p>年間削減額の中央値<b>41<small>万円※</small></b></p></li>
     </ul>
-    <p class="mv-notice">※いずれも<span class="nw">2024年1月</span>〜<span class="nw">2026年6月</span>に当社が診断した<span class="nw">312社</span>の試算結果に基づく数値で、<span class="nw">切り替え</span>後の<span class="nw">実績ではありません。</span>年間削減額の中央値は、削減見込みのあった企業のみを対象に算出しています。なお、現在のご契約を<span class="nw">続けるほうが</span>安いこともあります。</p>
+    <p class="mv-notice">※いずれも<span class="nw">2024年1月</span>〜<span class="nw">2026年6月</span>に当社が診断した<span class="nw">312社</span>の<span class="nwp">試算結果に基づく</span>数値で、<span class="nw">切り替え</span>後の<span class="nw">実績ではありません。</span><span class="nwp">年間削減額の</span>中央値は、<span class="nwp">削減見込みの</span>あった<span class="nwp">企業のみを</span><span class="nwp">対象に</span><span class="nwp">算出しています。</span><span class="nwp">なお、</span><span class="nwp">現在の</span><span class="nwp">ご契約を</span><span class="nw">続けるほうが</span><span class="nwp">安いこともあります。</span></p>
   </div>
   <form class="mv-form" id="form-mv">
     <p class="mv-form-title">電気代の無料診断<span class="nw">フォーム</span><span><b>6〜10社</b>を比較</span></p>
@@ -451,11 +452,11 @@ a[href^="tel:"]{white-space:nowrap}
         <div class="formKv-item"><label class="formKv-label" for="mv-mail">メールアドレス<span class="required-label">必須</span></label>
           <input id="mv-mail" type="email" autocomplete="email" placeholder="sample@example.com" required></div>
         <fieldset class="formKv-item"><legend class="formKv-label">契約種別<span class="required-label">必須</span></legend>
-          <div class="formKv-radio"><label><input type="radio" name="mv-kind" checked>高圧</label><label><input type="radio" name="mv-kind">特別高圧</label><label><input type="radio" name="mv-kind">わからない</label></div><p class="formKv-hint">高圧かどうかは、検針票の上部の「契約種別」や「契約電力」の欄で確認できます。</p></fieldset>
+          <div class="formKv-radio"><label><input type="radio" name="mv-kind" checked>高圧</label><label><input type="radio" name="mv-kind">特別高圧</label><label><input type="radio" name="mv-kind">わからない</label></div><p class="formKv-hint">高圧かどうかは、検針票の上部の<span class="nwp">「契約種別」や</span>「契約電力」の欄で確認できます。</p></fieldset>
       </div>
       <p class="mv-form-policy"><a href="#privacy">個人情報の取り扱い</a>に同意の上、送信してください。</p>
       <div class="formKv-btn"><button class="button" type="submit"><span class="formKv-btnLabel"><b>無料</b></span>診断を申し込む</button></div>
-      <p class="mv-form-policy">お申し込みの翌営業日中に、担当者が検針票の送り方を<span class="nw">メール</span>でご案内します。<br>この<span class="nw">フォーム</span>は見本のため、送信しても届きません。</p>
+      <p class="mv-form-policy">お申し込みの翌営業日中に、担当者が<span class="nwp">検針票の</span>送り方を<span class="nw">メール</span>でご案内します。<br>この<span class="nw">フォーム</span>は見本のため、<span class="nwp">送信しても</span>届きません。</p>
     </div>
   </form>
 </section>
@@ -463,11 +464,11 @@ a[href^="tel:"]{white-space:nowrap}
 <section class="topPage-about" id="about">
   <div class="section-container">
     <h2 class="title-base"><i class="fa-solid fa-bolt" aria-hidden="true"></i>雲雀谷エネルギー診断とは？</h2>
-    <p class="topPage-about-sentence">過去の検針票をもとに、法人の高圧・特別高圧の電気代を診断する会社です。<span class="nw">切り替え</span>た場合に月々の電気代がどう変わるかを電力会社ごとに比較表でお示ししますので、使用状況に合った電力会社をお選びいただけます。</p>
-    <p class="topPage-about-subTitle wow fadeInUp">料金体系は電力会社ごとに異なるため、<br class="pcnone">当社が同じ条件で各社の電気代を試算し、比較します。</p>
+    <p class="topPage-about-sentence">過去の検針票をもとに、法人の高圧・<span class="nwp">特別高圧の</span>電気代を診断する<span class="nwp">会社です。</span><span class="nwp"><span class="nw">切り替え</span>た場合に</span>月々の電気代が<span class="nwp">どう</span>変わるかを<span class="nwp">電力会社ごとに</span><span class="nwp">比較表で</span>お示ししますので、<span class="nwp">使用状況に</span><span class="nwp">合った</span>電力会社をお選びいただけます。</p>
+    <p class="topPage-about-subTitle wow fadeInUp">料金体系は電力会社ごとに異なるため、<br class="pcnone">当社が同じ条件で各社の電気代を<span class="nwp">試算し、</span>比較します。</p>
     <div class="topPage-about-mainContent">
       <div class="topPage-about-mainImg is-left wow fadeInUp">
-        <h3>貴社で各社に問い合わせる場合</h3>
+        <h3>貴社で各社に<span class="nwp">問い合わせる場合</span></h3>
         <div class="step-block" role="img" aria-label="貴社が3社の電力会社へ1社ずつ問い合わせる図">
           <div class="step-block__cont">
             <p class="step-block__cont__item"><i class="fa-solid fa-building" aria-hidden="true"></i>貴社</p>
@@ -479,7 +480,7 @@ a[href^="tel:"]{white-space:nowrap}
           </div>
           <p>各社に問い合わせ</p>
         </div>
-        <p>各社から届く見積書は書式が<span class="nw">バラバラ</span>で、比べられるのは年間の総額だけになりがちです。これでは、電気代が上がる月が<span class="nw">あるかどうかまでは</span>分かりません。</p>
+        <p>各社から届く見積書は書式が<span class="nwp"><span class="nw">バラバラ</span>で、</span><span class="nwp">比べられるのは</span>年間の総額だけに<span class="nwp">なりがちです。</span>これでは、<span class="nwp">電気代が</span>上がる月が<span class="nw">あるかどうかまでは</span>分かりません。</p>
       </div>
       <div class="topPage-about-mainImg is-right wow fadeInUp">
         <h3>当社の無料診断の場合</h3>
@@ -492,7 +493,7 @@ a[href^="tel:"]{white-space:nowrap}
             <ul class="step-block__cont__item"><li>A社</li><li>B社</li><li>C社</li><li><small>など<span class="nw">6〜10社</span></small></li></ul>
           </div>
         </div>
-        <p>当社が<span class="nw">6〜10社</span>の料金<span class="nw">プラン</span>で電気代を試算し、年間の総額と、現在のご契約との月ごとの差額を比較表にまとめてお届けします。</p>
+        <p>当社が<span class="nw">6〜10社</span>の料金<span class="nw">プラン</span>で<span class="nwp">電気代を</span><span class="nwp">試算し、</span><span class="nwp">年間の</span>総額と、<span class="nwp">現在の</span><span class="nwp">ご契約との</span><span class="nwp">月ごとの</span>差額を<span class="nwp">比較表に</span>まとめてお届けします。</p>
       </div>
     </div>
   </div>
@@ -504,8 +505,8 @@ a[href^="tel:"]{white-space:nowrap}
     <div class="topPage-reason-contents wow fadeInUp">
       <div>
         <p class="topPage-reason-contents-titlePoints">Point<b>01</b></p>
-        <h3 class="topPage-reason-contents-title">切り替え前後の差額を月ごとに試算</h3>
-        <p>年間の電気代は下がっても、燃料費調整の影響で、<span class="nw">切り替え</span>前より上がる月が<span class="nw">出ることがあります。</span>比較表には<span class="nw">12か月</span>分の差額を電力会社ごとに記載しますので、<span class="nw">どの月に</span>いくら上がるのかが<span class="nw">切り替え</span>る前に分かり、月々の予算も立てやすくなります。製造業の例の月ごとの差額は、<span class="nw">「<a class="nw" href="#simulation">試算の内訳</a>」で</span>ご覧いただけます。</p>
+        <h3 class="topPage-reason-contents-title">切り替え前後の<span class="nwp">差額を</span>月ごとに試算</h3>
+        <p>年間の電気代は下がっても、<span class="nwp">燃料費調整の</span><span class="nwp">影響で、</span><span class="nwp"><span class="nw">切り替え</span>前より</span>上がる月が<span class="nw">出ることがあります。</span>比較表には<span class="nwp"><span class="nw">12か月</span>分の</span><span class="nwp">差額を</span><span class="nwp">電力会社ごとに</span><span class="nwp">記載しますので、</span><span class="nw">どの月に</span><span class="nwp">いくら上がるのかが</span><span class="nwp"><span class="nw">切り替え</span>る</span>前に分かり、月々の予算も<span class="nwp">立てやすくなります。</span><span class="nwp">製造業の</span>例の月ごとの<span class="nwp">差額は、</span><span class="nw">「<a class="nw" href="#simulation">試算の内訳</a>」で</span>ご覧いただけます。</p>
       </div>
       <figure><img src="img/explain.jpg" alt="赤ペンで印を付けた数字の表を指さす2人の手元" loading="lazy"></figure>
     </div>
@@ -513,7 +514,7 @@ a[href^="tel:"]{white-space:nowrap}
       <div>
         <p class="topPage-reason-contents-titlePoints">Point<b>02</b></p>
         <h3 class="topPage-reason-contents-title">当社の手数料率も公開</h3>
-        <p>当社は<span class="nw">切り替え</span>先の電力会社から手数料を受け取る仕組みのため、貴社のご負担はありません。「手数料の高い会社を<span class="nw">勧められるのでは」と</span>ご心配な方は、比較表に掲載する各社の手数料率をご確認いただけます。電力会社の並び順も、手数料率ではなく年間の削減額が大きい順にしています。手数料率と上限額は<span class="nw">「<a class="nw" href="#fee">手数料について</a>」に</span>記載しています。</p>
+        <p>当社は<span class="nw">切り替え</span>先の電力会社から<span class="nwp">手数料を</span><span class="nwp">受け取る</span><span class="nwp">仕組みのため、</span><span class="nwp">貴社の</span><span class="nwp">ご負担は</span><span class="nwp">ありません。</span><span class="nwp">「手数料の</span>高い<span class="nwp">会社を</span><span class="nw">勧められるのでは」と</span><span class="nwp">ご心配な</span><span class="nwp">方は、</span><span class="nwp">比較表に</span>掲載する<span class="nwp">各社の</span><span class="nwp">手数料率を</span><span class="nwp">ご確認いただけます。</span>電力会社の<span class="nwp">並び順も、</span><span class="nwp">手数料率ではなく</span><span class="nwp">年間の</span><span class="nwp">削減額が</span><span class="nwp">大きい</span><span class="nwp">順にしています。</span><span class="nwp">手数料率と</span><span class="nwp">上限額は</span><span class="nw">「<a class="nw" href="#fee">手数料について</a>」に</span>記載しています。</p>
       </div>
       <figure><img src="img/sheet.jpg" alt="数字の並ぶ表をペンで指す手元と電卓" loading="lazy"></figure>
     </div>
@@ -521,7 +522,7 @@ a[href^="tel:"]{white-space:nowrap}
       <div>
         <p class="topPage-reason-contents-titlePoints">Point<b>03</b></p>
         <h3 class="topPage-reason-contents-title"><span class="nw">デマンド</span>対策の効果も試算</h3>
-        <p>契約電力<span class="nw">500kW</span>未満の高圧なら、電力会社を<span class="nw">切り替え</span>なくても、使用電力の<span class="nw">ピーク</span>を抑えるだけで基本料金は下がります。契約電力はその月を含む<span class="nw">過去12か月の</span>最大<span class="nw">デマンド</span>（<span class="nw">30分</span>ごとの平均使用電力の最大値）で<span class="nw">決まるためです。</span>比較表で、<span class="nw">切り替え</span>た場合と<span class="nw">デマンド</span>を抑えた場合の金額を見比べて、<span class="nw">切り替え</span>だけにするか、<span class="nw">デマンド</span>対策も行うかをお決めいただけます。</p>
+        <p>契約電力<span class="nw">500kW</span>未満の高圧なら、<span class="nwp">電力会社を</span><span class="nwp"><span class="nw">切り替え</span>なくても、</span><span class="nwp">使用電力の</span><span class="nwp"><span class="nw">ピーク</span>を</span><span class="nwp">抑えるだけで</span>基本料金は<span class="nwp">下がります。</span><span class="nwp">契約電力は</span><span class="nwp">その月を</span>含む<span class="nw">過去12か月の</span><span class="nwp">最大<span class="nw">デマンド</span></span><span class="nwp">（<span class="nw">30分</span>ごとの</span><span class="nwp">平均使用電力の</span><span class="nwp">最大値）で</span><span class="nw">決まるためです。</span><span class="nwp">比較表で、</span><span class="nwp"><span class="nw">切り替え</span>た場合と</span><span class="nwp"><span class="nw">デマンド</span>を</span><span class="nwp">抑えた場合の</span><span class="nwp">金額を</span><span class="nwp">見比べて、</span><span class="nwp"><span class="nw">切り替え</span>だけにするか、</span><span class="nwp"><span class="nw">デマンド</span>対策も</span><span class="nwp">行うかを</span><span class="nwp">お決めいただけます。</span></p>
       </div>
       <figure><img src="img/meter.jpg" alt="棚の下に並べたデジタルの周波数計・電圧計・電流計" loading="lazy"></figure>
     </div>
@@ -576,18 +577,18 @@ a[href^="tel:"]{white-space:nowrap}
           <div class="topPage-case-contents-info-compare"><div class="topPage-case-contents-info-compare-before"><span class="topPage-case-contents-info-compare-label"><span class="nw">切り替え</span>前の<br>年間電気代</span><b>3,668.7</b>万円</div><div class="topPage-case-contents-info-compare-after"><span class="topPage-case-contents-info-compare-label"><span class="nw">切り替え</span>後の<br>年間電気代</span><b>3,572.2</b>万円</div></div><p>年間使用量 <span class="nw">約127万kWh</span></p></div>
       </li>
     </ul>
-    <p class="text-grey">掲載した6例はいずれも、削減見込みのあった企業の<span class="nw">試算をもとに</span>当社が一般化した<span class="nw">モデルケース</span>です。金額は税込で、<span class="nw">2026年8月</span>時点の各社の<span class="nw">単価に基づいて</span>試算しています。再エネ賦課金の単価や燃料価格は、今後変わる可能性があります。試算の金額を<span class="nw">保証するものでは</span>ありません。</p>
+    <p class="text-grey">掲載した6例はいずれも、削減見込みのあった<span class="nwp">企業の</span><span class="nw">試算をもとに</span>当社が一般化した<span class="nw">モデルケース</span>です。金額は<span class="nwp">税込で、</span><span class="nw">2026年8月</span>時点の各社の<span class="nw">単価に基づいて</span><span class="nwp">試算しています。</span>再エネ賦課金の単価や<span class="nwp">燃料価格は、</span>今後<span class="nwp">変わる</span><span class="nwp">可能性が</span><span class="nwp">あります。</span><span class="nwp">試算の</span><span class="nwp">金額を</span><span class="nwp"><span class="nw">保証するものでは</span>ありません。</span></p>
   </div>
 </section>
 
 <section class="p-index-simulation__section" id="simulation">
   <div class="section-container">
     <h2 class="title-base"><i class="fa-solid fa-bolt" aria-hidden="true"></i>試算の内訳</h2>
-    <p class="ttl-h3">製造業の例（契約電力<span class="nw">180kW</span>の工場）では、<span class="nw">切り替え</span>ると年間の電気代が<span class="nw">74.0万円</span>下がりますが、<span class="nw">7月・8月・1月</span>の<span class="nw">3か月</span>は<span class="nw">切り替え</span>前より上がります<span class="nw">（金額はすべて税込）</span>。</p>
+    <p class="ttl-h3">製造業の例（契約電力<span class="nw">180kW</span>の<span class="nwp">工場）では、</span><span class="nw">切り替え</span>ると年間の電気代が<span class="nw">74.0万円</span>下がりますが、<span class="nw">7月・8月・1月</span>の<span class="nw">3か月</span>は<span class="nwp"><span class="nw">切り替え</span>前より</span><span class="nwp">上がります</span><span class="nw">（金額はすべて税込）</span>。</p>
     <div class="callout-wrap">
       <div class="lineGraphArea wow fadeInUp">
         <h3 class="lineGraphTtl">月ごとの差額</h3>
-        <p class="text-grey">下の比較表のA社に<span class="nw">切り替え</span>た場合の、現在のご契約との差額です。</p>
+        <p class="text-grey">下の比較表のA社に<span class="nw">切り替え</span>た場合の、<span class="nwp">現在の</span>ご契約との差額です。</p>
         <div class="graphWrap" role="img" aria-label="切り替え後の月ごとの差額を示す棒グラフ。9か月は下がり、7月・8月・1月は上がる。年間では74.0万円下がる">
           <ul class="lineGraphItems">
             <li class="graphItem is-left"><span class="graphTtl">4月</span><div class="chartWrap"><div class="chart" style="width:30%"></div><div class="numArea"><p class="count">−7.2</p></div></div></li>
@@ -628,7 +629,7 @@ a[href^="tel:"]{white-space:nowrap}
       </div>
       <div class="parts wow fadeInUp">
         <h3>項目ごとの年間の差額</h3>
-        <p class="text-grey">年間の差額を料金の項目ごとに分けると、上がっているのは燃料費調整だけです。下の表は同じ工場の<span class="nw">2025年4月</span>から<span class="nw">2026年3月</span>までの使用量（年間<span class="nw">約70万kWh</span>）を<span class="nw">もとにした</span>試算です。</p>
+        <p class="text-grey">年間の差額を料金の項目ごとに分けると、<span class="nwp">上がっているのは</span>燃料費調整だけです。下の<span class="nwp">表は</span>同じ<span class="nwp">工場の</span><span class="nwp"><span class="nw">2025年4月</span>から</span><span class="nwp"><span class="nw">2026年3月</span>までの</span><span class="nwp">使用量</span><span class="nwp">（年間<span class="nw">約70万kWh</span>）を</span><span class="nwp"><span class="nw">もとにした</span>試算です。</span></p>
         <div>
           <table class="tablenum smanone">
             <thead><tr><th scope="col">項目</th><th scope="col">切り替え前</th><th scope="col">切り替え後</th><th scope="col">差</th></tr></thead>
@@ -653,17 +654,17 @@ a[href^="tel:"]{white-space:nowrap}
           </table>
         </div>
         <ul class="list-disc">
-          <li>基本料金：契約電力は<span class="nw">180kW</span>のままで、<span class="nw">1kW</span>あたりの単価（月額）が<span class="nw">1,640円</span>から<span class="nw">1,440円</span>に下がります</li>
+          <li>基本料金：契約電力は<span class="nw">180kW</span>のままで、<span class="nwp"><span class="nw">1kW</span>あたりの</span>単価（月額）が<span class="nwp"><span class="nw">1,640円</span>から</span><span class="nw">1,440円</span>に下がります</li>
           <li>電力量料金：使用量は同じで、<span class="nw">1kWh</span>あたりの平均単価が<span class="nw">約20.0円</span>から<span class="nw">約19.0円</span>に下がります</li>
-          <li>燃料費調整：基準となる燃料価格が会社ごとに<span class="nw">違うため、</span>この例では<span class="nw">切り替え</span>後に調整額が上がります</li>
-          <li>再エネ賦課金：国が定める単価のため、<span class="nw">どの電力会社でも</span>同じです</li>
-          <li>合計：年間では<span class="nw">74.0万円</span>下がりますが、<span class="nw">7月・8月・1月</span>は燃料費調整の上がる分が基本料金と電力量料金の下がる分を上回ります</li>
+          <li>燃料費調整：基準となる燃料価格が<span class="nwp">会社ごとに</span><span class="nw">違うため、</span>この例では<span class="nwp"><span class="nw">切り替え</span>後に</span><span class="nwp">調整額が</span>上がります</li>
+          <li>再エネ賦課金：国が定める<span class="nwp">単価のため、</span><span class="nw">どの電力会社でも</span>同じです</li>
+          <li>合計：年間では<span class="nw">74.0万円</span>下がりますが、<span class="nwp"><span class="nw">7月・8月・1月</span>は</span>燃料費調整の上がる分が<span class="nwp">基本料金と</span><span class="nwp">電力量料金の</span>下がる分を上回ります</li>
         </ul>
-        <p class="fine">基本料金は力率<span class="nw">85%</span>を基準に割引・割増されます。<span class="nw">この工場の</span>力率は<span class="nw">85%</span>なので、割引も割増もありません。</p>
+        <p class="fine">基本料金は力率<span class="nw">85%</span>を基準に割引・<span class="nwp">割増されます。</span><span class="nw">この工場の</span>力率は<span class="nw">85%</span>なので、<span class="nwp">割引も</span><span class="nwp">割増も</span>ありません。</p>
       </div>
       <div class="parts wow fadeInUp">
       <h3>電力会社ごとの比較表（一部）</h3>
-      <p class="text-grey">お届けする比較表から<span class="nw">4社</span>分の<span class="nw">7月・8月・1月</span>と年間の差額を抜き出し、年間の削減額が大きい順に並べました。</p>
+      <p class="text-grey">お届けする比較表から<span class="nw">4社</span>分の<span class="nwp"><span class="nw">7月・8月・1月</span>と</span>年間の<span class="nwp">差額を</span>抜き出し、年間の<span class="nwp">削減額が</span><span class="nwp">大きい</span>順に並べました。</p>
       <div>
         <table class="tablenum smanone">
           <thead><tr><th scope="col">会社</th><th scope="col">7月の差</th><th scope="col">8月の差</th><th scope="col">1月の差</th><th scope="col">年間の差</th><th scope="col">当社が受け取る<span class="nw">手数料率</span></th></tr></thead>
@@ -682,12 +683,12 @@ a[href^="tel:"]{white-space:nowrap}
             <tr><th scope="row">8月の差</th><td class="text-red">+4.1</td><td class="text-red">+3.2</td><td class="text-red">+6.0</td><td class="text-red">+1.2</td></tr>
             <tr><th scope="row">1月の差</th><td class="text-red">+1.5</td><td class="text-red">+0.8</td><td class="text-red">+2.9</td><td class="text-blue">−0.6</td></tr>
             <tr><th scope="row">年間の差</th><td class="text-blue">−74.0</td><td class="text-blue">−61.3</td><td class="text-blue">−58.7</td><td class="text-blue">−22.5</td></tr>
-            <tr><th scope="row">当社が受け取る<span class="nw">手数料率</span></th><td><span class="nw">1.5%</span></td><td><span class="nw">2.0%</span></td><td><span class="nw">1.0%</span></td><td><span class="nw">1.2%</span></td></tr>
+            <tr><th scope="row">当社が<span class="nwp">受け取る</span><span class="nw">手数料率</span></th><td><span class="nw">1.5%</span></td><td><span class="nw">2.0%</span></td><td><span class="nw">1.0%</span></td><td><span class="nw">1.2%</span></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="parts-read">年間の削減額が最も大きいのはA社です。<span class="nw">7月・8月・1月</span>の上がり幅はA社より<span class="nw">B社のほうが</span>小さく、D社はこの<span class="nw">3か月</span>のうち8月しか上がりません。年間の削減額を優先するならA社、上がる月の負担を抑えたいならB社やD社が候補になります。年間の差額と上がる月の両方を見て、<span class="nw">切り替え</span>先をお選びいただけます。</p>
-      <p class="fine">経済産業省の<span class="nw">「電力の小売営業に関する指針」</span>に沿って、比較表を作成しています。お届けする比較表では、ここに挙げた<span class="nw">4社</span>以外の<span class="nw">比較対象についても、</span><span class="nw">12か月</span>分の差額をご覧いただけます。</p>
+      <p class="parts-read">年間の削減額が最も大きいのは<span class="nwp">A社です。</span><span class="nw">7月・8月・1月</span>の上がり幅はA社より<span class="nw">B社のほうが</span><span class="nwp">小さく、</span>D社は<span class="nwp">この<span class="nw">3か月</span>のうち8月しか</span><span class="nwp">上がりません。</span><span class="nwp">年間の</span><span class="nwp">削減額を</span>優先するなら<span class="nwp">A社、</span>上がる<span class="nwp">月の</span><span class="nwp">負担を</span><span class="nwp">抑えたいなら</span>B社や<span class="nwp">D社が</span><span class="nwp">候補に</span><span class="nwp">なります。</span>年間の差額と上がる月の<span class="nwp">両方を</span><span class="nwp">見て、</span><span class="nwp"><span class="nw">切り替え</span>先を</span>お選びいただけます。</p>
+      <p class="fine">経済産業省の<span class="nwp"><span class="nw">「電力の小売営業に関する指針」</span>に</span><span class="nwp">沿って、</span>比較表を作成しています。<span class="nwp">お届けする</span><span class="nwp">比較表では、</span><span class="nwp">ここに</span>挙げた<span class="nwp"><span class="nw">4社</span>以外の</span><span class="nw">比較対象についても、</span><span class="nw">12か月</span>分の<span class="nwp">差額を</span><span class="nwp">ご覧いただけます。</span></p>
       </div>
     </div>
   </div>
@@ -706,7 +707,7 @@ a[href^="tel:"]{white-space:nowrap}
 <section class="system" id="fee">
   <div class="section-container">
     <h2 class="title-base"><i class="fa-solid fa-bolt" aria-hidden="true"></i>手数料について</h2>
-    <p class="ttl-h3">当社は、貴社と電力会社の間で電気の契約が結ばれるまでをお手伝いする「媒介」の立場です。電力会社からの手数料のみで運営しています。</p>
+    <p class="ttl-h3">当社は、貴社と電力会社の間で<span class="nwp">電気の</span><span class="nwp">契約が</span><span class="nwp">結ばれるまでを</span><span class="nwp">お手伝いする</span><span class="nwp">「媒介」の</span><span class="nwp">立場です。</span><span class="nwp">電力会社からの</span><span class="nwp">手数料のみで</span>運営しています。</p>
     <div class="callout-wrap">
       <figure class="wow fadeInUp">
         <div class="step-block" role="img" aria-label="貴社と電力会社が契約し、当社は媒介として手数料を電力会社から受け取る図">
@@ -722,10 +723,10 @@ a[href^="tel:"]{white-space:nowrap}
       </figure>
       <dl class="wow fadeInUp">
         <div><dt>手数料を支払う会社</dt><dd><span class="nw">切り替え</span>先の電力会社です。</dd></div>
-        <div><dt>手数料率</dt><dd>初年度の電力量料金の<span class="nw">1.0〜2.0%</span>です（<span class="nw">1件</span>のご契約につき上限<span class="nw">60万円</span>）。</dd></div>
-        <div><dt>支払いの期間</dt><dd>初年度だけで、<span class="nw">2年</span>目以降の手数料はありません。</dd></div>
-        <div><dt>会社ごとの手数料率</dt><dd>電力会社によって異なり、<span class="nw">「<a class="nw" href="#simulation">試算の内訳</a>」の</span>比較表ではA社が<span class="nw">1.5%</span>、B社が<span class="nw">2.0%です。</span>お届けする比較表には、比較対象の全社の手数料率を記載します。</dd></div>
-        <div><dt>貴社のご負担</dt><dd>診断にも媒介にも、費用は一切かかりません。ただし、現在のご契約を解約する際に違約金が<span class="nw">かかる場合が</span>あります。</dd></div>
+        <div><dt>手数料率</dt><dd>初年度の電力量料金の<span class="nw">1.0〜2.0%</span>です<span class="nwp">（<span class="nw">1件</span>の</span><span class="nwp">ご契約につき上限<span class="nw">60万円</span>）。</span></dd></div>
+        <div><dt>支払いの期間</dt><dd>初年度だけで、<span class="nw">2年</span>目以降の<span class="nwp">手数料は</span>ありません。</dd></div>
+        <div><dt>会社ごとの手数料率</dt><dd>電力会社によって異なり、<span class="nw">「<a class="nw" href="#simulation">試算の内訳</a>」の</span><span class="nwp">比較表では</span><span class="nwp">A社が</span><span class="nw">1.5%</span>、B社が<span class="nw">2.0%です。</span><span class="nwp">お届けする</span><span class="nwp">比較表には、</span><span class="nwp">比較対象の</span><span class="nwp">全社の</span>手数料率を記載します。</dd></div>
+        <div><dt>貴社のご負担</dt><dd>診断にも媒介にも、費用は<span class="nwp">一切かかりません。</span>ただし、<span class="nwp">現在の</span><span class="nwp">ご契約を</span><span class="nwp">解約する際に</span><span class="nwp">違約金が</span><span class="nwp"><span class="nw">かかる場合が</span>あります。</span></dd></div>
       </dl>
     </div>
   </div>
@@ -734,24 +735,24 @@ a[href^="tel:"]{white-space:nowrap}
 <section class="topPage-flow" id="flow">
   <div class="section-container">
     <h2 class="title-base"><i class="fa-solid fa-bolt" aria-hidden="true"></i>ご利用の流れ</h2>
-    <p class="topPage-flow-des">お申し込みから<span class="nw">切り替え</span>まで、担当者が無料で<span class="nw">サポート</span>します。</p>
+    <p class="topPage-flow-des">お申し込みから<span class="nw">切り替え</span>まで、<span class="nwp">担当者が</span><span class="nwp">無料で</span><span class="nw">サポート</span>します。</p>
     <ol class="topPage-flow-contents-wrap">
       <li class="topPage-flow-contents wow fadeInUp"><span class="topPage-flow-contents-step">01</span><i class="fa-solid fa-file-invoice" aria-hidden="true"></i>
-        <h3 class="topPage-flow-contents-title">お申し込みと検針票のご送付</h3>
-        <p class="topPage-flow-contents-des">お申し込み後に検針票の送り方を<span class="nw">メール</span>でご案内しますので、<span class="nw">12か月</span>分をお送りください。<span class="nw">原本でなくても、</span>撮影した写真で構いません。</p>
-        <ul class="topPage-flow-contents-point"><li class="topPage-flow-contents-point-item">基本料金・使用量・力率・<span class="nw">デマンド</span>の欄が読めれば試算できます</li><li class="topPage-flow-contents-point-item">契約期間中の場合は、現在のご契約の期間と解約の条件が分かる書面も一緒にお送りください</li></ul></li>
+        <h3 class="topPage-flow-contents-title">お申し込みと<span class="nwp">検針票の</span>ご送付</h3>
+        <p class="topPage-flow-contents-des"><span class="nwp">お申し込み後に</span><span class="nwp">検針票の</span><span class="nwp">送り方を</span><span class="nwp"><span class="nw">メール</span>で</span><span class="nwp">ご案内しますので、</span><span class="nwp"><span class="nw">12か月</span>分を</span><span class="nwp">お送りください。</span><span class="nw">原本でなくても、</span>撮影した写真で構いません。</p>
+        <ul class="topPage-flow-contents-point"><li class="topPage-flow-contents-point-item">基本料金・<span class="nwp">使用量</span>・力率・<span class="nw">デマンド</span>の欄が<span class="nwp">読めれば</span><span class="nwp">試算できます</span></li><li class="topPage-flow-contents-point-item"><span class="nwp">契約期間中の場合は、</span>現在のご契約の<span class="nwp">期間と</span><span class="nwp">解約の</span>条件が<span class="nwp">分かる</span><span class="nwp">書面も</span><span class="nwp">一緒に</span>お送りください</li></ul></li>
       <li class="topPage-flow-contents wow fadeInUp"><span class="topPage-flow-contents-step">02</span><i class="fa-solid fa-chart-column" aria-hidden="true"></i>
         <h3 class="topPage-flow-contents-title">比較表のお届け</h3>
-        <p class="topPage-flow-contents-des">検針票のご送付から<span class="nw">10営業日</span>以内に比較表をお届けしますので、内容をご覧いただき、<span class="nw">切り替え</span>先の電力会社をお決めください。</p>
-        <ul class="topPage-flow-contents-point"><li class="topPage-flow-contents-point-item">各社の契約期間と途中解約の条件も掲載します</li><li class="topPage-flow-contents-point-item">現在のご契約の残存期間と違約金の額も記載します</li></ul></li>
+        <p class="topPage-flow-contents-des">検針票の<span class="nwp">ご送付から</span><span class="nwp"><span class="nw">10営業日</span>以内に</span><span class="nwp">比較表を</span><span class="nwp">お届けしますので、</span><span class="nwp">内容を</span><span class="nwp">ご覧いただき、</span><span class="nwp"><span class="nw">切り替え</span>先の</span><span class="nwp">電力会社を</span>お決めください。</p>
+        <ul class="topPage-flow-contents-point"><li class="topPage-flow-contents-point-item">各社の契約期間と途中解約の<span class="nwp">条件も</span>掲載します</li><li class="topPage-flow-contents-point-item">現在のご契約の残存期間と<span class="nwp">違約金の</span>額も記載します</li></ul></li>
       <li class="topPage-flow-contents wow fadeInUp"><span class="topPage-flow-contents-step">03</span><i class="fa-solid fa-right-left" aria-hidden="true"></i>
         <h3 class="topPage-flow-contents-title"><span class="nw">切り替え</span>のお手続き</h3>
-        <p class="topPage-flow-contents-des">ご契約は貴社と<span class="nw">切り替え</span>先の電力会社の間で直接結んでいただきます。お手続きがご負担にならないよう担当者が<span class="nw">サポート</span>し、どこまでお手伝いするかは書面でお知らせします。</p>
-        <ul class="topPage-flow-contents-point"><li class="topPage-flow-contents-point-item">現在の電力会社への解約のお申し出は、貴社からお願いします</li><li class="topPage-flow-contents-point-item"><span class="nw">切り替え</span>はお手続きから<span class="nw">2か月</span>程度で完了します</li><li class="topPage-flow-contents-point-item"><span class="nw">切り替え</span>に伴う停電や工事はありません</li><li class="topPage-flow-contents-point-item"><span class="nw">切り替え</span>ないとお決めになった場合も、費用はかかりません</li></ul></li>
+        <p class="topPage-flow-contents-des">ご契約は貴社と<span class="nw">切り替え</span>先の<span class="nwp">電力会社の</span>間で<span class="nwp">直接結んでいただきます。</span><span class="nwp">お手続きが</span><span class="nwp">ご負担に</span><span class="nwp">ならないよう</span><span class="nwp">担当者が</span><span class="nwp"><span class="nw">サポート</span>し、</span><span class="nwp">どこまで</span><span class="nwp">お手伝いするかは</span><span class="nwp">書面で</span>お知らせします。</p>
+        <ul class="topPage-flow-contents-point"><li class="topPage-flow-contents-point-item">現在の<span class="nwp">電力会社への</span>解約の<span class="nwp">お申し出は、</span><span class="nwp">貴社から</span>お願いします</li><li class="topPage-flow-contents-point-item"><span class="nw">切り替え</span>はお手続きから<span class="nwp"><span class="nw">2か月</span>程度で</span>完了します</li><li class="topPage-flow-contents-point-item"><span class="nwp"><span class="nw">切り替え</span>に伴う</span>停電や<span class="nwp">工事は</span>ありません</li><li class="topPage-flow-contents-point-item"><span class="nw">切り替え</span>ないとお決めになった場合も、<span class="nwp">費用は</span>かかりません</li></ul></li>
     </ol>
     <dl class="wow fadeInUp">
-      <div><dt>請求とお支払い</dt><dd>請求書は<span class="nw">切り替え</span>先の電力会社が発行します。<span class="nw">お支払い方法</span>は電力会社<span class="nw">によって</span>異なりますが、多くの会社が口座振替に対応しています。</dd></div>
-      <div><dt>契約後のご相談</dt><dd><span class="nw">切り替え</span>たあとも、電力会社とのやり取りや契約の見直しのご相談を承ります。</dd></div>
+      <div><dt>請求とお支払い</dt><dd>請求書は<span class="nw">切り替え</span>先の電力会社が<span class="nwp">発行します。</span><span class="nwp"><span class="nw">お支払い方法</span>は</span><span class="nwp">電力会社<span class="nw">によって</span></span><span class="nwp">異なりますが、</span><span class="nwp">多くの</span><span class="nwp">会社が</span><span class="nwp">口座振替に</span><span class="nwp">対応しています。</span></dd></div>
+      <div><dt>契約後のご相談</dt><dd><span class="nw">切り替え</span>たあとも、電力会社との<span class="nwp">やり取りや</span>契約の<span class="nwp">見直しの</span>ご相談を承ります。</dd></div>
     </dl>
   </div>
 </section>
@@ -760,14 +761,14 @@ a[href^="tel:"]{white-space:nowrap}
   <div class="section-container">
     <h2 class="title-base"><i class="fa-solid fa-bolt" aria-hidden="true"></i>よくあるご質問</h2>
     <div class="faq_area">
-      <details class="wow fadeInUp"><summary class="toggle_title">診断は無料ですか？</summary><p class="faq_text">無料です。当社の手数料はご契約に<span class="nw">至った場合のみ</span>電力<span class="nw">会社からいただくもの</span>です。比較表をご覧になって現在の<span class="nw">ご契約を</span>続けると<span class="nw">お決めになった</span>場合も、貴社に費用はかかりません。</p></details>
-      <details class="wow fadeInUp"><summary class="toggle_title">停電の心配はありますか？</summary><p class="faq_text">電力会社を<span class="nw">切り替え</span>ても、停電が起こりやすくなることはありません。送配電はこれまで通り地域の一般送配電事業者（電柱や送電線を管理する会社）が行うため、電気の品質や供給の安定性は変わりません。</p></details>
-      <details class="wow fadeInUp"><summary class="toggle_title">電力会社の営業電話はありますか？</summary><p class="faq_text">電力会社から営業の電話がかかってくることはありません。貴社名とご連絡先を電力会社に伝えるのは、ご契約が<span class="nw">決まったあとだけ</span>です。当社からの最初のご連絡は、お申し込みの翌営業日中にお送りする<span class="nw">メール</span>です。</p></details>
-      <details class="wow fadeInUp"><summary class="toggle_title">提携先の電力会社はどこですか？</summary><p class="faq_text">各社との取り決めにより、<span class="nw">ウェブサイト</span>での社名の公表は控えていますが、比較表でお知らせします。提携先は<span class="nw">2026年8月</span>時点で<span class="nw">12社</span>あり、新電力が中心ですが、大手電力会社も含まれます。このうち、事業所のあるエリアで<span class="nw">電気を</span>販売し、貴社の契約電力で契約できる会社を比較します。</p></details>
-      <details class="wow fadeInUp"><summary class="toggle_title">希望の電力会社も比較できますか？</summary><p class="faq_text">当社の提携先のうち、貴社の事業所のあるエリアで高圧・特別高圧の契約を受け付けている会社であれば、<span class="nw">比較対象に</span>加えることができます。ご希望の会社は、検針票をお送りいただく際にお知らせください。当社との提携の<span class="nw">有無を</span><span class="nw">お伝えします。</span></p></details>
-      <details class="wow fadeInUp"><summary class="toggle_title">契約期間中でも試算できますか？</summary><p class="faq_text">はい、可能です。検針票と併せて、現在のご契約の期間と解約の条件が分かる書面をお送りください。途中で解約すると違約金がかかる<span class="nw">ご契約の場合は、</span>その額を比較表に記載します。契約が満了する月に合わせて<span class="nw">切り替えた場合の</span>金額も、比較表でご確認いただけます。</p></details>
-      <details class="wow fadeInUp"><summary class="toggle_title"><span class="nw">デマンド</span>対策の効果は<span class="nw">どのくらい</span>ですか？</summary><p class="faq_text">製造業の例では、<span class="nw">切り替え</span>前の基本料金が契約電力<span class="nw">1kW</span>あたり年間<span class="nw">約2万円</span>なので、契約電力が<span class="nw">10kW</span>下がると<span class="nw">基本料金は</span>年間<span class="nw">約20万円</span>安くなります。電気代に占める基本料金の割合が大きい事業所では、最大<span class="nw">デマンドを</span><span class="nw">抑えるだけでも</span><span class="nw">電気代が</span>下がります。ただし、<span class="nw">30分</span>間の平均使用電力が一度でも跳ね上がると、その値で<span class="nw">1年間の</span><span class="nw">基本料金が</span><span class="nw">決まります。</span><span class="nw">1年を通して</span>最大<span class="nw">デマンドを</span>抑えられる見込みがあれば、<span class="nw">デマンド</span>対策も<span class="nw">あわせて</span><span class="nw">ご検討ください。</span></p></details>
-      <details class="wow fadeInUp"><summary class="toggle_title">市場連動型の<span class="nw">プラン</span>も比較しますか？</summary><p class="faq_text">電気を多く使う時間帯によって判断します。市場連動型は卸電力市場の価格に合わせて単価が変わる<span class="nw">プラン</span>で、<span class="nw">市場価格が</span>高騰した月は電気代が高額になる<span class="nw">リスク</span>があります。深夜と早朝に電気を多く使う事業所であれば比較対象に<span class="nw">含めますが、</span>夕方に<span class="nw">ピーク</span>が来る事業所では電気代の振れ幅が<span class="nw">大きくなるため</span>含めません。比較対象に含める場合は、<span class="nw">過去に</span><span class="nw">市場価格が</span>高騰した月の単価でも計算し、<span class="nw">その金額も</span>比較表に掲載します。</p></details>
+      <details class="wow fadeInUp"><summary class="toggle_title">診断は無料ですか？</summary><p class="faq_text">無料です。当社の手数料は<span class="nwp">ご契約に</span><span class="nw">至った場合のみ</span><span class="nwp">電力<span class="nw">会社からいただくもの</span>です。</span><span class="nwp">比較表を</span>ご覧になって<span class="nwp">現在の</span><span class="nw">ご契約を</span><span class="nwp">続けると</span><span class="nwp"><span class="nw">お決めになった</span>場合も、</span>貴社に<span class="nwp">費用は</span>かかりません。</p></details>
+      <details class="wow fadeInUp"><summary class="toggle_title">停電の心配はありますか？</summary><p class="faq_text">電力会社を<span class="nw">切り替え</span>ても、<span class="nwp">停電が</span><span class="nwp">起こりやすくなることは</span><span class="nwp">ありません。</span><span class="nwp">送配電は</span><span class="nwp">これまで</span>通り地域の<span class="nwp">一般送配電事業者</span><span class="nwp">（電柱や</span>送電線を<span class="nwp">管理する</span><span class="nwp">会社）が</span>行うため、<span class="nwp">電気の</span><span class="nwp">品質や</span>供給の安定性は変わりません。</p></details>
+      <details class="wow fadeInUp"><summary class="toggle_title">電力会社の営業電話はありますか？</summary><p class="faq_text">電力会社から営業の電話が<span class="nwp">かかってくることは</span><span class="nwp">ありません。</span><span class="nwp">貴社名と</span><span class="nwp">ご連絡先を</span><span class="nwp">電力会社に</span><span class="nwp">伝えるのは、</span><span class="nwp">ご契約が</span><span class="nwp"><span class="nw">決まったあとだけ</span>です。</span><span class="nwp">当社からの</span>最初の<span class="nwp">ご連絡は、</span><span class="nwp">お申し込みの</span><span class="nwp">翌営業日中に</span>お送りする<span class="nw">メール</span>です。</p></details>
+      <details class="wow fadeInUp"><summary class="toggle_title">提携先の電力会社はどこですか？</summary><p class="faq_text">各社との取り決めにより、<span class="nwp"><span class="nw">ウェブサイト</span>での</span>社名の<span class="nwp">公表は</span><span class="nwp">控えていますが、</span><span class="nwp">比較表で</span><span class="nwp">お知らせします。</span><span class="nwp">提携先は</span><span class="nwp"><span class="nw">2026年8月</span>時点で</span><span class="nw">12社</span>あり、<span class="nwp">新電力が</span><span class="nwp">中心ですが、</span><span class="nwp">大手電力会社も</span><span class="nwp">含まれます。</span>このうち、事業所のあるエリアで<span class="nw">電気を</span><span class="nwp">販売し、</span>貴社の<span class="nwp">契約電力で</span><span class="nwp">契約できる</span>会社を比較します。</p></details>
+      <details class="wow fadeInUp"><summary class="toggle_title">希望の電力会社も比較できますか？</summary><p class="faq_text">当社の提携先のうち、貴社の事業所のあるエリアで高圧・<span class="nwp">特別高圧の</span><span class="nwp">契約を</span><span class="nwp">受け付けている</span><span class="nwp">会社であれば、</span><span class="nw">比較対象に</span><span class="nwp">加えることができます。</span><span class="nwp">ご希望の</span><span class="nwp">会社は、</span><span class="nwp">検針票を</span><span class="nwp">お送りいただく際に</span><span class="nwp">お知らせ</span><span class="nwp">ください。</span><span class="nwp">当社との</span><span class="nwp">提携の</span><span class="nw">有無を</span><span class="nw">お伝えします。</span></p></details>
+      <details class="wow fadeInUp"><summary class="toggle_title">契約期間中でも試算できますか？</summary><p class="faq_text">はい、可能です。検針票と併せて、<span class="nwp">現在の</span>ご契約の期間と解約の<span class="nwp">条件が</span>分かる<span class="nwp">書面を</span><span class="nwp">お送りください。</span>途中で<span class="nwp">解約すると</span>違約金がかかる<span class="nw">ご契約の場合は、</span><span class="nwp">その額を</span><span class="nwp">比較表に</span><span class="nwp">記載します。</span>契約が<span class="nwp">満了する</span><span class="nwp">月に</span><span class="nwp">合わせて</span><span class="nw">切り替えた場合の</span><span class="nwp">金額も、</span><span class="nwp">比較表で</span><span class="nwp">ご確認いただけます。</span></p></details>
+      <details class="wow fadeInUp"><summary class="toggle_title"><span class="nw">デマンド</span>対策の効果は<span class="nw">どのくらい</span>ですか？</summary><p class="faq_text">製造業の例では、<span class="nwp"><span class="nw">切り替え</span>前の</span><span class="nwp">基本料金が</span>契約電力<span class="nw">1kW</span>あたり年間<span class="nw">約2万円</span>なので、<span class="nwp">契約電力が</span><span class="nwp"><span class="nw">10kW</span>下がると</span><span class="nw">基本料金は</span><span class="nwp">年間<span class="nw">約20万円</span>安くなります。</span><span class="nwp">電気代に</span><span class="nwp">占める</span>基本料金の割合が<span class="nwp">大きい</span><span class="nwp">事業所では、</span><span class="nwp">最大<span class="nw">デマンドを</span></span><span class="nw">抑えるだけでも</span><span class="nw">電気代が</span><span class="nwp">下がります。</span><span class="nwp">ただし、</span><span class="nwp"><span class="nw">30分</span>間の</span><span class="nwp">平均使用電力が</span>一度でも<span class="nwp">跳ね上がると、</span><span class="nwp">その値で</span><span class="nw">1年間の</span><span class="nw">基本料金が</span><span class="nw">決まります。</span><span class="nw">1年を通して</span><span class="nwp">最大<span class="nw">デマンドを</span></span><span class="nwp">抑えられる</span>見込みが<span class="nwp">あれば、</span><span class="nwp"><span class="nw">デマンド</span>対策も</span><span class="nw">あわせて</span><span class="nw">ご検討ください。</span></p></details>
+      <details class="wow fadeInUp"><summary class="toggle_title">市場連動型の<span class="nw">プラン</span>も比較しますか？</summary><p class="faq_text">電気を多く使う<span class="nwp">時間帯によって</span><span class="nwp">判断します。</span>市場連動型は<span class="nwp">卸電力市場の</span><span class="nwp">価格に</span><span class="nwp">合わせて</span>単価が<span class="nwp">変わる</span><span class="nwp"><span class="nw">プラン</span>で、</span><span class="nw">市場価格が</span><span class="nwp">高騰した</span>月は<span class="nwp">電気代が</span><span class="nwp">高額に</span><span class="nwp">なる<span class="nw">リスク</span>が</span><span class="nwp">あります。</span><span class="nwp">深夜と</span><span class="nwp">早朝に</span><span class="nwp">電気を</span><span class="nwp">多く</span>使う<span class="nwp">事業所であれば</span><span class="nwp">比較対象に</span><span class="nw">含めますが、</span>夕方に<span class="nwp"><span class="nw">ピーク</span>が</span><span class="nwp">来る</span><span class="nwp">事業所では</span><span class="nwp">電気代の</span><span class="nwp">振れ幅が</span><span class="nwp"><span class="nw">大きくなるため</span>含めません。</span><span class="nwp">比較対象に</span><span class="nwp">含める場合は、</span><span class="nw">過去に</span><span class="nw">市場価格が</span>高騰した<span class="nwp">月の</span>単価でも<span class="nwp">計算し、</span><span class="nw">その金額も</span>比較表に掲載します。</p></details>
       <details class="wow fadeInUp"><summary class="toggle_title">契約の内容は書面でもらえますか？</summary><p class="faq_text">はい。契約の締結前と締結後に、料金や契約期間を記した書面をお渡しします。書面の交付は、電気事業法（<span class="nw">第2条の13</span>・<span class="nw">第2条の14）で、</span>電力会社<span class="nw">（小売電気事業者）と</span>媒介を行う当社の双方に義務付けられています。<span class="nw">書面は、</span><span class="nw">経済産業省</span>「電力の小売営業に関する指針」（令和<span class="nw">8年4月9日</span>最終改定）に沿って作成しています。</p></details>
     </div>
   </div>
@@ -776,7 +777,7 @@ a[href^="tel:"]{white-space:nowrap}
 <section class="topPage-contact" id="contact">
   <div class="section-container">
     <h2 class="title-base"><i class="fa-solid fa-bolt" aria-hidden="true"></i>無料診断のお申し込み</h2>
-    <p class="topPage-contact-des">お申し込みの翌営業日中に、担当者が検針票の送り方を<span class="nw">メール</span>でご案内します。</p>
+    <p class="topPage-contact-des">お申し込みの翌営業日中に、担当者が<span class="nwp">検針票の</span>送り方を<span class="nw">メール</span>でご案内します。</p>
     <form class="mv-form-contact wow fadeInUp" id="form-contact">
       <p class="mv-form-title">電気代の無料診断<span class="nw">フォーム</span><span><b>6〜10社</b>を比較</span></p>
       <div class="mv-form-contents">
@@ -796,11 +797,11 @@ a[href^="tel:"]{white-space:nowrap}
           <div class="formKv-item"><label class="formKv-label" for="ct-mail">メールアドレス<span class="required-label">必須</span></label>
             <input id="ct-mail" type="email" autocomplete="email" placeholder="sample@example.com" required></div>
           <fieldset class="formKv-item"><legend class="formKv-label">契約種別<span class="required-label">必須</span></legend>
-            <div class="formKv-radio"><label><input type="radio" name="ct-kind" checked>高圧</label><label><input type="radio" name="ct-kind">特別高圧</label><label><input type="radio" name="ct-kind">わからない</label></div><p class="formKv-hint">高圧かどうかは、検針票の上部の「契約種別」や「契約電力」の欄で確認できます。</p></fieldset>
+            <div class="formKv-radio"><label><input type="radio" name="ct-kind" checked>高圧</label><label><input type="radio" name="ct-kind">特別高圧</label><label><input type="radio" name="ct-kind">わからない</label></div><p class="formKv-hint">高圧かどうかは、検針票の上部の<span class="nwp">「契約種別」や</span>「契約電力」の欄で確認できます。</p></fieldset>
         </div>
-        <p class="mv-form-policy"><a href="#privacy">個人情報の取り扱い</a>に同意の上、送信してください。</p>
+        <p class="mv-form-policy"><a href="#privacy">個人情報の取り扱い</a>に<span class="nwp">同意の</span>上、<span class="nwp">送信してください。</span></p>
         <div class="formKv-btn"><button class="button" type="submit"><span class="formKv-btnLabel"><b>無料</b></span>診断を申し込む</button></div>
-        <p class="mv-form-policy">この<span class="nw">フォーム</span>は見本のため、送信しても届きません。</p>
+        <p class="mv-form-policy">この<span class="nw">フォーム</span>は見本のため、<span class="nwp">送信しても</span>届きません。</p>
       </div>
     </form>
   </div>
@@ -818,12 +819,12 @@ a[href^="tel:"]{white-space:nowrap}
       <div><dt>資本金</dt><dd><span class="nw">1,000万円</span>（<span class="nw">2026年8月</span>時点）</dd></div>
       <div><dt>従業員数</dt><dd><span class="nw">12名</span>（<span class="nw">2026年8月</span>時点）</dd></div>
       <div><dt>対応<span class="nw">エリア</span></dt><dd>東京電力・中部電力・関西電力の3<span class="nw">エリア</span></dd></div>
-      <div><dt>事業内容</dt><dd>法人向けの電気代診断と電力契約の媒介<small>当社は電力会社（小売電気事業者）ではありません。電気のご契約は、貴社と電力会社の間で結んでいただきます。</small></dd></div>
-      <div><dt>提携先</dt><dd>電力会社<span class="nw">12社</span>（<span class="nw">2026年8月</span>時点）<small>各社との取り決めにより、<span class="nw">ウェブサイト</span>での社名の公表は控えています。社名と小売電気事業者の登録番号は、比較表と、契約の前にお渡しする書面でお知らせします。</small></dd></div>
+      <div><dt>事業内容</dt><dd>法人向けの電気代診断と電力契約の媒介<small>当社は電力会社（小売電気事業者）ではありません。<span class="nwp">電気の</span><span class="nwp">ご契約は、</span>貴社と<span class="nwp">電力会社の</span>間で<span class="nwp">結んでいただきます。</span></small></dd></div>
+      <div><dt>提携先</dt><dd>電力会社<span class="nw">12社</span>（<span class="nw">2026年8月</span>時点）<small>各社との取り決めにより、<span class="nwp"><span class="nw">ウェブサイト</span>での</span><span class="nwp">社名の</span><span class="nwp">公表は</span><span class="nwp">控えています。</span>社名と<span class="nwp">小売電気事業者の</span>登録番号は、<span class="nwp">比較表と、</span><span class="nwp">契約の</span>前に<span class="nwp">お渡しする</span>書面でお知らせします。</small></dd></div>
     </dl>
     <div class="callout wow fadeInUp" id="privacy">
       <h3>個人情報の取り扱い</h3>
-      <p>お預かりした貴社名・ご担当者名・ご連絡先と<span class="nw">12か月</span>分の検針票は、電気代の試算のほか、<span class="nw">切り替え</span>の手続きについてのご連絡に<span class="nw">利用します。</span>試算に使う単価は、貴社名を伏せて電力会社に確認します。ご契約が決まった電力会社にだけ、契約の手続きに必要な<span class="nw">範囲で</span>貴社名とご連絡先を提供します。開示・訂正・削除のご請求は、お電話で承ります。</p>
+      <p>お預かりした貴社名・ご担当者名・ご連絡先と<span class="nw">12か月</span>分の検針票は、電気代の<span class="nwp">試算のほか、</span><span class="nwp"><span class="nw">切り替え</span>の</span><span class="nwp">手続きについての</span><span class="nwp">ご連絡に</span><span class="nw">利用します。</span>試算に使う<span class="nwp">単価は、</span><span class="nwp">貴社名を</span><span class="nwp">伏せて</span><span class="nwp">電力会社に</span><span class="nwp">確認します。</span><span class="nwp">ご契約が</span><span class="nwp">決まった</span><span class="nwp">電力会社にだけ、</span><span class="nwp">契約の</span><span class="nwp">手続きに</span><span class="nwp">必要な</span><span class="nw">範囲で</span><span class="nwp">貴社名と</span><span class="nwp">ご連絡先を</span><span class="nwp">提供します。</span><span class="nwp">開示・訂正・削除の</span><span class="nwp">ご請求は、</span>お電話で承ります。</p>
     </div>
   </div>
 </section>
@@ -837,7 +838,7 @@ a[href^="tel:"]{white-space:nowrap}
   <nav class="footer-sitemap" aria-label="フッターの案内">
     <a href="#top">トップ</a><a href="#about">雲雀谷エネルギー診断とは？</a><a href="#reason">選ばれる理由</a><a href="#case">試算の例</a><a href="#simulation">試算の内訳</a><a href="#fee">手数料</a><a href="#flow">ご利用の流れ</a><a href="#faq">よくあるご質問</a><a href="#contact">無料診断のお申し込み</a><a href="#company">運営会社</a><a href="#privacy">個人情報の取り扱い</a>
   </nav>
-  <p class="note">雲雀谷<span class="nw">エネルギー</span>診断は架空の事業者で、この<span class="nw">ページ</span>は<span class="nw">法人向けLP制作</span>の見本です。数字・社名・住所・電話番号はすべて架空です。画像の出典は<a href="img/credits.html">一覧</a>に記載しています。<span class="nw">制作：常夜燈</span></p>
+  <p class="note">雲雀谷<span class="nw">エネルギー</span>診断は架空の事業者で、<span class="nwp">この<span class="nw">ページ</span>は</span><span class="nwp"><span class="nw">法人向けLP制作</span>の</span>見本です。<span class="nwp">数字・社名・住所・電話番号は</span><span class="nwp">すべて</span><span class="nwp">架空です。</span>画像の<span class="nwp">出典は</span><span class="nwp"><a href="img/credits.html">一覧</a>に</span><span class="nwp">記載しています。</span><span class="nw">制作：常夜燈</span></p>
   <p class="copyright">© 雲雀谷<span class="nw">エネルギー</span>診断株式会社</p>
 </footer>
 
