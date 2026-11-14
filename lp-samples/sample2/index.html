@@ -198,7 +198,7 @@ ul,ol{padding:0;list-style:none}
 .drawer__inner h3{font-size:17px;margin-bottom:14px}
 .drawer__inner dl{display:grid;grid-template-columns:9em 1fr;gap:10px 16px;font-size:14px;margin:0}
 .drawer__inner dt{font-weight:600}
-.drawer__inner dd{margin:0}
+.drawer__inner dd{margin:0;word-break:auto-phrase}
 .drawer__inner .totals__total-value{font-size:17px;font-weight:600;color:var(--beni)}
 .cart__ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .cart__ctas .button{flex:1 1 140px;margin-top:0;padding:0 10px;white-space:nowrap}
@@ -312,12 +312,14 @@ body{line-break:strict}
 p,li,dd,dt,th,td,figcaption,summary{text-wrap:pretty}
 h1,h2,h3{text-wrap:balance}
 .nw{white-space:nowrap}
+a[href^="tel:"]{white-space:nowrap}
+a[href^="https://creativecommons.org"]{white-space:nowrap}
 </style>
 <noscript><style>.ani-block{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
-<div class="header__notice">「初霜」「川霧」は、お届け先<span class="nw">1件</span>につき税込8,640円以上のお買い上げで<span class="nw">送料無料です</span><a href="#shipping">送料と保存方法</a></div>
+<div class="header__notice">「初霜」「川霧」は、お届け先<span class="nw">1件</span>につき税込8,640円以上の<span class="nw">お買い上げで</span><span class="nw">送料無料です</span><a href="#shipping">送料と保存方法</a></div>
 
 <header class="header">
   <div class="header__inner">
@@ -346,7 +348,7 @@ h1,h2,h3{text-wrap:balance}
 <section class="banner" aria-label="おすすめの詰合せ">
   <div class="slideshow__slide">
     <div class="banner__content">
-      <p class="banner__text"><span class="nw">松江の茶席で親しまれてきた</span><span class="nw">上生菓子を、</span><span class="nw">全国へお届けします。</span></p>
+      <p class="banner__text">松江の茶席で親しまれてきた<span class="nw">上生菓子を、</span><span class="nw">全国へ</span>お届けします。</p>
       <p class="banner__heading">上生菓子詰合せ「季（とき）」</p>
       <p class="price"><span class="nw">6個</span>入<span class="price-item">4,320円</span>（税込）</p>
       <p class="banner__note">写真は一例です。</p>
@@ -365,7 +367,7 @@ h1,h2,h3{text-wrap:balance}
   <div class="page-width">
     <div class="title-wrapper ani-block"><h2 class="title">お知らせ</h2><span class="sub-title">INFORMATION</span></div>
     <ul class="blog__posts ani-block">
-      <li><time datetime="2026-08-25"><span class="nw">2026年8月25日</span></time><p><span class="nw">9月21日</span>の敬老の日にお届けをご希望の場合は、ご注文<span class="nw">フォーム</span>から<span class="nw">9月16日</span>までにご注文ください。お電話でのご注文は、<span class="nw">9月16日</span>が定休日のため、<span class="nw">9月15日</span>までとなります。</p></li>
+      <li><time datetime="2026-08-25"><span class="nw">2026年8月25日</span></time><p><span class="nw">9月21日</span>の敬老の日にお届けをご希望の場合は、ご注文<span class="nw">フォーム</span>から<span class="nw">9月16日</span>までにご注文ください。お電話でのご注文は、<span class="nw">9月16日</span>が<span class="nw">定休日のため、</span><span class="nw">9月15日</span>までとなります。</p></li>
       <li><time datetime="2026-08-01"><span class="nw">2026年8月1日</span></time><p>長月の上生菓子を<span class="nw">9月1日</span>より販売いたします。詳しくは<a href="#season">季節の和菓子</a>をご覧ください。</p></li>
       <li><time datetime="2026-07-10"><span class="nw">2026年7月10日</span></time><p>7〜9月は「初霜」「川霧」を<span class="nw">クール</span>便でお送りしています。詳しくは<a href="#shipping">送料と保存方法</a>をご覧ください。</p></li>
     </ul>
@@ -378,10 +380,10 @@ h1,h2,h3{text-wrap:balance}
     <div class="grid grid--4-col-desktop ani-block">
       <figure class="multicolumn-card"><img src="img/tsukimi.jpg" alt="黒い皿にのせた白い薯蕷饅頭" loading="lazy"><figcaption><span>薯蕷饅頭</span>月見</figcaption></figure>
       <figure class="multicolumn-card"><img src="img/kikyo.jpg" alt="紫の花の練り切り" loading="lazy"><figcaption><span>練り切り</span>桔梗</figcaption></figure>
-      <figure class="multicolumn-card"><img src="img/kurinoko.jpg" alt="茶巾絞りの栗きんとん" loading="lazy"><figcaption><span>栗きんとん</span>栗の子</figcaption></figure>
+      <figure class="multicolumn-card"><img src="img/kurinoko.jpg" alt="茶巾絞りの栗きんとん" loading="lazy"><figcaption><span>栗きんとん</span><span class="nw">栗の子</span></figcaption></figure>
       <figure class="multicolumn-card"><img src="img/hatsukari.jpg" alt="白い布に広げた青と紫の琥珀糖" loading="lazy"><figcaption><span>琥珀糖</span>初雁</figcaption></figure>
     </div>
-    <p class="rte-width ani-block"><a href="#toki">詰合せ「季」</a>でお届けする長月の上生菓子は、月見・桔梗・栗の子の3種類です。琥珀糖の初雁は店頭限定で、「季」には入りません。</p>
+    <p class="rte-width ani-block"><a href="#toki">詰合せ「季」</a>でお届けする長月の上生菓子は、月見・桔梗・<span class="nw">栗の子</span>の3種類です。琥珀糖の初雁は店頭限定で、「季」には入りません。</p>
     <p class="center ani-block">上生菓子詰合せ「季」<br><span class="nw">6個</span>入<span class="price-item">4,320円</span>（税込）<a class="button" href="#order">ご注文</a></p>
   </div>
 </section>
@@ -396,7 +398,7 @@ h1,h2,h3{text-wrap:balance}
           <h3 class="card__heading">季<small>とき</small></h3>
           <span class="card__badge">上生菓子詰合せ・冷蔵</span>
           <p class="price"><span class="nw">6個</span>入<span class="price-item">4,320円</span>（税込）<a class="card__order" href="#order">ご注文フォームへ</a></p>
-          <p class="rte">その月の上生菓子3種類を<span class="nw">2個</span>ずつ詰め合わせました。長月は月見（薯蕷饅頭）・桔梗（<span class="nw">練り切り</span>）・栗の子（栗きんとん）です。※原材料名とアレルゲンは、長月の3種類について表示しています。※写真は一例です。</p>
+          <p class="rte">その月の上生菓子3種類を<span class="nw">2個</span>ずつ詰め合わせました。長月は月見（薯蕷饅頭）・桔梗（<span class="nw">練り切り</span>）・<span class="nw">栗の子</span><span class="nw">（栗きんとん）です。</span><span class="nw">※原材料名と</span>アレルゲンは、長月の<span class="nw">3種類について</span>表示しています。<span class="nw">※写真は</span>一例です。</p>
           <dl>
             <div><dt>原材料名</dt><dd><span class="nw">白いんげん豆</span>（手亡豆）、砂糖、小豆、栗、やまいも、米粉／着色料（<span class="nw">紅麹</span>、<span class="nw">クチナシ</span>）</dd></div>
             <div><dt>アレルゲン</dt><dd>特定原材料等のうち、使用しているのは薯蕷饅頭のやまいもだけです。本品製造工場では、小麦・卵を含む製品を製造しております。</dd></div>
@@ -410,7 +412,7 @@ h1,h2,h3{text-wrap:balance}
           <h3 class="card__heading">初霜<small>はつしも</small></h3>
           <span class="card__badge">羊羹詰合せ・常温</span>
           <p class="price"><span class="nw">2棹</span>入<span class="price-item">2,916円</span>（税込）<br><span class="nw">4棹</span>入<span class="price-item"><span class="nw">5,400円</span></span>（税込）<a class="card__order" href="#order">ご注文フォームへ</a></p>
-          <p class="rte">餡と寒天を練り上げた本練り羊羹と、小豆の粒を入れた小倉羊羹を詰め合わせました。原材料は小豆・白双糖・寒天だけです。本練りは<span class="nw">全国菓子大博覧会</span>で名誉総裁賞<a class="link" href="#note">※</a>を受賞しました。</p>
+          <p class="rte">餡と寒天を練り上げた本練り羊羹と、小豆の粒を入れた小倉羊羹を詰め合わせました。原材料は小豆・白双糖・寒天だけです。本練りは<span class="nw">全国菓子大博覧会</span>で<span class="nw">名誉総裁賞<a class="link" href="#note">※</a>を</span>受賞しました。</p>
           <dl>
             <div><dt>原材料名</dt><dd>小豆、砂糖（白双糖）、寒天</dd></div>
             <div><dt>アレルゲン</dt><dd>特定原材料等は使用しておりません。本品製造工場では、小麦・卵を含む製品を製造しております。</dd></div>
@@ -426,7 +428,7 @@ h1,h2,h3{text-wrap:balance}
           <p class="price"><span class="nw">8個</span>入<span class="price-item"><span class="nw">3,780円</span></span>（税込）<br><span class="nw">16個</span>入<span class="price-item"><span class="nw">7,020円</span></span>（税込）<a class="card__order" href="#order">ご注文フォームへ</a></p>
           <p class="rte">最中（2種類）・一口栗羊羹・桃山の4種類を、<span class="nw">8個</span>入は<span class="nw">2個</span>ずつ、<span class="nw">16個</span>入は<span class="nw">4個</span>ずつ詰め合わせました。桃山は、白餡に卵黄を加えて焼き上げた菓子です。</p>
           <dl>
-            <div><dt>原材料名</dt><dd>小豆、砂糖（和三盆糖、白双糖）、もち米、鶏卵、<span class="nw">白いんげん豆（手亡豆）、栗、寒天</span></dd></div>
+            <div><dt>原材料名</dt><dd>小豆、砂糖（和三盆糖、白双糖）、もち米、鶏卵、<span class="nw">白いんげん豆（手亡豆）、</span>栗、寒天</dd></div>
             <div><dt>アレルゲン</dt><dd>特定原材料等のうち、使用しているのは桃山の卵だけです。本品製造工場では、小麦を含む製品を製造しております。</dd></div>
             <div><dt>賞味期限</dt><dd>製造日から<span class="nw">30日</span>（常温）。お届け時点での日持ちは<span class="nw">20日</span>以上です。</dd></div>
           </dl>
@@ -441,22 +443,22 @@ h1,h2,h3{text-wrap:balance}
     <div class="title-wrapper ani-block"><h2 class="title">贈り物とのし</h2><span class="sub-title">GIFT</span></div>
     <div class="image-with-text__grid">
       <div class="image-with-text__media ani-block">
-        <figure><img src="img/noshi.jpg" alt="蝶結びの水引を刷ったのし紙を掛けた菓子箱と、包装した箱" loading="lazy"><figcaption>蝶結びののし紙</figcaption></figure>
+        <figure><img src="img/noshi.jpg" alt="蝶結びの水引を刷ったのし紙を掛けた菓子箱と、包装した箱" loading="lazy"><figcaption><span class="nw">蝶結びののし紙</span></figcaption></figure>
         <figure><img src="img/gift.jpg" alt="御礼ののし紙" loading="lazy"><figcaption>表書き「御礼」ののし紙</figcaption></figure>
       </div>
       <div class="image-with-text__content ani-block">
-        <h3>のし紙・掛け紙と名入れは無料です</h3>
+        <h3><span class="nw">のし紙・掛け紙</span>と名入れは無料です</h3>
         <p>お中元・お歳暮などのご進物の際は、<a href="#order">ご注文フォーム</a>にご用途と名入れのご希望をご記入ください。表書きはご用途に合わせて当店でお入れいたします。</p>
-        <p>掛け方は内のしも外のしも承ります。内のしは箱に直接<span class="nw">のし紙</span>を掛け、その上から包装紙で包むので、配送の途中で<span class="nw">のし紙</span>が汚れたり破れたりしにくくなります。配送でお贈りになる場合は、内のしをおすすめしております。外のしは箱を包装紙で包んだ上から<span class="nw">のし紙</span>を掛けるので、<span class="nw">表書き</span>が外から見えます。お手渡しの場合は、外のしが一般的です。お迷いの際は、ご注文<span class="nw">フォーム</span>で「当店におまかせ」をお選びください。</p>
-        <p>ご法要やお盆・お彼岸のお供え、そのお返しには、弔事用の掛け紙をご用意しております。水引は黒白・黄白の結び切りで、表書きには「御供」「志」「粗供養」などをお入れいたします。水引の色は地域により異なる場合がございますので、お電話でのご相談を承っております。</p>
-        <p>「法要のお返しに選びました。掛け紙の表書きをお店に相談したところ、うちの地域のしきたりまで教えていただきました」<cite><span class="nw">2025年3月</span>・50代のお客様</cite></p>
+        <p>掛け方は内のしも外のしも承ります。内のしは箱に直接<span class="nw">のし紙</span>を掛け、その上から包装紙で包むので、配送の途中で<span class="nw">のし紙</span>が汚れたり破れたりしにくくなります。配送でお贈りになる場合は、内のしをおすすめしております。外のしは箱を包装紙で包んだ上から<span class="nw">のし紙</span>を掛けるので、<span class="nw">表書き</span>が外から見えます。<span class="nw">お手渡しの場合は、</span>外のしが一般的です。<span class="nw">お迷いの際は、</span>ご注文<span class="nw">フォーム</span>で<span class="nw">「当店におまかせ」を</span>お選びください。</p>
+        <p>ご法要やお盆・お彼岸のお供え、<span class="nw">そのお返しには、</span>弔事用の掛け紙をご用意しております。水引は黒白・黄白の<span class="nw">結び切り</span>で、表書きには「御供」「志」<span class="nw">「粗供養」などを</span>お入れいたします。水引の色は<span class="nw">地域により</span>異なる場合がございますので、お電話でのご相談を承っております。</p>
+        <p>「法要のお返しに選びました。掛け紙の表書きをお店に<span class="nw">相談したところ、</span>うちの地域のしきたりまで教えていただきました」<cite><span class="nw">2025年3月</span>・50代のお客様</cite></p>
       </div>
       <div class="image-with-text__media-item ani-block">
         <h3>箱の大きさ（縦×横×高さ）</h3>
         <ul>
-          <li><b>季</b><span><span class="nw">6個</span>入（18×12×6cm）</span></li>
-          <li><b>初霜</b><span><span class="nw">2棹</span>入（26×12×6cm）・<span class="nw">4棹</span>入（26×26×6cm）</span></li>
-          <li><b>川霧</b><span><span class="nw">8個</span>入（18×14×6cm）・<span class="nw">16個</span>入（27×18×6cm）</span></li>
+          <li><b>季</b><span><span class="nw">6個入（18×12×6cm）</span></span></li>
+          <li><b>初霜</b><span><span class="nw">2棹入（26×12×6cm）</span>・<span class="nw">4棹入（26×26×6cm）</span></span></li>
+          <li><b>川霧</b><span><span class="nw">8個入（18×14×6cm）</span>・<span class="nw">16個入（27×18×6cm）</span></span></li>
         </ul>
       </div>
     </div>
@@ -469,15 +471,15 @@ h1,h2,h3{text-wrap:balance}
     <div class="grid grid--3-col-desktop">
       <article class="grid__item ani-block">
         <div class="img-wrapper"><img src="img/hands.jpg" alt="職人の手と練り切り" loading="lazy"><span class="num">茶の湯の町の菓子屋</span></div>
-        <p>江戸時代、松江藩七代藩主の松平治郷（<span class="nw">不昧公</span>）が広めた茶の湯は、いまも松江の町に受け継がれています。玉水は明治三十二年に白潟で店を開き、代々この町の茶席の上生菓子を作ってまいりました。その上生菓子を、月替わりの<a href="#toki">詰合せ「季」</a>でお届けしています。</p>
+        <p>江戸時代、松江藩七代藩主の松平治郷<span class="nw">（不昧公）が</span>広めた茶の湯は、いまも松江の町に受け継がれています。玉水は明治三十二年に白潟で店を開き、代々この町の茶席の上生菓子を<span class="nw">作ってまいりました。</span><span class="nw">その上生菓子を、</span><span class="nw">月替わりの</span><a href="#toki">詰合せ「季」</a>でお届けしています。</p>
       </article>
       <article class="grid__item ani-block">
         <div class="img-wrapper"><img src="img/anko.jpg" alt="両手ですくった小豆" loading="lazy"><span class="num">毎朝五時に炊く餡</span></div>
-        <p>餡は毎朝5時から、北海道十勝産の小豆と、白餡に使う手亡豆を銅鍋で炊いて作っております。砂糖は菓子に合わせて使い分けております。羊羹の<a href="#hatsushimo">「初霜」</a>には粒の大きい白双糖（ざらめ糖）を、半生菓子の<a href="#kawagiri">「川霧」</a>には白双糖と、徳島や香川の和三盆糖を使っております。</p>
+        <p>餡は毎朝5時から、北海道十勝産の小豆と、白餡に使う手亡豆を銅鍋で炊いて作っております。砂糖は菓子に合わせて使い分けております。羊羹の<span class="nw"><a href="#hatsushimo">「初霜」</a>には</span>粒の大きい白双糖（ざらめ糖）を、半生菓子の<span class="nw"><a href="#kawagiri">「川霧」</a>には</span>白双糖と、徳島や香川の和三盆糖を使っております。</p>
       </article>
       <article class="grid__item ani-block">
         <div class="img-wrapper"><img src="img/tsumeawase.jpg" alt="黒塗りの盆にのせた上生菓子三つ（紫陽花・白い花・青葉にてんとう虫）" loading="lazy"><span class="num">お届けに合わせて作る</span></div>
-        <p>お稽古やご法要の菓子は当日の朝に仕上げ、松江市内のお稽古場やお寺までお届けいたします。通販でお送りする「季」は、お届けの前日か前々日にお作りし、その日のうちに発送いたします。市内へのお届けについては、個数や時間をお電話でご相談ください。</p>
+        <p>お稽古やご法要の菓子は当日の朝に仕上げ、松江市内のお稽古場やお寺までお届けいたします。通販でお送りする<span class="nw">「季」は、</span>お届けの前日か前々日にお作りし、<span class="nw">その日のうちに</span>発送いたします。市内への<span class="nw">お届けについては、</span>個数や時間をお電話でご相談ください。</p>
       </article>
     </div>
     <div class="history ani-block">
@@ -487,7 +489,7 @@ h1,h2,h3{text-wrap:balance}
         <li><b>昭和二十七年</b><span>砂糖の統制が解け、戦中から休んでいた店を二代目が再開する</span></li>
         <li><b>昭和四十八年</b><span>三代目が継ぎ、上生菓子を月替わりにする</span></li>
         <li><b>平成二十年</b><span>四代目（当代）が継ぐ。遠方へ移られたお客様の「同じものを送ってほしい」というお声を受け、通販を始める</span></li>
-        <li><b>平成二十九年</b><span>第二十七回全国菓子大博覧会（三重）にて「<span class="nw">初霜</span>」の本練りが名誉総裁賞<a class="link" href="#note">※</a>を受賞</span></li>
+        <li><b>平成二十九年</b><span>第二十七回全国菓子大博覧会（三重）にて<span class="nw">「初霜」の</span>本練りが名誉総裁賞<a class="link" href="#note">※</a>を受賞</span></li>
       </ol>
     </div>
   </div>
@@ -510,7 +512,7 @@ h1,h2,h3{text-wrap:balance}
     </div>
     <ul class="smaller ani-block">
       <li>「初霜」「川霧」はお届け先<span class="nw">1件</span>につき、代金の合計が税込8,640円以上で送料が無料になります。この合計に「季」の代金は含みません。</li>
-      <li>「季」は<span class="nw">クール</span>便でお送りし、「初霜」「川霧」とは別便になるため、送料も別にかかります。送料無料の対象にはなりません。</li>
+      <li>「季」は<span class="nw">クール</span>便でお送りし、「初霜」<span class="nw">「川霧」とは</span>別便になるため、送料も別にかかります。送料無料の対象にはなりません。</li>
       <li>代金引換手数料は一律<span class="nw">330円</span>です。</li>
       <li>7〜9月は「初霜」「川霧」も<span class="nw">クール</span>便でお送りします。送料は常温便と同じです。</li>
       <li><span class="nw">ヤマト</span>運輸でお届けし、発送後に<span class="nw">お問い合わせ番号</span>をご案内いたします。</li>
@@ -522,7 +524,7 @@ h1,h2,h3{text-wrap:balance}
       </div>
       <div>
         <h3>「初霜」と「川霧」の保存方法</h3>
-        <p>直射日光、高温多湿の場所を避け、常温での保存をお願いいたします。7〜9月に<span class="nw">クール</span>便でお届けした商品も、冷蔵庫に入れると固くなる場合がございますので、そのまま常温で保存してください。開封後はお早めに<span class="nw">お召し上がり</span>ください。</p>
+        <p>直射日光、高温多湿の場所を避け、常温での保存をお願いいたします。<span class="nw">7〜9月に</span><span class="nw">クール</span>便でお届けした商品も、冷蔵庫に入れると<span class="nw">固くなる場合が</span>ございますので、そのまま常温で保存してください。開封後はお早めに<span class="nw">お召し上がり</span>ください。</p>
       </div>
     </div>
   </div>
@@ -532,11 +534,11 @@ h1,h2,h3{text-wrap:balance}
   <div class="page-width">
     <div class="title-wrapper ani-block"><h2 class="title">よくあるご質問</h2><span class="sub-title">FAQ</span></div>
     <div class="sysContent">
-      <div class="txtBlock ani-block"><h3 class="pattern01">1．お届け日と時間帯を指定できますか？</h3><p>はい、お届け日と時間帯は、<a href="#order">ご注文フォーム</a>でご指定いただけます。お届け日は、ご注文日の<span class="nw">5日</span>後からお選びいただけます。なお、「季」を関東・山梨・静岡・長野・九州（福岡を除く）などへお届けする場合は、14時以降の時間帯をお選びください。長野県のうち長野市などへは、18時以降の時間帯をお選びください。</p></div>
-      <div class="txtBlock ani-block"><h3 class="pattern01">2．上生菓子詰合せ「季」の中身を変えることはできますか？</h3><p>「季」はその月の上生菓子3種類を<span class="nw">2個</span>ずつ詰め合わせた品のため、中身のご変更は承っておりません。<span class="nw">召し上がれない</span>食材がございましたら、ご注文の前にお電話でご相談ください。</p></div>
-      <div class="txtBlock ani-block"><h3 class="pattern01">3．領収書は発行できますか？</h3><p>領収書がご入用の場合は、ご注文<span class="nw">フォーム</span>の備考欄に宛名と<span class="nw">但し書き</span>をご記入ください。ご注文者様のご住所へお届けする場合は商品に同封し、別のお届け先へお送りする場合は、ご注文者様宛に別途郵送いたします。領収書には適格請求書発行事業者登録番号を記載いたします。</p></div>
+      <div class="txtBlock ani-block"><h3 class="pattern01">1．お届け日と時間帯を指定できますか？</h3><p>はい、お届け日と時間帯は、<a href="#order">ご注文フォーム</a>でご指定いただけます。お届け日は、ご注文日の<span class="nw">5日</span>後からお選びいただけます。なお、「季」を関東・山梨・静岡・長野・九州<span class="nw">（福岡を除く）などへ</span>お届けする場合は、14時以降の時間帯をお選びください。<span class="nw">長野県のうち</span>長野市などへは、18時以降の時間帯をお選びください。</p></div>
+      <div class="txtBlock ani-block"><h3 class="pattern01">2．上生菓子詰合せ「季」の中身を<span class="nw">変えることは</span>できますか？</h3><p>「季」はその月の上生菓子3種類を<span class="nw">2個</span>ずつ詰め合わせた品のため、中身のご変更は承っておりません。<span class="nw">召し上がれない</span>食材がございましたら、ご注文の前にお電話でご相談ください。</p></div>
+      <div class="txtBlock ani-block"><h3 class="pattern01">3．領収書は発行できますか？</h3><p>領収書がご入用の場合は、ご注文<span class="nw">フォーム</span>の備考欄に宛名と<span class="nw">但し書き</span>をご記入ください。ご注文者様のご住所へお届けする場合は商品に同封し、別のお届け先へ<span class="nw">お送りする場合は、</span>ご注文者様宛に別途郵送いたします。領収書には適格請求書発行事業者登録番号を記載いたします。</p></div>
       <div class="txtBlock ani-block"><h3 class="pattern01">4．複数のお届け先に送れますか？</h3><p>はい、承っております。ご注文<span class="nw">フォーム</span>に入力できるお届け先は<span class="nw">1回</span>につき<span class="nw">1件</span>ですので、お手数ですがお届け先ごとにご注文ください。送料もお届け先ごとにかかります。お電話でもご相談いただけます。</p></div>
-      <div class="txtBlock ani-block"><h3 class="pattern01">5．手提げ袋は付けてもらえますか？</h3><p>箱の数だけ無料でお付けいたします。追加をご希望の場合は、ご注文<span class="nw">フォーム</span>の備考欄に袋の枚数をご記入ください。</p></div>
+      <div class="txtBlock ani-block"><h3 class="pattern01">5．手提げ袋は付けてもらえますか？</h3><p>箱の数だけ無料でお付けいたします。追加を<span class="nw">ご希望の場合は、</span>ご注文<span class="nw">フォーム</span>の備考欄に袋の枚数をご記入ください。</p></div>
     </div>
   </div>
 </section>
@@ -548,7 +550,7 @@ h1,h2,h3{text-wrap:balance}
       <div class="side_navi ani-block">
         <ol class="steps">
           <li><b>一</b><span>詰合せと数量、ご希望のお届け日をお選びください。</span></li>
-          <li><b>二</b><span>ご注文者様・お届け先の情報をご入力ください。のし紙・掛け紙をご希望の方は、掛け方をお選びのうえ、ご用途と名入れもご記入ください。</span></li>
+          <li><b>二</b><span>ご注文者様・お届け先の情報をご入力ください。<span class="nw">のし紙・掛け紙</span>をご希望の方は、掛け方をお選びのうえ、ご用途と名入れもご記入ください。</span></li>
           <li><b>三</b><span>お支払い方法をご指定ください。ご注文内容をご確認のうえ、ご注文を確定してください。</span></li>
         </ol>
         <div class="tel">
@@ -573,7 +575,7 @@ h1,h2,h3{text-wrap:balance}
           <div class="cart-top-date"><label for="date">お届け日<span class="noshi-required">必須</span></label><input id="date" type="text" name="attributes[配送希望日]" value="" placeholder="日付をお選びください" readonly required></div>
           <div class="cart-top-time"><p class="cart-attribute__field"><label for="o-time">時間帯<span class="light">任意</span></label><select id="o-time" name="attributes[配送時間帯]"><option value="指定なし">指定なし</option><option value="0812">午前中</option><option value="1416">14〜16時</option><option value="1618">16〜18時</option><option value="1820">18〜20時</option><option value="1921">19〜21時</option></select></p></div>
         </div>
-        <p class="instructions">「季」を関東・山梨・静岡・長野・九州（福岡を除く）などへお届けする場合は、14時以降の時間帯をお選びください。長野県のうち長野市などへは、18時以降の時間帯をお選びください。</p>
+        <p class="instructions">「季」を関東・山梨・静岡・長野・九州<span class="nw">（福岡を除く）などへ</span>お届けする場合は、14時以降の時間帯をお選びください。<span class="nw">長野県のうち</span>長野市などへは、18時以降の時間帯をお選びください。</p>
         <fieldset>
           <legend>ご注文者様</legend>
           <label for="o-name">お名前<span class="noshi-required">必須</span></label>
@@ -640,7 +642,7 @@ h1,h2,h3{text-wrap:balance}
         <label for="o-note">備考（ご質問・領収書の宛名など）<span class="light">任意</span></label>
         <textarea id="o-note" name="o-note"></textarea>
         <button class="button" type="submit">ご注文内容の確認へ</button>
-        <p class="instructions">お預かりした個人情報は、ご注文の確認、商品の発送、お届けに関するご連絡にのみ利用いたします。詳しくは<a href="#privacy">個人情報の取り扱い</a>をご覧ください。この<span class="nw">フォーム</span>は見本のため、送信してもご注文は届きません。</p>
+        <p class="instructions">お預かりした個人情報は、ご注文の確認、商品の発送、お届けに関する<span class="nw">ご連絡にのみ</span>利用いたします。詳しくは<a class="nw" href="#privacy">個人情報の取り扱い</a>をご覧ください。<span class="nw">このフォームは</span>見本のため、送信してもご注文は届きません。</p>
       </form>
       <div class="drawer__inner" id="order-confirm" hidden></div>
     </div>
@@ -660,7 +662,7 @@ h1,h2,h3{text-wrap:balance}
         <div><dt>定休日</dt><dd>水曜（<span class="nw">1月1日</span>・<span class="nw">2日</span>は休業）</dd></div>
         <div><dt>電話</dt><dd><span class="nw">0852-00-0000</span></dd></div>
         <div><dt>交通</dt><dd>松江駅から徒歩<span class="nw">12分</span>。店舗前に<span class="nw">2台</span>分の駐車場がございます。</dd></div>
-        <div><dt>店頭販売</dt><dd>上生菓子と、店頭限定の琥珀糖「初雁」をご用意しております。お取り置きをご希望の場合は、<span class="nw">お受け取り</span>の<span class="nw">3日</span>前までにお電話でお申しつけください。</dd></div>
+        <div><dt>店頭販売</dt><dd>上生菓子と、店頭限定の琥珀糖「初雁」をご用意しております。お取り置きを<span class="nw">ご希望の場合は、</span><span class="nw">お受け取り</span>の<span class="nw">3日</span>前までにお電話でお申しつけください。</dd></div>
       </dl>
       <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E6%B1%9F%E5%B8%82%E7%99%BD%E6%BD%9F%E6%9C%AC%E7%94%BA" target="_blank" rel="noopener">地図を見る</a>
       </div>
@@ -700,26 +702,26 @@ h1,h2,h3{text-wrap:balance}
       <div><dt>所在地</dt><dd>島根県松江市白潟本町0-0（<span class="nw">架空の住所です</span>）</dd></div>
       <div><dt>電話・<span class="nw">メール</span></dt><dd><span class="nw">0852-00-0000</span>（<span class="nw">9:00〜18:00</span>・水曜定休）／order@example.jp</dd></div>
       <div><dt>販売価格</dt><dd>季　<span class="nw">6個</span>入4,320円、初霜　<span class="nw">2棹</span>入2,916円・<span class="nw">4棹</span>入<span class="nw">5,400円</span>、川霧　<span class="nw">8個</span>入<span class="nw">3,780円</span>・<span class="nw">16個</span>入<span class="nw">7,020円</span>（いずれも税込）</dd></div>
-      <div><dt>商品代金以外の費用</dt><dd>送料（<a href="#shipping">「送料と保存方法」の表</a>のとおり）、代金引換手数料<span class="nw">330円</span>、銀行振込の振込手数料</dd></div>
+      <div><dt>商品代金以外の費用</dt><dd>送料（<a href="#shipping">「送料と保存方法」の表</a>のとおり）、代金引換手数<span class="nw">料330円、</span>銀行振込の振込手数料</dd></div>
       <div><dt>販売数量の制限</dt><dd>ご注文<span class="nw">フォーム</span>では<span class="nw">1種類</span>につき<span class="nw">9箱</span>までお選びいただけます。<span class="nw">10箱</span>以上のご注文は、お電話にて承ります。</dd></div>
-      <div><dt>お申し込みの有効期限</dt><dd>銀行振込の場合、ご注文から<span class="nw">3日</span>以内にご入金がないときは、ご注文を<span class="nw">キャンセル</span>させていただきます。</dd></div>
+      <div><dt>お申し込みの有効期限</dt><dd>銀行振込の場合、ご注文から<span class="nw">3日</span>以内にご入金が<span class="nw">ないときは、</span>ご注文を<span class="nw">キャンセル</span>させていただきます。</dd></div>
       <div><dt>お支払いの時期と方法</dt><dd><span class="nw">クレジットカード</span>はご注文時、銀行振込はご注文から<span class="nw">3日</span>以内、代金引換はお受け取り時</dd></div>
-      <div><dt>お届けの時期</dt><dd>お届け日はいずれの商品もご注文日の<span class="nw">5日</span>後からご指定いただけます。「季」はお届けの前日（東北・新潟・北海道・沖縄は前々日）にお作りし、その日のうちに発送いたします。「<span class="nw">初霜</span>」「<span class="nw">川霧</span>」はご指定のお届け日に合わせて発送いたします。発送の前に、<span class="nw">クレジットカード</span>の場合は決済を、銀行振込の場合はご入金を、代金引換の場合はご注文の内容を確認いたします。銀行振込でご入金の確認が遅れた場合は、ご指定の日にお届けできないことがございます。</dd></div>
+      <div><dt>お届けの時期</dt><dd>お届け日はいずれの商品もご注文日の<span class="nw">5日</span>後からご指定いただけます。「季」はお届けの前日（東北・新潟・北海道・沖縄は前々日）にお作りし、<span class="nw">その日のうちに</span>発送いたします。「<span class="nw">初霜</span>」「<span class="nw">川霧</span>」はご指定のお届け日に合わせて発送いたします。発送の前に、<span class="nw">クレジットカードの場合は</span>決済を、<span class="nw">銀行振込の場合は</span>ご入金を、<span class="nw">代金引換の場合は</span>ご注文の内容を確認いたします。銀行振込でご入金の確認が遅れた場合は、ご指定の日に<span class="nw">お届けできないことが</span>ございます。</dd></div>
       <div><dt>ご注文のキャンセル</dt><dd>「季」はお届け日の<span class="nw">2日</span>前（東北・新潟・北海道・沖縄は<span class="nw">3日</span>前）まで、「初霜」「川霧」は発送の前日まで、お電話で承ります。</dd></div>
-      <div><dt>返品について</dt><dd>食品のため、お客様のご都合による返品はお受けできません。万一、傷み・破損があった場合は、お届けから<span class="nw">2日</span>以内にご連絡ください。代わりの商品をお送りし、送料は当店が負担いたします。</dd></div>
+      <div><dt>返品について</dt><dd>食品のため、お客様のご都合による返品はお受けできません。万一、傷み・破損が<span class="nw">あった場合は、</span>お届けから<span class="nw">2日</span>以内にご連絡ください。代わりの商品をお送りし、送料は当店が負担いたします。</dd></div>
     </dl>
   </details>
   <details class="legal" id="privacy">
     <summary>個人情報の取り扱い</summary>
     <dl>
       <div><dt>利用の目的</dt><dd>ご注文の確認、商品の発送、お届けに関するご連絡に利用いたします。上記以外の目的には利用いたしません。</dd></div>
-      <div><dt>第三者への提供</dt><dd>お届け先のお名前・ご住所・お電話番号を、配送のために配送業者へ提供いたします。法令に基づく場合を除き、ご本人の同意なく第三者へ提供することはございません。</dd></div>
+      <div><dt>第三者への提供</dt><dd>お届け先のお名前・ご住所・お電話番号を、<span class="nw">配送のために</span>配送業者へ提供いたします。<span class="nw">法令に基づく場合を</span>除き、ご本人の同意なく第三者へ<span class="nw">提供することは</span>ございません。</dd></div>
       <div><dt>管理</dt><dd>お預かりした個人情報は、管理責任者を定め、適切に管理しております。</dd></div>
       <div><dt>開示・訂正・削除</dt><dd>ご本人からのご依頼はお電話（<span class="nw">0852-00-0000</span>・<span class="nw">9:00〜18:00</span>・水曜定休）で承ります。</dd></div>
     </dl>
   </details>
   <p class="caption">食品衛生法に基づく営業許可 菓子製造業（<span class="nw">松江保健所</span> <span class="nw">第00-000号・架空</span>）</p>
-  <p class="caption" id="note">御菓子司 玉水は架空の店で、この<span class="nw">ページ</span>は通販<span class="nw">ページ</span>制作の見本です。電話番号・<span class="nw">メールアドレス</span>・お客様の声も架空です。<span class="nw">全国菓子大博覧会</span>は実在の催しですが、※印の受賞は架空の設定です。写真は素材<span class="nw">サイト</span>と<span class="nw">ウィキメディア</span>・<span class="nw">コモンズ</span>のもので、写っている菓子は玉水の商品ではありません。詳しくは<a href="img/credits.html">出典の一覧</a>をご覧ください。<span class="nw">ページ</span>の制作は常夜燈です。<br>次の写真は作者名と<span class="nw">ライセンス</span>を表示する条件で使っています。職人の手と練り切り＝Mcyjerry氏「<a href="https://commons.wikimedia.org/wiki/File:Sankakubou_Wagashi.jpg">Sankakubou Wagashi</a>」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>・切り出し）、月見＝7'o'7氏「<a href="https://commons.wikimedia.org/wiki/File:Jyouyo_manjyu.jpg">Jyouyo manjyu</a>」（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a>・切り出し／切り出した画像も同じ条件で公開）、季＝Rachelle Haun氏「<a href="https://commons.wikimedia.org/wiki/File:Japan-35_(49164328596).jpg">Japan-35</a>」（<a href="https://creativecommons.org/licenses/by/2.0/deed.ja">CC BY 2.0</a>・切り出し）、蝶結びののし紙＝James Gochenouer氏「<a href="https://commons.wikimedia.org/wiki/File:%E3%82%AE%E3%83%95%E3%83%88_(17950768822).jpg">ギフト</a>」（<a href="https://creativecommons.org/licenses/by/2.0/deed.ja">CC BY 2.0</a>・縮小のみ）</p>
+  <p class="caption" id="note">御菓子司 玉水は架空の店で、この<span class="nw">ページ</span>は<span class="nw">通販ページ制作の</span><span class="nw">見本です。</span>電話番号・<span class="nw">メールアドレス</span>・お客様の<span class="nw">声も</span><span class="nw">架空です。</span><span class="nw">全国菓子大博覧会</span>は実在の<span class="nw">催しですが、</span><span class="nw">※印の</span><span class="nw">受賞は</span><span class="nw">架空の</span><span class="nw">設定です。</span>写真は<span class="nw">素材サイトと</span><span class="nw">ウィキメディア・コモンズ</span>の<span class="nw">もので、</span><span class="nw">写っている</span>菓子は<span class="nw">玉水の</span><span class="nw">商品ではありません。</span>詳しくは<a href="img/credits.html">出典の一覧</a>を<span class="nw">ご覧ください。</span><span class="nw">ページの</span>制作は常夜燈です。<br>次の写真は作者名と<span class="nw">ライセンス</span>を表示する条件で<span class="nw">使っています。</span>職人の手と練り切り＝Mcyjerry氏「<a href="https://commons.wikimedia.org/wiki/File:Sankakubou_Wagashi.jpg">Sankakubou Wagashi</a>」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>・<span class="nw">切り出し</span>）、<span class="nw">月見＝7'o'7氏</span>「<a href="https://commons.wikimedia.org/wiki/File:Jyouyo_manjyu.jpg">Jyouyo manjyu</a>」（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a>・<span class="nw">切り出し／</span>切り出した画像も同じ条件で<span class="nw">公開）、</span><span class="nw">季＝Rachelle Haun氏</span>「<a href="https://commons.wikimedia.org/wiki/File:Japan-35_(49164328596).jpg">Japan-35</a>」（<a href="https://creativecommons.org/licenses/by/2.0/deed.ja">CC BY 2.0</a>・<span class="nw">切り出し</span>）、<span class="nw">蝶結びののし紙</span>＝James Gochenouer氏「<a href="https://commons.wikimedia.org/wiki/File:%E3%82%AE%E3%83%95%E3%83%88_(17950768822).jpg">ギフト</a>」（<a href="https://creativecommons.org/licenses/by/2.0/deed.ja">CC BY 2.0</a>・<span class="nw">縮小のみ</span>）</p>
   <p class="footer__copyright">© TAMAMIZU All Rights Reserved.</p>
 </footer>
 
@@ -853,6 +855,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var PAY={'クレジットカード':'ご注文の確定時にお支払い','銀行振込':'ご注文から3日以内にお振り込み、ご入金の確認後に発送','代金引換':'お受け取り時にお支払い'};
   var yen=function(n){return n.toLocaleString('ja-JP')+'円'};
   var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var nw=function(t){return t.split('・').map(function(x){return '<span class="nw">'+x+'</span>'}).join('・')};
   var date=document.getElementById('date'),time=document.getElementById('o-time');
   var noshi=document.getElementById('noshi-select'),noshiType=document.getElementById('noshi-type'),noshiName=document.getElementById('noshi-name');
   form.querySelectorAll('[name="o-dest"]').forEach(function(r){
@@ -899,7 +902,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if(cool)fee.push((normal?'「季」':'')+yen(shipCool)+'（クール便）');
     if(normal)fee.push((cool?names.join(''):'')+(shipNormal?yen(shipNormal):'無料')+(summer?'（クール便）':'（常温便）'));
     var pay=form['o-pay'].value,cod=pay==='代金引換'?330:0;
-    var to=esc(form['o-name'+k].value)+' 様／〒'+esc(form['o-zip'+k].value)+' '+esc(pref+form['o-addr'+k].value);
+    var to=nw(esc(form['o-name'+k].value)+' 様')+'／'+nw('〒'+esc(form['o-zip'+k].value))+' '+esc(pref+form['o-addr'+k].value);
     box.innerHTML='<h3>ご注文内容の確認</h3><dl>'+
       '<dt>ご注文の商品</dt><dd>'+lines.map(function(l){return esc(l[0])+' × '+l[1]}).join('<br>')+'</dd>'+
       '<dt>商品代金</dt><dd>'+yen(sub)+'</dd>'+
@@ -910,15 +913,15 @@ document.addEventListener('DOMContentLoaded', function () {
       '<dt>お届け日</dt><dd>'+date.value.replace(/^(\d+)[-\/]0?(\d+)[-\/]0?(\d+)$/,'$1年$2月$3日')+'　'+esc(time.options[time.selectedIndex].text)+'</dd>'+
       '<dt>お届け先</dt><dd>'+to+'</dd>'+
       '<dt>のし紙・掛け紙</dt><dd>'+(noshi.value
-        ?'ご用途：'+esc(noshiType.value)+'／名入れ：'+(esc(noshiName.value)||'なし')+'／掛け方：'+noshi.value
+        ?'ご用途：'+nw(esc(noshiType.value))+'／名入れ：'+(noshiName.value?nw(esc(noshiName.value)):'なし')+'／掛け方：'+nw(noshi.value)
         :'なし')+'</dd>'+
-      '<dt>キャンセル</dt><dd>「季」はお届け日の2日前（東北・新潟・北海道・沖縄は3日前）まで、「初霜」「川霧」は発送の前日まで、お電話で承ります。食品のため、お客様のご都合による返品はお受けできません。傷み・破損があった場合は、代わりの商品をお送りいたします。</dd>'+
+      '<dt>キャンセル</dt><dd>「季」はお届け日の<span class="nw">2日前</span>（東北・新潟・北海道・沖縄は<span class="nw">3日前</span>）まで、「初霜」<span class="nw">「川霧」は</span>発送の前日まで、お電話で承ります。食品のため、お客様のご都合による返品はお受けできません。傷み・破損があった場合は、代わりの商品をお送りいたします。</dd>'+
       '</dl><div class="cart__ctas"><button class="button drawer__close" type="button" data-back>入力に戻る</button><button class="button" type="button" data-done>ご注文を確定する</button></div>';
     form.hidden=true;box.hidden=false;box.scrollIntoView({block:'start'});
   });
   box.addEventListener('click',function(e){
     if(e.target.matches('[data-back]')){box.hidden=true;form.hidden=false;form.scrollIntoView({block:'start'})}
-    if(e.target.matches('[data-done]'))box.innerHTML='<p>（見本のため送信されていません）実際のページでは、ご注文の確認メールをお送りいたします。</p>';
+    if(e.target.matches('[data-done]'))box.innerHTML='<p>（見本のため送信されていません）実際のページでは、ご注文の<span class="nw">確認メールを</span>お送りいたします。</p>';
   });
 })();
 </script>
