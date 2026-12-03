@@ -37,16 +37,20 @@ h1{font-size:30px;line-height:1.4;letter-spacing:.04em}
 .works-sec{margin-top:56px}
 .works-sec h2{margin-bottom:16px;padding-bottom:6px;border-bottom:1px solid var(--line);font-size:20px;letter-spacing:.04em}
 .works-sec p+p{margin-top:4px}
-.works-point{display:grid;gap:16px}
-.works-point li{padding:20px 24px;background:var(--card);border:1px solid var(--line)}
+.works-point{display:grid;gap:16px;counter-reset:point}
+.works-point li{padding:20px 24px;background:var(--card);border:1px solid var(--line);counter-increment:point}
 .works-point h3{display:flex;gap:12px;align-items:baseline;margin-bottom:6px;font-size:17px;line-height:1.6}
-.works-point .num{flex:none;color:var(--accent);font-size:15px;letter-spacing:.06em}
+.works-point h3::before{content:counter(point,decimal-leading-zero);flex:none;color:var(--accent);font-size:15px;letter-spacing:.06em}
 .works-sec figure{background:var(--card);border:1px solid var(--line)}
 .works-fullfig{max-width:802px;margin-inline:auto}
-.works-full{display:block;max-height:640px;overflow:hidden}
+.works-full{position:relative;display:block;max-height:640px;overflow:hidden}
+.works-full::after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.works-alt{margin-top:20px}
+.works-more{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);padding:6px 16px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--sub);white-space:nowrap}
 .works-sec figcaption{padding:8px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
 .works-phones{display:grid;grid-template-columns:repeat(2,minmax(0,280px));justify-content:center;gap:24px;margin-top:24px}
 .works-admin{display:grid;gap:24px}
+.works-sec .works-link{margin-top:16px}
 .works-demo{margin-top:56px;padding:32px 24px;background:var(--card);border:1px solid var(--line);text-align:center}
 .works-demo a{display:inline-flex;align-items:center;justify-content:center;min-width:260px;min-height:52px;padding:0 28px;background:var(--accent);border:2px solid var(--accent);color:#fff;font-size:16px;letter-spacing:.06em;text-decoration:none;transition:background .3s,color .3s}
 .works-demo a:hover{background:#fff;color:var(--accent)}
@@ -55,11 +59,12 @@ h1{font-size:30px;line-height:1.4;letter-spacing:.04em}
 .works-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:15px}
 .works-nav a{color:var(--accent)}
 .site-footer{padding:24px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);text-align:center}
-p,li,dd,figcaption{text-wrap:pretty;line-break:strict;word-break:auto-phrase}
+p,li,dd,figcaption{line-break:strict;word-break:auto-phrase}
 h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
 .nw{white-space:nowrap}
 @supports not (word-break:auto-phrase){.nwp{white-space:nowrap}}
 @media (max-width:767px){
+  p,li,dd,figcaption{text-wrap:pretty}
   main{padding:32px 16px 56px}
   h1{font-size:24px}
   .works-link{text-align:left}
@@ -74,88 +79,92 @@ h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
 <header class="site-header"><p><a href="../">常夜燈｜制作実績</a></p></header>
 <main>
   <ul class="works-tag">
-    <li>架空サイト制作</li>
-    <li>WordPress（オリジナルテーマ）</li>
+    <li>架空<span class="nw">サイト</span>制作</li>
+    <li>WordPress（<span class="nw">オリジナルテーマ</span>）</li>
   </ul>
   <h1>古民家 穂ノ家</h1>
-  <p class="works-lead">信州上田にある一棟貸しの宿のサイト</p>
-  <figure class="works-main"><img src="img/pc.jpg" alt="古民家 穂ノ家のサイトの最初の画面" width="1280" height="780"></figure>
+  <p class="works-lead">信州上田の一棟貸しの宿</p>
+  <figure class="works-main"><img src="img/pc.jpg" alt="トップページのファーストビュー" width="1280" height="780"></figure>
   <p class="works-link"><a href="../../wp/sample1/">デモサイトを見る</a></p>
 
   <dl class="works-spec">
-    <div><dt>担当範囲</dt><dd><span class="nw">構成 /</span> <span class="nw">原稿 /</span> <span class="nw">デザイン /</span> <span class="nw">コーディング /</span> <span class="nw">WordPress構築</span></dd></div>
-    <div><dt>使用ツール</dt><dd><span class="nw">HTML /</span> <span class="nw">CSS /</span> <span class="nw">JavaScript /</span> <span class="nw">jQuery /</span> <span class="nw">slick /</span> <span class="nw">PHP /</span> <span class="nw">WordPress /</span> <span class="nw">Contact Form 7</span></dd></div>
+    <div><dt>担当範囲</dt><dd><span class="nw">構成 / 原稿 /</span> <span class="nw">デザイン / コーディング /</span> <span class="nw">WordPress構築</span></dd></div>
+    <div><dt>使用<span class="nw">ツール</span></dt><dd><span class="nw">HTML /</span> <span class="nw">CSS /</span> <span class="nw">JavaScript /</span> <span class="nw">jQuery /</span> <span class="nw">slick /</span> <span class="nw">PHP /</span> <span class="nw">WordPress /</span> <span class="nw">Contact Form 7</span></dd></div>
   </dl>
 
   <section class="works-sec">
     <h2>概要</h2>
-    <p>一棟貸しの古民家の宿を営む<span class="nwp">ご主人から、</span><span class="nwp">公式サイトの</span>制作を<span class="nwp">ご依頼いただいた</span><span class="nwp">想定の作品です。</span></p>
-    <p>宿は一日一組限定で、ご主人は<span class="nwp">予約サイトを</span><span class="nwp">通さない</span>直接の<span class="nwp">ご予約を</span><span class="nwp"><span class="nw">増やしたい</span>とお考えです。</span></p>
-    <p>料金、よくあるご質問、施設概要、<span class="nwp"><span class="nw">お問い合わせ</span>フォームまでを</span><span class="nwp">1ページに</span><span class="nwp">まとめ、</span><span class="nwp">WordPressの</span><span class="nwp">オリジナルテーマで</span><span class="nwp">作りました。</span></p>
-    <p>宿の<span class="nwp">名前・所在地・料金等は</span><span class="nwp">架空のものです。</span></p>
+    <p>信州上田にある一棟貸しの<span class="nwp">古民家の</span>宿<span class="nwp"><span class="nw">（一日一組限定）</span>を</span><span class="nwp">想定した</span><span class="nwp"><span class="nw">ホームページ</span>です。</span><span class="nwp">予約<span class="nw">サイト</span>を</span><span class="nwp">通さない</span><span class="nwp">直接予約を</span><span class="nwp"><span class="nw">増やすことを</span></span>目指しました。</p>
+    <p>宿の紹介、料金、<span class="nw">よくあるご質問</span>、<span class="nwp">施設概要、</span><span class="nwp"><span class="nw">お問い合わせ</span><span class="nw">フォーム</span>まで、</span><span class="nwp">すべて</span><span class="nwp">1<span class="nw">ページ</span>に</span><span class="nwp">まとめています。</span><span class="nwp">WordPressの</span><span class="nwp"><span class="nw">オリジナルテーマ</span>で</span><span class="nwp">作成しました。</span>宿の<span class="nwp">名前・所在地・料金は、</span><span class="nw">すべて架空です。</span></p>
   </section>
 
   <section class="works-sec">
-    <h2>コンセプト</h2>
-    <p>宿は築80年の茅葺き民家で、柱や梁は<span class="nwp">囲炉裏の</span>煙で黒くいぶされています。</p>
-    <p>サイトではその黒に弁柄の赤を合わせ、<span class="nwp">和紙の</span><span class="nwp">風合いを</span>出した背景に明朝体の<span class="nwp">文字を</span>組み、古民家の<span class="nwp">落ち着いた</span><span class="nwp">空気を</span><span class="nwp">画面でも</span><span class="nwp">感じられるようにしました。</span></p>
+    <h2><span class="nw">コンセプト</span></h2>
+    <p>宿は築80年の茅葺き民家で、柱や梁は<span class="nwp">囲炉裏の</span>煙で黒く<span class="nwp">いぶされています。</span>古民家の<span class="nwp">落ち着いた</span><span class="nwp">雰囲気を</span><span class="nwp">意識して</span><span class="nwp"><span class="nw">デザイン</span>しました。</span></p>
+    <p>配色は、柱や梁の黒と弁柄の<span class="nwp">赤を</span><span class="nwp">基調にしています。</span><span class="nwp"><span class="nw">フォント</span>は</span>見出し、<span class="nwp">本文ともに</span>明朝体を<span class="nwp">使用しています。</span><span class="nwp">一部の</span><span class="nwp">背景には</span>和紙の画像を<span class="nwp">使い、</span><span class="nwp">古民家の</span><span class="nwp">空気感が</span><span class="nwp">伝わるようにしました。</span></p>
   </section>
 
   <section class="works-sec">
-    <h2>こだわりポイント</h2>
+    <h2>こだわり<span class="nw">ポイント</span></h2>
     <ol class="works-point">
       <li>
-        <h3><span class="num">01</span><span>最初の画面で、宿の姿と<span class="nwp">周りの</span>景色が見え、料金も分かる</span></h3>
-        <p>写真は、紅葉の山を背にした<span class="nwp">茅葺き民家、</span><span class="nwp">夕焼けの</span>水田、盆地の<span class="nwp">町の</span><span class="nwp">3枚で、</span><span class="nwp">順に</span><span class="nwp">切り</span>替わります。</p>
-        <p>宿の名前と<span class="nw">1泊2食付</span>の料金は、<span class="nwp">写真の</span><span class="nwp">上に</span>重ねて置きました。</p>
+        <h3><span><span class="nw">ファーストビュー</span></span></h3>
+        <p>紅葉の山を背にした<span class="nwp">茅葺き民家、</span><span class="nwp">夕焼けの</span>水田、<span class="nwp">盆地の</span><span class="nwp">町という</span><span class="nwp">3枚の</span>写真が、<span class="nwp">順に</span><span class="nw">切り替わります。</span>写真の<span class="nwp">上に</span><span class="nwp">宿の</span><span class="nwp">名前と</span>料金を<span class="nwp">配置し、</span><span class="nwp">最初の</span><span class="nwp">画面で</span>宿の<span class="nwp">姿と</span><span class="nwp">料金を</span><span class="nwp">確認できるようにしました。</span></p>
       </li>
       <li>
-        <h3><span class="num">02</span><span>選んだ宿泊日と人数をフォームへ引き継ぐ</span></h3>
-        <p>写真の下の欄で宿泊日と人数を選び、<span class="nwp">「空室状況のお問い合わせ」を</span><span class="nwp">押すと、</span><span class="nwp">ページ末尾の</span><span class="nwp"><span class="nw">お問い合わせ</span>フォームへ</span><span class="nwp">移ります。</span><span class="nwp">フォームには、</span>選んだ<span class="nwp">宿泊日と</span>人数がすでに<span class="nwp">入っています。</span></p>
+        <h3><span>宿泊日と人数の自動入力</span></h3>
+        <p>写真の下の欄で宿泊日と人数を<span class="nwp">選び、</span><span class="nwp"><span class="nw">「空室状況のお問い合わせ」</span>を</span><span class="nwp">押すと、</span><span class="nwp"><span class="nw">ページ</span>下部の</span><span class="nwp"><span class="nw">フォーム</span>へ</span><span class="nwp">移動します。</span><span class="nwp"><span class="nw">フォーム</span>には、</span>選んだ<span class="nwp">宿泊日と</span><span class="nwp">人数が</span><span class="nwp">入力されています。</span></p>
       </li>
       <li>
-        <h3><span class="num">03</span><span>スマホでは画面の下から<span class="nwp">問い合わせと</span>電話ができる</span></h3>
-        <p>スマホで下へスクロールすると、<span class="nwp">画面の</span>下に<span class="nwp">「空室状況のお問い合わせ」と</span><span class="nwp">「お電話」の</span>ボタンが<span class="nwp">出ます。</span><span class="nwp">ページの</span><span class="nwp">どこからでも、</span><span class="nwp">そのまま</span>宿へ<span class="nwp"><span class="nw">問い合わせ</span>られます。</span></p>
+        <h3><span><span class="nw">スマホ</span>の固定<span class="nw">ボタン</span></span></h3>
+        <p><span class="nw">スマホ</span>では、宿泊日と<span class="nwp">人数を</span><span class="nwp">選ぶ欄を</span><span class="nwp">過ぎると、</span>画面の下に<span class="nwp"><span class="nw">「空室状況のお問い合わせ」</span>と</span><span class="nwp"><span class="nw">「お電話」</span>の</span><span class="nwp"><span class="nw">ボタン</span>が</span><span class="nwp">表示されます。</span></p>
       </li>
       <li>
-        <h3><span class="num">04</span><span>お知らせや電話番号は<span class="nwp">管理画面から</span>更新できる</span></h3>
-        <p>お知らせ、よくあるご質問、<span class="nwp">宿の基本情報</span>（<span class="nw">電話番号など</span>）は、<span class="nwp">ご主人が</span><span class="nwp">管理画面から</span><span class="nwp">更新できます。</span><span class="nwp">フォームの</span><span class="nwp">入力項目と</span><span class="nwp">送信先の</span><span class="nwp">メールアドレスは、</span><span class="nwp"><span class="nw">Contact Form 7</span>の</span><span class="nwp">設定画面で</span><span class="nwp">変えられます。</span></p>
-        <p>管理画面の1か所で電話番号を<span class="nwp">書き換えると、</span>ページ内の5か所の表示、スマホの<span class="nwp">「お電話」</span><span class="nwp">ボタン、</span><span class="nwp">検索エンジン向けの</span><span class="nwp">構造化データの</span>すべてに反映されます。</p>
+        <h3><span>更新のしやすさ</span></h3>
+        <p>お知らせや<span class="nwp"><span class="nw">よくあるご質問</span>は、</span><span class="nwp">管理画面から</span>更新できます。<span class="nwp"><span class="nw">お問い合わせ</span><span class="nw">フォーム</span>は、</span><span class="nwp"><span class="nw">プラグイン</span>の</span><span class="nwp"><span class="nw">Contact Form 7</span>で</span><span class="nwp">実装しました。</span><span class="nwp">入力項目と</span><span class="nwp">送信先の</span><span class="nwp"><span class="nw">メールアドレス</span>も、</span><span class="nwp">管理画面で</span><span class="nwp">変更できます。</span></p>
+        <p>電話番号を管理画面の<span class="nwp"><span class="nw">1か所</span>で</span><span class="nwp">変更すると、</span><span class="nwp"><span class="nw">ページ</span>内の</span><span class="nwp"><span class="nw">5か所</span>の</span><span class="nwp">表示、</span><span class="nw">スマホ</span>の<span class="nw">「お電話」</span><span class="nw">ボタン</span>、<span class="nwp">検索<span class="nw">エンジン</span>向けの</span><span class="nwp">構造化<span class="nw">データ</span>に、</span><span class="nwp">まとめて</span>反映されます。</p>
       </li>
       <li>
-        <h3><span class="num">05</span><span>スマホでも日付や<span class="nwp">プラン名が</span>途中で切れずに読める</span></h3>
-        <p>「12月29日から」や<span class="nwp">「1泊2食付」のような</span>日付や<span class="nwp">プラン名は、</span>スマホでも<span class="nwp">パソコンでも</span><span class="nwp">途中で</span><span class="nwp">折り返さないようにしました。</span></p>
+        <h3><span>改行の位置</span></h3>
+        <p><span class="nw">スマホ</span>でも<span class="nwp"><span class="nw">パソコン</span>でも、</span><span class="nwp">日付や</span><span class="nwp"><span class="nw">プラン</span>名が</span><span class="nwp">途中で</span><span class="nwp">改行されません。</span><span class="nw">たとえば</span><span class="nwp">「<span class="nw">12月29日</span>から」や</span><span class="nw">「1泊2食付」は、</span><span class="nwp">1行に</span>収まります。</p>
       </li>
     </ol>
   </section>
 
   <section class="works-sec">
     <h2>画面</h2>
-    <figure class="works-fullfig"><a class="works-full" href="img/full.jpg" target="_blank" rel="noopener"><img src="img/full.jpg" alt="古民家 穂ノ家のページ全体" width="800" height="8986" loading="lazy"></a><figcaption>パソコン（最初の画面。押すと<span class="nwp">ページ全体の</span><span class="nwp">画像が開きます）</span></figcaption></figure>
+    <figure class="works-fullfig"><a class="works-full" href="img/full.jpg" target="_blank" rel="noopener"><img src="img/full.jpg" alt="トップページ全体" width="800" height="8986" loading="lazy"><span class="works-more">押すと全体の画像が開きます</span></a><figcaption><span class="nw">パソコン</span>（<span class="nw">トップページ</span>全体）</figcaption></figure>
     <div class="works-phones">
-      <figure><img src="img/sp.jpg" alt="スマホで開いた最初の画面" width="600" height="1298" loading="lazy"><figcaption>スマホ（最初の画面）</figcaption></figure>
-      <figure><img src="img/sp-bar.jpg" alt="下端に「空室状況のお問い合わせ」と「お電話」のボタンが出たスマホの画面" width="600" height="1298" loading="lazy"><figcaption>スマホ（下へスクロールした画面）</figcaption></figure>
+      <figure><img src="img/sp.jpg" alt="スマホのファーストビュー" width="600" height="1298" loading="lazy"><figcaption><span class="nw">スマホ</span>（<span class="nw">ファーストビュー</span>）</figcaption></figure>
+      <figure><img src="img/sp-bar.jpg" alt="スマホの固定ボタン" width="600" height="1298" loading="lazy"><figcaption><span class="nw">スマホ</span>（固定<span class="nw">ボタン</span>）</figcaption></figure>
     </div>
   </section>
 
   <section class="works-sec">
     <h2>管理画面</h2>
     <div class="works-admin">
-      <figure><picture><source media="(max-width:767px)" srcset="img/admin-info-sp.jpg" width="600" height="1110"><img src="img/admin-info.jpg" alt="宿の基本情報を変える管理画面" width="1366" height="820" loading="lazy"></picture><figcaption>宿の基本情報の画面。電話番号・<span class="nwp">受付時間</span>・<span class="nwp">休館日</span>・所在地をここで変えられます。</figcaption></figure>
-      <figure><picture><source media="(max-width:767px)" srcset="img/admin-news-sp.jpg" width="560" height="958"><img src="img/admin-news.jpg" alt="お知らせを編集する管理画面" width="1280" height="510" loading="lazy"></picture><figcaption>お知らせの編集画面。タイトルと<span class="nw">本文のほか、</span><span class="nwp">写真や</span>公開日時もここで設定します。</figcaption></figure>
+      <figure><picture><source media="(max-width:767px)" srcset="img/admin-info-sp.jpg" width="600" height="1110"><img src="img/admin-info.jpg" alt="宿の基本情報の画面" width="1366" height="820" loading="lazy"></picture><figcaption>宿の基本情報の画面。電話番号・<span class="nw">受付時間</span>・<span class="nw">休館日</span>・所在地を変更できます。</figcaption></figure>
+      <figure><picture><source media="(max-width:767px)" srcset="img/admin-news-sp.jpg" width="560" height="958"><img src="img/admin-news.jpg" alt="お知らせの編集画面" width="1280" height="510" loading="lazy"></picture><figcaption>お知らせの編集画面。<span class="nw">タイトル</span>や写真、<span class="nwp">公開日時を</span>設定できます。</figcaption></figure>
     </div>
   </section>
 
   <div class="works-demo">
     <a href="../../wp/sample1/">デモサイトを見る</a>
-    <p>お問い合わせフォームは<span class="nwp">見本のため、</span><span class="nwp">入力した</span>内容は送信されません。</p>
+    <p><span class="nw">お問い合わせ</span><span class="nw">フォーム</span>は<span class="nwp">見本のため、</span><span class="nwp">入力した</span>内容は送信されません。</p>
   </div>
 
-  <p class="works-note">写真は、素材サイトと<span class="nwp"><span class="nw">ウィキメディア・コモンズ</span>から</span><span class="nwp">お借りしたものです。</span>作者と<span class="nwp">ライセンスは</span><span class="nw">「<a href="../../wp/sample1/wp-content/themes/honoya/img/credits.html" target="_blank" rel="noopener">画像の出典</a>」の</span>ページに載せています。</p>
+  <section class="works-sec">
+    <h2>別の<span class="nw">デザイン</span>案</h2>
+    <p>同じ内容で、写真を大きく<span class="nwp">見せる</span><span class="nwp"><span class="nw">デザイン</span>案も</span><span class="nwp">制作しました。</span><span class="nwp"><span class="nw">トップページ</span>のほかに、</span><span class="nwp">宿泊プラン、</span><span class="nw">よくあるご質問</span>、<span class="nwp">施設概要、</span><span class="nw">ご予約・お問い合わせ</span>の<span class="nwp">4<span class="nw">ページ</span>を</span><span class="nwp">設けています。</span></p>
+    <figure class="works-alt"><img src="img/photo-charm.jpg" alt="別のデザイン案のトップページ" width="1280" height="780" loading="lazy"><figcaption>別の<span class="nw">デザイン</span>案の<span class="nw">トップページ</span></figcaption></figure>
+    <p class="works-link"><a href="../../wp/sample1/photo/">別のデザイン案を見る</a></p>
+  </section>
+
+  <p class="works-note">写真は、素材<span class="nw">サイト</span>と<span class="nwp"><span class="nw">ウィキメディア</span>・<span class="nw">コモンズ</span>のものを</span><span class="nwp">使用しています。</span><span class="nwp">作者と</span><span class="nwp"><span class="nw">ライセンス</span>は、</span><span class="nwp"><a href="../../wp/sample1/wp-content/themes/honoya/img/credits.html" target="_blank" rel="noopener"><span class="nw">画像の出典一覧</span></a>に</span><span class="nwp">記載しています。</span></p>
 
   <nav class="works-nav" aria-label="制作実績とご相談">
     <a href="../">制作実績の一覧へ</a>
-    <a href="mailto:support@joyatou.com">制作のご相談（support@joyatou.com）</a>
+    <a href="mailto:support@joyatou.com">制作のご相談：support@joyatou.com</a>
   </nav>
 </main>
 <footer class="site-footer">制作：常夜燈</footer>
