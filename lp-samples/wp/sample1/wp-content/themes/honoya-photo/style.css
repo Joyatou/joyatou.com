@@ -1,0 +1,88 @@
+/*
+Theme Name: 古民家 穂ノ家（写真を大きく見せるトップページ）
+Template: honoya
+Author: 常夜燈
+Author URI: https://joyatou.com/
+Description: 料金、よくあるご質問、施設概要、ご予約・お問い合わせを下層ページに分け、トップページは写真を大きく見せる構成にした子テーマです。
+Version: 1.1.0
+*/
+
+.nwp{white-space:nowrap}
+
+.sec_mv{position:relative;z-index:0;height:52vh;min-height:340px;max-height:560px;background:#241a12;overflow:hidden}
+.sec_mv .mv_img,.sec_mv .mv_img img{width:100%;height:100%}
+.sec_mv .mv_img img{object-fit:cover}
+.pagettl{position:absolute;left:28px;top:28px;padding:14px 28px 18px;background:rgba(20,17,14,.82);color:#fff}
+.pagettl__home{display:block;margin-bottom:4px;font-size:14px;letter-spacing:.2em;text-decoration:none}
+.pagettl__home:hover{text-decoration:underline}
+.pagettl h1{font-size:28px;font-weight:600;line-height:1.4;letter-spacing:.16em;font-feature-settings:"palt"}
+
+.desktop-header a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+
+.pagelink{padding:50px 0}
+.pagelink .list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:1190px;margin:0 auto;padding:0 20px}
+.pagelink .item a{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;color:#fff;text-decoration:none;background:#241a12}
+.pagelink .item img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease,opacity .3s}
+.pagelink .item a:hover img{transform:scale(1.04);opacity:.86}
+.pagelink .item span{position:absolute;left:0;bottom:0;padding:14px 26px 15px;background:rgba(20,17,14,.82);font-size:20px;font-weight:600;letter-spacing:.12em;font-feature-settings:"palt"}
+
+.ghj-yado__content .bttn{display:flex;width:fit-content;margin:14px 0 0 auto}
+.sp-fixed a:only-child{grid-column:1/-1}
+
+#stay,.home-charm{overflow-x:clip}
+._access-info__txt p{word-break:keep-all}
+
+@media (min-width:768px){
+  .home ._intro{grid-template-columns:1fr}
+  .home ._intro__slide img{aspect-ratio:21/9}
+  .home ._intro__cont{padding:44px max(20px,calc(50% - 380px))}
+
+  .home .home-charm__sec,.home .home-charm__sec:nth-child(even){display:block;margin:0 calc(50% - 50vw) 64px}
+  .home .home-charm__sec:last-child{margin-bottom:0}
+  .home .home-charm__image{width:100%}
+  .home .home-charm__image img{aspect-ratio:4/3}
+  .home .home-charm__sec .home-charm__main{position:absolute;bottom:32px;left:max(20px,calc(50vw - 575px));width:48%;margin:0}
+  .home .home-charm__sec:nth-child(even) .home-charm__main{left:auto;right:max(20px,calc(50vw - 575px));margin:0}
+
+  .home .pic-grid{grid-template-columns:1fr 1fr;gap:40px 28px}
+  .home .pic-grid figure:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+  .home .pic-grid figure:last-child figcaption{margin-top:0}
+
+  .home .win-slide__wrap{position:relative;display:block;margin:44px calc(50% - 50vw) 0;padding:72px max(20px,calc(50vw - 575px));background:none;box-shadow:none}
+  .home .win-slide__wrap img{position:absolute;inset:0;min-height:0}
+  .home .win-slide__cont{position:relative;width:min(540px,100%);margin-left:auto;background:rgba(255,255,255,.94)}
+}
+@media (min-width:1024px){
+  .home .home-charm__image img{aspect-ratio:21/9}
+  .home .home-charm__sec .home-charm__main{width:440px}
+}
+@media (min-width:768px) and (max-width:1023px){
+  .trans-meth__scrollbox{flex-direction:column;align-items:flex-start}
+  .trans-meth__scrollbox+.trans-meth__scrollbox{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+  .trans-meth__scrollbox>span:nth-child(odd),.trans-meth__scrollbox>span:first-child,.trans-meth__scrollbox>span:last-child{width:auto;min-height:40px;padding:6px 14px;justify-content:flex-start}
+  .trans-meth__scrollbox>span:nth-child(even){flex:none;padding:10px 0 10px 14px;border-left:1px solid #9d968c;text-align:left}
+  .trans-meth__scrollbox>span:nth-child(even)::after{display:none}
+  .trans-meth+.trans-meth .trans-meth__scrollbox>span:nth-child(2){border-left:3px double #555}
+}
+@media (min-width:901px) and (max-width:1100px){
+  .footer-info{grid-template-columns:1fr 1fr 1.4fr}
+}
+@media (max-width:767px){
+  .home .hero{height:auto;min-height:0;max-height:none}
+  .home .hero__slider{height:78vh;min-height:420px}
+  .home .hero__title{position:relative}
+  .home .hero .slick-dots{bottom:4px}
+  .home .sp-fixed{opacity:1;pointer-events:auto}
+
+  .home .pic-grid figure{display:block}
+  .home .pic-grid figcaption{margin-top:10px}
+
+  .sec_mv{height:44vh;min-height:300px}
+  .pagettl{left:0;top:auto;bottom:0;width:100%;padding:10px 18px 14px}
+  .pagettl__home{font-size:12px;margin-bottom:2px}
+  .pagettl h1{font-size:22px}
+  .pagelink{padding:36px 0}
+  .pagelink .list{grid-template-columns:1fr}
+  .pagelink .item span{padding:10px 18px 11px;font-size:17px}
+  .ghj-yado__content .bttn{width:100%;min-width:0}
+}
