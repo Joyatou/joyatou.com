@@ -1,0 +1,95 @@
+/*
+Theme Name: ヨルゼミ 子テーマ
+Template: yoruzemi
+Author: 常夜燈
+Author URI: https://joyatou.com/
+Description: ヨルゼミの公式サイトの子テーマです。トップページに特徴と受講生の声を載せ、カリキュラム、料金、よくある質問、無料説明会の流れとご予約はそれぞれのページで案内します。
+Version: 1.0.0
+*/
+
+.thm-header__nav-list a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:8px}
+
+.news_head01{display:flex;align-items:center;gap:6px;max-width:var(--read);margin:0 auto 12px}
+.news_head01 .section_title01--small{margin:0}
+.news_more01{display:grid;place-items:center;flex:none;width:44px;height:44px;margin:-10px 0}
+.news_more01::before{content:"";grid-area:1/1;width:24px;height:24px;border-radius:50%;background:var(--blue)}
+.news_more01::after{content:"";grid-area:1/1;width:7px;height:7px;margin-left:-3px;border-top:2px solid #fff;border-right:2px solid #fff;transform:rotate(45deg)}
+.news_more01:hover::before{background:var(--blue-ink)}
+/* 本文は日付とラベルの下の行に組む。横に並べると、日付と曜日をまとめた括りが1行目に入らず、1行目の右が大きく空く */
+.news_list li{grid-template-columns:90px 1fr;gap:4px 10px}
+.news_list p{grid-column:1/-1}
+.news_list a{text-decoration:none}
+.news_list a:hover{text-decoration:underline}
+
+.pagelink01{padding:44px 0;background:var(--yellow)}
+.pagelink01__list{display:flex;justify-content:center;gap:20px}
+.pagelink01__list li{flex:0 1 300px}
+.pagelink01__btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:0 24px;border-radius:200px;background:#fff;color:var(--black);font-size:18px;font-weight:700;font-feature-settings:"palt";text-decoration:none;white-space:nowrap;box-shadow:0 4px 0 #c9b700}
+.pagelink01__btn::after{content:"\f138";font:900 20px/1 "Font Awesome 6 Free";color:var(--blue)}
+.pagelink01__btn:hover{color:var(--blue-ink)}
+
+/* h1 の左端を本文の列（--read）の左端にそろえる。黄色の幅は h1 の字の大きさの8倍を下回らないように取る */
+.pagehead01{display:grid;grid-template-columns:max(42%,calc(50% - 100px)) 1fr;height:220px;margin-top:70px;background:var(--yellow)}
+.pagehead01__title{display:flex;align-items:center;padding:0 24px 0 max(20px,calc(50vw - var(--read) / 2))}
+.pagehead01--wide .pagehead01__title{padding-left:max(20px,calc(50vw - 520px))}
+.pagehead01 .section_title01{margin:0;text-align:left;color:var(--black);font-size:40px}
+.pagehead01 .section_title01::after{margin-left:0}
+.pagehead01__img{overflow:hidden}
+.pagehead01__img img{width:100%;height:100%;object-fit:cover;object-position:55% 78%}
+
+.pagelaw01 .legal{margin-top:0}
+#access .addr,#law .addr{word-break:normal}
+
+.seminar_tel01{max-width:var(--read);margin:20px auto 0;font-size:15px;word-break:auto-phrase}
+
+.rs-target p,.faq_define>div dd{max-width:none}
+
+.pagecta01{padding:44px 0;text-align:center;background:var(--navy)}
+.pagecta01 .cta_button{margin-top:0}
+
+.news_entry01{max-width:var(--read);margin:0 auto;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.news_entry01__meta{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+.news_entry01 time{font-family:var(--num);color:var(--mute)}
+.news_entry01 em{font-style:normal;font-size:12px;font-weight:700;padding:1px 10px;border-radius:3px;background:var(--blue-pale);color:var(--blue-ink)}
+.news_back01{max-width:var(--read);margin:20px auto 0}
+.news_back01 a{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;text-decoration:none}
+.news_back01 a::before{content:"\f137";font:900 20px/1 "Font Awesome 6 Free";color:var(--blue)}
+.page-numbers{display:inline-block;min-width:44px;margin-top:20px;text-align:center}
+
+@media (max-width:1080px){
+  .pagehead01 .section_title01{font-size:32px}
+}
+@media (max-width:767px){
+  /* 携帯の固定の帯はいつも出ているので、最初の画面を帯の上で終わらせて、帯が見出しや実績の数字に重ならないようにする */
+  .home .mainvisual{display:flex;flex-direction:column;min-height:calc(100vh - 114px);min-height:calc(100svh - 114px)}
+  .home .mainvisual__maintxt{flex:1 0 auto;height:auto;padding-top:32px;padding-bottom:12px}
+  .pagelink01{padding:32px 0}
+  .pagelink01__list{flex-wrap:wrap;gap:12px}
+  .pagelink01__list li{flex:0 1 calc(50% - 6px)}
+  .pagelink01__btn{gap:8px;min-height:56px;padding:0 10px;font-size:15px}
+  .pagelink01__btn::after{font-size:16px}
+  .pagehead01{grid-template-columns:1fr;grid-template-rows:120px auto;height:auto;margin-top:60px}
+  .pagehead01__img{grid-row:1}
+  .pagehead01__title{padding:22px 20px 26px}
+  .pagehead01 .section_title01{font-size:26px}
+  .pagecta01{padding:32px 0}
+}
+@media (max-width:389px){
+  /* 見出しの列が狭く、WebKit では「12回払いの例」が1〜2字ずつに折れ、表が白い箱の右へはみ出した */
+  .price_table th,.price_table td{padding:12px 10px}
+  .price_table tbody th{width:42%}
+}
+@media (max-width:359px){
+  .price_table tbody th{width:44%;font-size:14px}
+  .price_table .total .price{font-size:26px}
+  .pagelink01__btn{font-size:14px}
+  /* 2列のままだと、どちらかの列で「こんな方におすすめ」か「特定商取引法に基づく表記」が2行に折れる */
+  .thm-footer__inner{grid-template-columns:minmax(0,1fr)}
+  .mainvisual h1{font-size:30px}
+  /* 見出しの列に26%を取ると、所在地と駅からの道順が1行に収まらず、WebKit では表が画面の右へはみ出した */
+  #access .table,#access .table tbody,#access .table tr,#access .table th,#access .table td{display:block;width:auto}
+  #access .table td,#access .table tr+tr th{border-top:0}
+}
+@media print{
+  .pagehead01{margin-top:0}
+}
