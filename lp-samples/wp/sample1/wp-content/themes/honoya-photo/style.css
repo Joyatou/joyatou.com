@@ -7,30 +7,48 @@ Description: 料金、よくあるご質問、施設概要、ご予約・お問�
 Version: 1.1.0
 */
 
-.nwp{white-space:nowrap}
-
 .sec_mv{position:relative;z-index:0;height:52vh;min-height:340px;max-height:560px;background:#241a12;overflow:hidden}
 .sec_mv .mv_img,.sec_mv .mv_img img{width:100%;height:100%}
 .sec_mv .mv_img img{object-fit:cover}
 .pagettl{position:absolute;left:28px;top:28px;padding:14px 28px 18px;background:rgba(20,17,14,.82);color:#fff}
 .pagettl__home{display:block;margin-bottom:4px;font-size:14px;letter-spacing:.2em;text-decoration:none}
 .pagettl__home:hover{text-decoration:underline}
-.pagettl h1{font-size:28px;font-weight:600;line-height:1.4;letter-spacing:.16em;font-feature-settings:"palt"}
+.pagettl__ttl{font-size:28px;font-weight:600;line-height:1.4;letter-spacing:.16em;font-feature-settings:"palt"}
 
 .desktop-header a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
 
 .pagelink{padding:50px 0}
 .pagelink .list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:1190px;margin:0 auto;padding:0 20px}
-.pagelink .item a{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;color:#fff;text-decoration:none;background:#241a12}
-.pagelink .item img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease,opacity .3s}
-.pagelink .item a:hover img{transform:scale(1.04);opacity:.86}
-.pagelink .item span{position:absolute;left:0;bottom:0;padding:14px 26px 15px;background:rgba(20,17,14,.82);font-size:20px;font-weight:600;letter-spacing:.12em;font-feature-settings:"palt"}
+.pagelink .item a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:96px;padding:0 30px;border:1px solid var(--line);background:var(--washi);color:var(--ink);font-size:20px;font-weight:600;letter-spacing:.12em;text-decoration:none;transition:border-color .3s,color .3s}
+.pagelink .item a::after{content:"";flex:none;width:9px;height:9px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.pagelink .item a:hover{border-color:var(--bengara);color:var(--bengara)}
 
 .ghj-yado__content .bttn{display:flex;width:fit-content;margin:14px 0 0 auto}
 .sp-fixed a:only-child{grid-column:1/-1}
+.sp-head{display:none}
 
-#stay,.home-charm{overflow-x:clip}
-._access-info__txt p{word-break:keep-all}
+#stay,#house,.home-charm{overflow-x:clip}
+._access-info>*,._access-info__txt>div{min-width:0}
+._access-info__txt>div{overflow-wrap:anywhere}
+
+.home .win-slide__wrap{position:relative;display:block;margin:44px calc(50% - 50vw) 0;padding:72px max(20px,calc(50vw - 575px));background:none;box-shadow:none}
+.home .win-slide__wrap img{position:absolute;inset:0;min-height:0}
+.home .win-slide__cont{position:relative;width:min(540px,100%);margin-left:auto;background:rgba(255,255,255,.94)}
+
+._access-info--photo{grid-template-columns:1fr}
+._access-info__lead{margin-top:14px;font-size:15px;word-break:auto-phrase}
+._access-info__lead a{border-bottom:1px solid var(--bengara);color:var(--bengara);text-decoration:none}
+
+.reserve-cancel{text-align:center}
+/* 電話の枠を左の列に置くと、フォームと個人情報の取扱いの横が1,000pxほど空くので、1列にして中央に置く */
+.contact_btn_area{grid-template-columns:minmax(0,760px);justify-content:center}
+
+._news__more{margin-top:32px;text-align:center}
+._news-entry time{display:block;font-size:14px;color:var(--mute)}
+._news-entry h1{margin:4px 0 20px;font-size:22px;font-weight:600;line-height:1.5;color:var(--ink)}
+._news-entry img{display:block;width:min(100%,480px);margin-bottom:20px}
+._news .nav-links,._news>.page-numbers{margin-top:24px;text-align:center}
+.page-numbers{display:inline-block;min-width:40px;padding:6px 10px}
 
 @media (min-width:768px){
   .home ._intro{grid-template-columns:1fr}
@@ -44,19 +62,53 @@ Version: 1.1.0
   .home .home-charm__sec .home-charm__main{position:absolute;bottom:32px;left:max(20px,calc(50vw - 575px));width:48%;margin:0}
   .home .home-charm__sec:nth-child(even) .home-charm__main{left:auto;right:max(20px,calc(50vw - 575px));margin:0}
 
-  .home .pic-grid{grid-template-columns:1fr 1fr;gap:40px 28px}
-  .home .pic-grid figure:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-  .home .pic-grid figure:last-child figcaption{margin-top:0}
-
-  .home .win-slide__wrap{position:relative;display:block;margin:44px calc(50% - 50vw) 0;padding:72px max(20px,calc(50vw - 575px));background:none;box-shadow:none}
-  .home .win-slide__wrap img{position:absolute;inset:0;min-height:0}
-  .home .win-slide__cont{position:relative;width:min(540px,100%);margin-left:auto;background:rgba(255,255,255,.94)}
+  .home #house .gallery-container{grid-template-columns:1fr}
+  .home #house .simple-textbox{order:0}
+  .home #house .multiitem img{width:100vw;max-width:none;margin:0 calc(50% - 50vw);aspect-ratio:21/9}
+  /* 本文の幅の箱のままだと、画面の幅いっぱいの写真と左右の端がずれる */
+  .home #house .multiitem__cont{margin:0 calc(50% - 50vw);padding:28px max(20px,calc(50vw - 380px)) 32px;box-shadow:none}
 }
 @media (min-width:1024px){
   .home .home-charm__image img{aspect-ratio:21/9}
+  /* 囲炉裏の写真は上の3分の1が暗い梁で、真ん中で切ると鉄瓶が枠の外に出る */
+  .home .home-charm__sec:first-child .home-charm__image img{object-position:50% 11%}
   .home .home-charm__sec .home-charm__main{width:440px}
+  .home .facility01{grid-template-columns:3fr 2fr}
+
+  .home .home-charm__sec:last-child{display:flex;margin:0}
+  .home .home-charm__sec:last-child .home-charm__image{width:48%}
+  .home .home-charm__sec:last-child .home-charm__image img{aspect-ratio:3/2}
+  .home .home-charm__sec:last-child .home-charm__main{position:relative;left:auto;right:auto;bottom:auto;width:50%;margin:0 -6% 0 0}
+}
+@media (min-width:901px){
+  .contact_tel{position:static;grid-row:auto}
+  .privacy-policy{grid-column:auto}
+}
+@media (min-width:1280px){
+  ._access-info--photo>div{display:grid;grid-template-columns:minmax(0,782px) minmax(240px,1fr);gap:0 40px;align-items:center}
+  ._access-info--photo ._access-info__pic{grid-row:span 2}
+  ._access-info--photo ._access-info__pic img{aspect-ratio:21/9;object-position:50% 60%}
+  ._access-info--photo ._access-info__txt{align-self:end;margin-top:0}
+  ._access-info--photo ._access-info__lead{align-self:start;margin-top:20px}
+}
+@media (max-width:1279px){
+  ._access-info--photo>div{max-width:782px;margin:0 auto}
+  ._access-info--photo ._access-info__pic img{aspect-ratio:3/2}
 }
 @media (min-width:768px) and (max-width:1023px){
+  /* メニューは2段に折れる。中央寄せのまま折ると2段目だけ寄るので、5列の格子にそろえ、貼り付く帯も低くする */
+  html{scroll-padding-top:88px}
+  .desktop-header ul{display:grid;grid-template-columns:repeat(5,1fr)}
+  .desktop-header a{padding:10px 2px;font-size:13px;text-align:center}
+
+  .home .home-charm__sec:last-child{margin:0}
+  .home .home-charm__sec:last-child .home-charm__image img{aspect-ratio:3/2}
+  .home .home-charm__sec:last-child .home-charm__main{position:relative;left:auto;right:auto;bottom:auto;width:88%;margin:-48px 0 0 auto}
+
+  .home .pic-grid{grid-template-columns:1fr}
+  .home .pic-grid figure{display:grid;grid-template-columns:44% 1fr;gap:24px;align-items:center}
+  .home .pic-grid figcaption{margin-top:0}
+
   .trans-meth__scrollbox{flex-direction:column;align-items:flex-start}
   .trans-meth__scrollbox+.trans-meth__scrollbox{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
   .trans-meth__scrollbox>span:nth-child(odd),.trans-meth__scrollbox>span:first-child,.trans-meth__scrollbox>span:last-child{width:auto;min-height:40px;padding:6px 14px;justify-content:flex-start}
@@ -68,21 +120,49 @@ Version: 1.1.0
   .footer-info{grid-template-columns:1fr 1fr 1.4fr}
 }
 @media (max-width:767px){
-  .home .hero{height:auto;min-height:0;max-height:none}
-  .home .hero__slider{height:78vh;min-height:420px}
+  .sp-head{position:fixed;top:0;left:0;right:0;z-index:34;display:flex;align-items:center;height:56px;padding:0 70px 0 18px;background:var(--ink);color:#fff;font-size:15px;letter-spacing:.16em;text-decoration:none;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+  .sp-head.is-show{visibility:visible;opacity:1}
+  .sp-head.is-show~.menu-btn{top:4px;right:4px}
+
+  /* 下に固定した予約の帯（54px）が、最初の画面の宿名と料金に重ならないよう、写真と宿名の枠を帯の上で終える */
+  .home .hero{display:flex;flex-direction:column;height:calc(100vh - 54px);height:calc(100svh - 54px);min-height:480px;max-height:none}
+  .home .hero__slider{flex:1;height:auto;min-height:0}
   .home .hero__title{position:relative}
   .home .hero .slick-dots{bottom:4px}
   .home .sp-fixed{opacity:1;pointer-events:auto}
 
+  .home ._intro__slide img{aspect-ratio:4/3}
+
+  .home .home-charm__sec,.home .home-charm__sec:nth-child(even){margin:0 -20px 12px}
+  .home .home-charm__sec:last-child{margin-bottom:0}
+  .home .home-charm__image img{aspect-ratio:4/5}
+  .home .home-charm__main,.home .home-charm__sec:nth-child(even) .home-charm__main{position:absolute;left:16px;right:16px;bottom:16px;width:auto;margin:0;padding:22px 20px}
+  /* 駅舎は写真の下半分に写るので、縦長に切って枠を重ねると屋根の端しか残らない */
+  .home .home-charm__sec:last-child .home-charm__image img{aspect-ratio:3/2}
+  .home .home-charm__sec:last-child .home-charm__main{position:relative;left:auto;right:auto;bottom:auto;margin:-32px 16px 0}
+
+  .home .multiitem img{aspect-ratio:4/3}
   .home .pic-grid figure{display:block}
   .home .pic-grid figcaption{margin-top:10px}
+
+  .home .win-slide__wrap{margin-top:28px;padding:200px 16px 16px}
+  .home .win-slide__cont{width:auto}
+
+  ._access-info--photo ._access-info__pic{margin:0 -20px}
+  .reserve-cancel .bttn{width:100%;min-width:0}
 
   .sec_mv{height:44vh;min-height:300px}
   .pagettl{left:0;top:auto;bottom:0;width:100%;padding:10px 18px 14px}
   .pagettl__home{font-size:12px;margin-bottom:2px}
-  .pagettl h1{font-size:22px}
+  .pagettl__ttl{font-size:22px}
   .pagelink{padding:36px 0}
   .pagelink .list{grid-template-columns:1fr}
-  .pagelink .item span{padding:10px 18px 11px;font-size:17px}
+  .pagelink .item a{min-height:68px;padding:0 20px;font-size:17px}
   .ghj-yado__content .bttn{width:100%;min-width:0}
+}
+@media (max-width:359px){
+  .ghj-yado__content .bttn{padding:0 12px}
+}
+@media print{
+  .sp-head{display:none!important}
 }

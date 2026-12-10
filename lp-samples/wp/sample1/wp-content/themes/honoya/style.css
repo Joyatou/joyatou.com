@@ -25,7 +25,7 @@ Requires PHP: 8.1
 *,::before,::after{box-sizing:border-box}
 html{scroll-padding-top:62px}
 body{margin:0;font-family:var(--mincho);font-size:16px;line-height:1.8;color:var(--text);background:var(--paper);
-  -webkit-font-smoothing:antialiased;letter-spacing:.02em}
+  -webkit-font-smoothing:antialiased}
 h1,h2,h3,.section-tit__subtit,.bttn,button,.sp-fixed a{font-feature-settings:"palt"}
 #reserve h2,#faq h3{font-feature-settings:normal}
 img{max-width:100%;height:auto;vertical-align:middle}
@@ -49,7 +49,7 @@ ul,ol{padding:0;list-style:none}
 
 .bttn{display:inline-flex;align-items:center;justify-content:center;min-width:228px;height:47px;padding:0 24px;
   border:2px solid var(--bengara);background:var(--bengara);color:#fff;font-size:15px;text-decoration:none;
-  letter-spacing:.04em;transition:background .3s,color .3s}
+  transition:background .3s,color .3s}
 .bttn:hover{background:#fff;color:var(--bengara)}
 .bttn--maroon-ghost{background:#fff;color:var(--bengara)}
 .bttn--maroon-ghost:hover{background:var(--bengara);color:#fff}
@@ -99,6 +99,11 @@ ul,ol{padding:0;list-style:none}
 .pm-searchbar .contact{padding-left:28px;border-left:1px solid #bfb8ad;font-size:14px;line-height:1.6}
 .pm-searchbar .contact__tel{display:block;font-size:26px;font-weight:600;letter-spacing:.06em;color:var(--ink)}
 .pm-searchbar .contact a{text-decoration:none}
+@media (max-width:1100px){
+  .pm-form{flex-wrap:wrap}
+  .pm-form__bttnbox{flex-direction:row;flex:1 1 100%}
+  .pm-form__bttnbox a{width:auto;flex:1}
+}
 
 ._intro{display:grid;grid-template-columns:58% 1fr;align-items:stretch;margin-top:48px}
 ._intro>*{min-width:0}
@@ -131,6 +136,7 @@ ul,ol{padding:0;list-style:none}
 .pic-grid figcaption{margin-top:10px;line-height:1.7}
 .pic-grid figcaption b{display:block;color:var(--ink);font-weight:600}
 .note{max-width:760px;margin:52px auto 0;padding:22px 30px;border:1px solid var(--line);font-size:15px}
+.note p+p{margin-top:8px}
 
 .facility01{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:56px;align-items:stretch}
 .facility02 img{width:100%;aspect-ratio:3/2;object-fit:cover}
@@ -177,6 +183,7 @@ dl.facility02{display:grid;grid-auto-rows:1fr;border-top:1px solid var(--line)}
 ._news{max-width:880px}
 ._news__wrap li{padding:16px 0;border-bottom:1px solid var(--line)}
 ._news__wrap time{display:block;font-size:14px;color:var(--mute)}
+._news__wrap h3{margin:2px 0 4px;font-size:16px;font-weight:600;line-height:1.6;color:var(--ink)}
 ._news__wrap .home-news__item{display:grid;grid-template-columns:1fr 200px;gap:28px;align-items:start}
 .home-news__item img{width:100%;aspect-ratio:4/3;object-fit:cover}
 
@@ -228,20 +235,21 @@ dl.facility02{display:grid;grid-auto-rows:1fr;border-top:1px solid var(--line)}
 .contact_area form{padding:30px 34px;background:#fff;box-shadow:0 0 0 1px var(--line)}
 .contact_area label{display:block;font-size:15px;font-weight:600;color:var(--ink);margin:14px 0 6px}
 .contact_area label:first-of-type{margin-top:0}
-.contact_area label span,.lead span{padding:1px 7px;background:var(--bengara);color:#fff;font-size:12px;font-weight:400;letter-spacing:.06em;vertical-align:1px}
-.contact_area label span{margin-left:.6em}
-.lead span{margin-right:.4em}
-.contact_area label[for="r-note"] span{background:#fff;color:var(--mute);box-shadow:inset 0 0 0 1px #bfb8ad}
+.contact_area label span:not(.nw),.lead>span:first-child{padding:1px 7px;background:var(--bengara);color:#fff;font-size:12px;font-weight:400;letter-spacing:.06em;vertical-align:1px}
+.contact_area label span:not(.nw){margin-left:.6em}
+.lead>span:first-child{margin-right:.4em}
+.contact_area label[for="r-plan"] span,.contact_area label[for="r-access"] span,.contact_area label[for="r-note"] span:not(.nw){background:#fff;color:var(--mute);box-shadow:inset 0 0 0 1px #bfb8ad}
 .lead{font-size:14px;color:var(--mute);margin-bottom:14px}
 .contact_area input,.contact_area select,.contact_area textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid #bfb8ad;border-radius:0;background:#fff;font:inherit;font-size:16px}
 .contact_area textarea{min-height:110px}
-.contact_area button{margin-top:22px;width:100%;height:56px;border:2px solid var(--bengara);background:var(--bengara);color:#fff;font:inherit;font-size:16px;letter-spacing:.04em;cursor:pointer}
+.contact_area button{margin-top:22px;width:100%;height:56px;border:2px solid var(--bengara);background:var(--bengara);color:#fff;font:inherit;font-size:16px;cursor:pointer}
 .contact_area button:hover{background:#fff;color:var(--bengara)}
 .attention{font-size:14px;color:var(--mute);margin-top:10px}
-.attention+p{font-size:14px;margin-top:12px}
+.form-note{font-size:14px;margin-top:12px}
+.form-hint{font-size:14px;color:var(--mute);margin-top:6px}
 
 .reserve{position:fixed;right:0;bottom:40px;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;width:120px;height:62px;
-  background:#fff;color:var(--bengara);border:2px solid var(--bengara);border-right:0;font-size:14px;text-decoration:none;letter-spacing:.04em;
+  background:#fff;color:var(--bengara);border:2px solid var(--bengara);border-right:0;font-size:14px;text-decoration:none;
   opacity:0;pointer-events:none;transition:opacity .3s}
 .reserve.is-show{opacity:1;pointer-events:auto}
 @media (max-width:1389px){
@@ -261,7 +269,7 @@ dl.facility02{display:grid;grid-auto-rows:1fr;border-top:1px solid var(--line)}
 .diamond-list a::before{content:"◇";margin-right:.6em;font-size:11px}
 .site-info{padding-bottom:26px;font-size:12px;color:rgba(255,255,255,.72);text-align:center}
 .site-info a{color:#fff}
-.credit{margin-top:6px}
+.credit{margin-top:16px;font-size:13px}
 .footer-colophon{padding:34px 0;text-align:center;font-size:12px;
   background:
     repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 2px,transparent 2px 22px),
@@ -312,12 +320,10 @@ dl.facility02{display:grid;grid-auto-rows:1fr;border-top:1px solid var(--line)}
   .desktop-header ul{flex-direction:column;text-align:center}
   .desktop-header a{font-size:17px;padding:12px}
   .pm-searchbar .contact{display:none}
-  .pm-form{flex-wrap:wrap}
   .pm-form>div{flex:1 1 40%}
+  .pm-form>div:first-child{flex-basis:100%}
   .pm-form input,.pm-form select{width:100%}
   .pm-form .bttn{flex:1 1 100%;min-width:0}
-  .pm-form__bttnbox{flex-direction:row;flex:1 1 100%}
-  .pm-form__bttnbox a{width:auto;flex:1}
   ._intro,.gallery-container,.win-slide__wrap{grid-template-columns:1fr}
   ._intro__cont{padding:28px 22px}
   .home-charm__sec,.home-charm__sec:nth-child(even),.ghj-yado,.ghj-yado:nth-child(even){flex-direction:column}
@@ -348,7 +354,7 @@ dl.facility02{display:grid;grid-auto-rows:1fr;border-top:1px solid var(--line)}
   .contact_area form{padding:22px 18px}
     .sp-fixed{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:30;opacity:0;pointer-events:none;transition:opacity .3s}
   .sp-fixed.is-show{opacity:1;pointer-events:auto}
-  .sp-fixed a{display:flex;align-items:center;justify-content:center;height:54px;color:#fff;text-decoration:none;font-size:14px;letter-spacing:.04em}
+  .sp-fixed a{display:flex;align-items:center;justify-content:center;height:54px;color:#fff;text-decoration:none;font-size:14px}
   .sp-fixed a:first-child{background:var(--bengara)}
   .sp-fixed a:last-child{background:var(--ink)}
   .footer-wrap{padding-bottom:54px}
@@ -359,6 +365,10 @@ dl.facility02{display:grid;grid-auto-rows:1fr;border-top:1px solid var(--line)}
 }
 @media (min-width:768px){
     .home-charm__sec:nth-child(3) .home-charm__main{width:46%;margin-left:-2%}
+}
+@media (max-width:359px){
+  .pm-form__bttnbox{flex-direction:column}
+  .diamond-list{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
   .fadein{opacity:1;transform:none;transition:none}
@@ -372,8 +382,9 @@ body{line-break:strict}
 p,li,dd,dt,th,td,figcaption{text-wrap:pretty}
 h1,h2,h3{text-wrap:balance}
 h1,h2,h3{word-break:auto-phrase}
-.home-charm__main p,.multiitem__cont p,.pic-grid figcaption,.note,.facility02 figcaption,.facility02 dd,.win-slide__cont li,.ghj-yado__content p,._intro__cont p,.answer,.datalist dd,.contact_tel p,.lead,.attention+p,._access-info__map p,._access-info__txt p,._news__wrap p,.fine,.privacy-policy p{word-break:auto-phrase}
+.home-charm__main p,.multiitem__cont p,.pic-grid figcaption,.note,.facility02 figcaption,.facility02 dd,.win-slide__cont li,.ghj-yado__content p,._intro__cont p,.answer,.datalist dd,.contact_tel p,.lead,.form-note,.form-hint,._access-info__map p,._access-info__txt p,._news__wrap p,.fine,.privacy-policy p{word-break:auto-phrase}
 .nw{white-space:nowrap}
 @supports not (word-break:auto-phrase){.nwp{white-space:nowrap}}
+@media (max-width:374px){.pic-grid figure{display:block}.pic-grid figcaption{margin-top:10px}}
 a[href^="tel:"]{white-space:nowrap}
 a[href^="https://creativecommons.org"]{white-space:nowrap}

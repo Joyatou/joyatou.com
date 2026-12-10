@@ -87,16 +87,23 @@
     });
   }
 
-  // 上の帯で選んだ日と人数を、フォームへ写してから移る。フォームが別のページにあるときは、日と人数をアドレスに付けて移る
+  // 宿泊日は今日より前を選べないようにする。toISOString は世界時で日付を出すので、時差の分を戻してから取る
+  var today = new Date();
+  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  $('#b-date, #r-date').attr('min', today.toISOString().slice(0, 10));
+
+  // 上の帯で選んだ日と泊数と人数を、フォームへ写してから移る。フォームが別のページにあるときは、アドレスに付けて移る
   $('#booking').on('submit', function (e) {
     e.preventDefault();
     var date = $('#b-date').val();
+    var nights = $('#b-nights').val();
     var num = $('#b-num').val();
     if (!$('#reserve-form').length) {
-      window.location.href = this.action.split('#')[0] + '?' + $.param({ date: date, num: num }) + '#reserve';
+      window.location.href = this.action.split('#')[0] + '?' + $.param({ date: date, nights: nights, num: num }) + '#reserve';
       return;
     }
     $('#r-date').val(date);
+    $('#r-nights').val(nights);
     $('#r-num').val(num);
     $('html, body').animate({
       scrollTop: $('#reserve').offset().top - 62
@@ -110,6 +117,9 @@
     if (params.has('date')) {
       $('#r-date').val(params.get('date'));
     }
+    if (params.get('nights')) {
+      $('#r-nights').val(params.get('nights'));
+    }
     if (params.has('num')) {
       $('#r-num').val(params.get('num'));
     }
@@ -120,8 +130,28 @@
     }
   });
 
+  // 上の帯で選んでから宿泊プランや施設概要のページへ寄っても、そこからフォームまで日と泊数と人数を運ぶ
+  var stay = new URLSearchParams(window.location.search);
+  $('#b-date, #b-nights, #b-num').on('change', function () {
+    stay.set('date', $('#b-date').val());
+    stay.set('nights', $('#b-nights').val());
+    stay.set('num', $('#b-num').val());
+  });
+  $('a').on('click', function () {
+    if (!stay.has('num') || this.pathname === location.pathname || !/^#(plan|price-table|cancel|outline|shuttle|tax|access|faq|reserve|reserve-form)$/.test(this.hash)) {
+      return;
+    }
+    var url = new URL(this.href);
+    url.searchParams.set('date', stay.get('date') || '');
+    url.searchParams.set('nights', stay.get('nights') || '');
+    url.searchParams.set('num', stay.get('num'));
+    this.href = url.href;
+  });
+
   // 見本として公開している間は、Contact Form 7 より先に送信を受け取って止める。書き出した静的なページには送り先が無い
   if (window.honoyaSite && honoyaSite.demo) {
+    // Contact Form 7 の入力チェックを読まないので、必須の項目はブラウザに確かめさせてから完了の文を出す
+    $('#reserve-form').removeAttr('novalidate').find('[aria-required="true"]').prop('required', true);
     document.addEventListener('submit', function (e) {
       if (e.target.id !== 'reserve-form') {
         return;
