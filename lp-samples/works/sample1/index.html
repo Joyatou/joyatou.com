@@ -34,6 +34,7 @@ h1{font-size:30px;line-height:1.4;letter-spacing:.04em}
 .works-spec{display:grid;margin-top:24px;padding:20px 24px;background:var(--card);border:1px solid var(--line)}
 .works-spec div{display:grid;grid-template-columns:5.5em 1fr;gap:12px;padding:6px 0}
 .works-spec dt{font-weight:700}
+.works-spec dd{text-wrap:wrap}
 .works-sec{margin-top:56px}
 .works-sec h2{margin-bottom:16px;padding-bottom:6px;border-bottom:1px solid var(--line);font-size:20px;letter-spacing:.04em}
 .works-sec p+p{margin-top:4px}
@@ -65,8 +66,8 @@ p,li,dd,figcaption{line-break:strict;word-break:auto-phrase}
 h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
 .nw{white-space:nowrap}
 @supports not (word-break:auto-phrase){.nwp{white-space:nowrap}}
+@supports (word-break:auto-phrase){@media (max-width:767px){p,li,dd,figcaption{text-wrap:pretty}}}
 @media (max-width:767px){
-  p,li,dd,figcaption{text-wrap:pretty}
   main{padding:32px 16px 56px}
   h1{font-size:24px}
   .works-link{text-align:left}
@@ -74,6 +75,7 @@ h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
   .works-spec div{grid-template-columns:1fr;gap:0}
   .works-point li{padding:16px 18px}
   .works-phones{grid-template-columns:minmax(0,300px)}
+  .works-alt img{aspect-ratio:1/1;object-position:8% 0}
 }
 </style>
 </head>
@@ -96,14 +98,15 @@ h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
 
   <section class="works-sec">
     <h2>概要</h2>
-    <p>信州上田で、古民家を<span class="nwp">一日一組に</span><span class="nwp">丸ごと</span><span class="nwp">貸す宿を</span>想定した<span class="nwp"><span class="nw">ホームページ</span>です。</span><span class="nwp">予約<span class="nw">サイト</span>を</span>通さず、宿に<span class="nwp">直接入る</span><span class="nwp">予約を</span><span class="nwp"><span class="nw">増やすことを</span></span>目指しました。</p>
-    <p>宿の紹介、料金、<span class="nw">よくあるご質問</span>、<span class="nwp">施設概要、</span><span class="nwp"><span class="nw">お問い合わせ</span><span class="nw">フォーム</span>を、</span><span class="nwp">1<span class="nw">ページ</span>に</span><span class="nwp">まとめています。</span><span class="nwp">WordPressの</span><span class="nwp"><span class="nw">オリジナルテーマ</span>で</span><span class="nwp">作成しました。</span>宿の<span class="nwp">名前・所在地・料金は、</span><span class="nw">すべて架空です。</span></p>
+    <p>信州上田の一棟貸しの<span class="nwp">古民家を</span><span class="nwp">想定した</span><span class="nwp"><span class="nw">ホームページ</span>です。</span><span class="nwp">宿への</span><span class="nwp">直接予約を</span><span class="nw">増やすことを目指しました。</span></p>
+    <p>宿の紹介、料金、<span class="nw">よくあるご質問</span>、<span class="nwp">施設概要、</span><span class="nwp"><span class="nw">お問い合わせ</span><span class="nw">フォーム</span>を</span><span class="nwp">整理し、</span><span class="nwp"><span class="nw">ワンページ</span>の</span><span class="nwp">構成にしています。</span><span class="nwp">WordPressの</span><span class="nwp"><span class="nw">オリジナルテーマ</span>で</span><span class="nwp">作成しました。</span></p>
+    <p>宿の<span class="nwp">名前・所在地・料金は、</span><span class="nwp">すべて架空です。</span></p>
   </section>
 
   <section class="works-sec">
     <h2><span class="nw">コンセプト</span></h2>
-    <p>宿は築80年の茅葺き民家で、柱や梁は<span class="nwp">囲炉裏の</span>煙で黒く<span class="nwp">いぶされています。</span>古民家の<span class="nwp">落ち着いた</span><span class="nwp">雰囲気を</span><span class="nwp">意識して</span><span class="nwp"><span class="nw">デザイン</span>しました。</span></p>
-    <p>配色では、柱や梁の黒と弁柄の<span class="nwp">赤を</span><span class="nw">差し色にしています。</span><span class="nwp"><span class="nw">フォント</span>は</span><span class="nwp">見出し、</span><span class="nwp">本文ともに</span>明朝体を<span class="nwp">使用しています。</span><span class="nwp">一部の</span><span class="nwp">背景には</span><span class="nwp">和紙の</span><span class="nwp">画像を</span>使い、<span class="nwp">古民家の</span><span class="nwp">空気感が</span><span class="nwp">伝わるようにしました。</span></p>
+    <p>宿は築80年の茅葺き民家で、柱や梁は<span class="nwp">囲炉裏の</span><span class="nwp">煙で</span><span class="nwp">黒く</span><span class="nwp">いぶされています。</span><span class="nwp">配色では、</span><span class="nwp">その黒を</span><span class="nwp">文字・<span class="nw">ナビ</span>・<span class="nw">フッター</span>に、</span><span class="nwp">弁柄の</span><span class="nwp">赤を</span><span class="nwp"><span class="nw">ボタン</span>・番号に</span><span class="nwp">使用しています。</span></p>
+    <p>見出し、本文ともに明朝体を使用し、<span class="nwp">一部の</span><span class="nwp">背景には</span><span class="nwp">和紙の</span>画像を<span class="nwp">取り入れています。</span></p>
   </section>
 
   <section class="works-sec">
@@ -111,31 +114,27 @@ h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
     <ol class="works-point">
       <li>
         <h3><span><span class="nw">ファーストビュー</span></span></h3>
-        <p>紅葉の山を背にした<span class="nwp">茅葺き民家、</span><span class="nwp">夕焼けの</span>水田、<span class="nwp">盆地の</span><span class="nwp">町という</span><span class="nwp">3枚の</span>写真が、<span class="nwp">順に</span><span class="nw">切り替わります。</span><span class="nwp">写真の</span><span class="nwp">上には</span><span class="nwp">宿の</span><span class="nwp">名前と</span><span class="nwp">料金を</span><span class="nwp">配置しています。</span><span class="nwp">宿の</span><span class="nwp">外観と</span><span class="nwp">料金は、</span><span class="nwp">最初の</span>画面で確認できます。</p>
+        <p>紅葉の山を背にした茅葺き民家、<span class="nwp">夕焼けの</span><span class="nwp">水田、</span><span class="nwp">盆地の</span>町という<span class="nwp">3枚の</span><span class="nwp">写真が、</span>順に<span class="nw">切り替わります。</span>最初の<span class="nwp">画面では、</span><span class="nwp">写真の</span><span class="nwp">上に</span><span class="nwp">宿の</span><span class="nwp">名前と</span><span class="nwp">料金を</span><span class="nwp">配置しています。</span></p>
       </li>
       <li>
-        <h3><span>宿泊日と人数の自動入力</span></h3>
-        <p>写真の下の欄で宿泊日と人数を<span class="nwp">選び、</span><span class="nw">「空室状況のお問い合わせ」</span><span class="nwp"><span class="nw">ボタン</span>を</span><span class="nwp">押すと、</span><span class="nwp"><span class="nw">ページ</span>下部の</span><span class="nw">フォーム</span>へ<span class="nwp">移動します。</span><span class="nwp"><span class="nw">フォーム</span>には、</span><span class="nwp">選んだ</span><span class="nwp">宿泊日と</span><span class="nwp">人数が</span><span class="nwp">入力されています。</span></p>
+        <h3><span>宿泊日・泊数・人数の自動入力</span></h3>
+        <p>写真の下の欄で<span class="nwp">宿泊日・</span><span class="nwp">泊数・</span><span class="nwp">人数を</span><span class="nwp">選び、</span><span class="nw"><span class="nwp">「空室状況のお問い合わせ」</span></span><span class="nwp"><span class="nw">ボタン</span>を</span><span class="nwp">押すと、</span><span class="nwp"><span class="nw">ページ</span>下部の</span><span class="nwp"><span class="nw">フォーム</span>へ</span><span class="nwp">移動します。</span><span class="nwp"><span class="nw">フォーム</span>には</span><span class="nw">その内容が</span><span class="nwp">入っているので、</span><span class="nwp">入力し直す</span><span class="nwp">手間が省けます。</span></p>
       </li>
       <li>
         <h3><span><span class="nw">スマホ</span>の固定<span class="nw">ボタン</span></span></h3>
-        <p><span class="nw">スマホ</span>では、宿泊日と人数を選ぶ<span class="nwp">欄より</span>下へ<span class="nw">スクロール</span>すると、<span class="nwp">画面の下に</span><span class="nw">「空室状況のお問い合わせ」と</span><span class="nw">「お電話」の</span><span class="nw">ボタン</span>が<span class="nwp">表示されます。</span><span class="nwp">ページの</span><span class="nw">途中からでも、</span><span class="nwp">そのまま</span><span class="nwp"><span class="nw">問い合わせ</span>や</span>電話ができます。</p>
+        <p><span class="nw">スマホ</span>では、<span class="nwp">宿泊日・</span><span class="nwp">泊数・</span><span class="nwp">人数を</span><span class="nwp">選ぶ</span><span class="nwp">欄より</span><span class="nwp">下へ</span><span class="nwp"><span class="nw">スクロール</span>すると、</span><span class="nwp">画面の下に</span><span class="nw">「空室状況のお問い合わせ」と</span><span class="nw">「お電話」の</span><span class="nwp"><span class="nw">ボタン</span>が</span><span class="nwp">表示されます。</span><span class="nwp">ページの</span><span class="nw">途中からでも、</span><span class="nwp">そのまま</span><span class="nwp"><span class="nw">問い合わせ</span>や</span><span class="nwp">電話ができます。</span></p>
       </li>
       <li>
         <h3><span>更新のしやすさ</span></h3>
-        <p>お知らせや<span class="nw">よくあるご質問</span>は、<span class="nwp">管理画面から</span><span class="nwp">更新できます。</span><span class="nwp"><span class="nw">お問い合わせ</span><span class="nw">フォーム</span>は</span><span class="nwp"><span class="nw">プラグイン</span>の</span><span class="nwp"><span class="nw">Contact Form 7</span>で</span><span class="nwp">実装しており、</span><span class="nwp">入力項目や</span><span class="nwp">送信先の</span><span class="nwp"><span class="nw">メールアドレス</span>も</span><span class="nwp">変更できます。</span></p>
-        <p>電話番号を管理画面の<span class="nwp"><span class="nw">1か所</span>で</span><span class="nwp">変更すると、</span><span class="nwp"><span class="nw">ページ</span>内の</span><span class="nwp"><span class="nw">5か所</span>の</span><span class="nwp">表示、</span><span class="nw">スマホ</span>の<span class="nw">「お電話」</span><span class="nw">ボタン</span>、<span class="nwp">検索<span class="nw">エンジン</span>向けの</span><span class="nwp">構造化<span class="nw">データ</span>に、</span><span class="nwp">まとめて</span>反映されます。</p>
-      </li>
-      <li>
-        <h3><span>改行の位置</span></h3>
-        <p><span class="nw">スマホ</span>でも<span class="nwp"><span class="nw">パソコン</span>でも、</span><span class="nwp">日付や</span><span class="nwp"><span class="nw">プラン</span>名が</span><span class="nwp">途中で</span><span class="nwp">改行されません。</span><span class="nw">たとえば</span><span class="nwp">「<span class="nw">12月29日</span>から」や</span><span class="nw">「1泊2食付」は、</span><span class="nwp">1行に</span>収まります。</p>
+        <p>お知らせや<span class="nw">よくあるご質問</span>は、<span class="nwp">管理画面から</span><span class="nwp">更新できます。</span><span class="nwp"><span class="nw">お問い合わせ</span><span class="nw">フォーム</span>は</span><span class="nwp"><span class="nw">プラグイン</span>の</span><span class="nwp"><span class="nw">Contact Form 7</span>で</span><span class="nwp">作成しており、</span><span class="nwp">入力項目や</span><span class="nwp">送信先も</span><span class="nwp">変更できます。</span></p>
+        <p>電話番号を管理画面の<span class="nwp"><span class="nw">1か所</span>で</span><span class="nwp">変更すると、</span><span class="nwp"><span class="nw">ページ</span>内の</span><span class="nwp"><span class="nw">5か所</span>の</span><span class="nwp">表示と</span><span class="nwp"><span class="nw">スマホ</span>の</span><span class="nw">「お電話」</span><span class="nwp"><span class="nw">ボタン</span>に</span><span class="nwp">まとめて</span><span class="nwp">反映されます。</span></p>
       </li>
     </ol>
   </section>
 
   <section class="works-sec">
     <h2>画面<span class="nw">イメージ</span></h2>
-    <figure class="works-fullfig"><a class="works-full" href="img/full.jpg" target="_blank" rel="noopener"><img src="img/full.jpg" alt="パソコンのページ全体" width="800" height="8986" loading="lazy"><span class="works-more">画像を押すと全体が開きます</span></a><figcaption><span class="nw">パソコン</span>（<span class="nw">ページ</span>全体）</figcaption></figure>
+    <figure class="works-fullfig"><a class="works-full" href="img/full.jpg" target="_blank" rel="noopener"><img src="img/full.jpg" alt="パソコンのページ全体" width="800" height="9145" loading="lazy"><span class="works-more">全体の画像を見る</span></a><figcaption><span class="nw">パソコン</span>（<span class="nw">ページ</span>全体）</figcaption></figure>
     <div class="works-phones">
       <figure><img src="img/sp.jpg" alt="スマホのファーストビュー" width="600" height="1298" loading="lazy"><figcaption><span class="nw">スマホ</span>（<span class="nw">ファーストビュー</span>）</figcaption></figure>
       <figure><img src="img/sp-bar.jpg" alt="スマホの固定ボタン" width="600" height="1298" loading="lazy"><figcaption><span class="nw">スマホ</span>（固定<span class="nw">ボタン</span>）</figcaption></figure>
@@ -145,24 +144,24 @@ h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
   <section class="works-sec">
     <h2>管理画面</h2>
     <div class="works-admin">
-      <figure><picture><source media="(max-width:767px)" srcset="img/admin-info-sp.jpg" width="600" height="1110"><img src="img/admin-info.jpg" alt="宿の基本情報の画面" width="1366" height="820" loading="lazy"></picture><figcaption>宿の基本情報の画面。電話番号・<span class="nw">受付時間</span>・<span class="nw">休館日</span>・所在地を変更できます。</figcaption></figure>
-      <figure><picture><source media="(max-width:767px)" srcset="img/admin-news-sp.jpg" width="560" height="958"><img src="img/admin-news.jpg" alt="お知らせの編集画面" width="1280" height="510" loading="lazy"></picture><figcaption>お知らせの編集画面。<span class="nw">タイトル</span>や写真、<span class="nwp">公開日時を</span>設定できます。</figcaption></figure>
+      <figure><picture><source media="(max-width:767px)" srcset="img/admin-info-sp.jpg" width="600" height="1110"><img src="img/admin-info.jpg" alt="宿の基本情報の画面" width="1366" height="820" loading="lazy"></picture><figcaption>宿の基本情報の画面。電話番号・<span class="nw">受付時間</span>・<span class="nw">休館日</span>・<span class="nwp">所在地を</span><span class="nwp">変更できます。</span></figcaption></figure>
+      <figure><picture><source media="(max-width:767px)" srcset="img/admin-news-sp.jpg" width="560" height="958"><img src="img/admin-news.jpg" alt="お知らせの編集画面" width="1280" height="510" loading="lazy"></picture><figcaption>お知らせの編集画面。<span class="nw">タイトル</span>や写真、<span class="nwp">公開日時を</span><span class="nwp">設定できます。</span></figcaption></figure>
     </div>
   </section>
 
   <div class="works-demo">
     <a href="../../wp/sample1/">デモサイトを見る</a>
-    <p><span class="nw">お問い合わせ</span><span class="nw">フォーム</span>は<span class="nwp">見本のため、</span><span class="nwp">入力した</span>内容は送信されません。</p>
+    <p><span class="nw">お問い合わせ</span><span class="nw">フォーム</span>は<span class="nwp">見本のため、</span><span class="nwp">入力した</span><span class="nwp">内容は</span><span class="nwp">送信されません。</span></p>
   </div>
 
   <section class="works-sec">
     <h2>別の<span class="nw">デザイン</span>案</h2>
-    <p>同じ内容で、写真を大きく<span class="nwp">見せる</span><span class="nwp"><span class="nw">デザイン</span>案も</span><span class="nwp">制作しました。</span><span class="nwp">こちらは、</span><span class="nw">トップページ</span>、<span class="nwp">宿泊プラン、</span><span class="nw">よくあるご質問</span>、<span class="nwp">施設概要、</span><span class="nwp"><span class="nw">ご予約・お問い合わせ</span>の</span><span class="nwp">5ページで</span><span class="nwp">構成しています。</span></p>
-    <figure class="works-alt"><img src="img/photo-charm.jpg" alt="別のデザイン案のトップページ" width="1280" height="780" loading="lazy"><figcaption>別の<span class="nw">デザイン</span>案の<span class="nw">トップページ</span></figcaption></figure>
+    <p>同じ内容で、写真を大きく<span class="nwp">見せる</span><span class="nwp"><span class="nw">デザイン</span>案も</span><span class="nwp">制作しました。</span><span class="nwp">こちらは、</span><span class="nw">トップページ</span>、<span class="nwp">宿泊プラン、</span><span class="nw">よくあるご質問</span>、<span class="nwp">施設概要・</span><span class="nwp">交通<span class="nw">アクセス</span>、</span><span class="nw">ご予約・お問い合わせ</span>、<span class="nwp"><span class="nw">お知らせ</span>の</span><span class="nwp"><span class="nw">ページ</span>で</span><span class="nwp">構成しています。</span></p>
+    <figure class="works-alt"><img src="img/photo-charm.jpg" alt="別のデザイン案のトップページ（穂ノ家の魅力）" width="1280" height="780" loading="lazy"><figcaption>別の<span class="nw">デザイン</span>案の<span class="nw">トップページ</span><span class="nw">（穂ノ家の魅力）</span></figcaption></figure>
     <p class="works-link"><a href="../../wp/sample1/photo/">別のデザイン案を見る</a></p>
   </section>
 
-  <p class="works-note">素材<span class="nw">サイト</span>と<span class="nw">ウィキメディア</span>・<span class="nw">コモンズ</span>の<span class="nwp">写真を</span><span class="nwp">使用しています。</span>作者と<span class="nwp"><span class="nw">ライセンス</span>は、</span><span class="nwp"><a href="../../wp/sample1/wp-content/themes/honoya/img/credits.html" target="_blank" rel="noopener"><span class="nw">画像の出典一覧</span></a>に</span>記載しています。</p>
+  <p class="works-note">素材<span class="nw">サイト</span>と<span class="nw">ウィキメディア</span>・<span class="nw">コモンズ</span>の<span class="nwp">写真を</span><span class="nwp">使用しています。</span><span class="nwp">作者と</span><span class="nwp"><span class="nw">ライセンス</span>は、</span><span class="nwp"><a href="../../wp/sample1/wp-content/themes/honoya/img/credits.html" target="_blank" rel="noopener"><span class="nw">画像の出典一覧</span></a>に</span><span class="nwp">記載しています。</span></p>
 
   <nav class="works-nav" aria-label="制作実績とご相談">
     <a href="../">制作実績の一覧へ</a>
