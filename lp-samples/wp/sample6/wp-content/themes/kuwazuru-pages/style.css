@@ -1,0 +1,69 @@
+/*
+Theme Name: 桑水流精機 子テーマ
+Template: kuwazuru
+Author: 常夜燈
+Author URI: https://joyatou.com/
+Description: 桑水流精機の採用サイトの子テーマです。トップページに代表メッセージと仕事の紹介を載せ、加工担当の一日と入社後の教育、募集要項、よくある質問、見学・応募・ご質問はそれぞれのページで案内します。
+Version: 1.0.0
+*/
+
+.gnav--link[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:2px;text-underline-offset:8px}
+
+.pagehero{position:relative;display:flex;align-items:flex-end;height:360px;overflow:hidden;background:#1d2530}
+.pagehero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pagehero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,22,32,.75) 0%,rgba(15,22,32,.35) 100%)}
+.pagehero__title{position:relative;z-index:1;padding:0 40px 44px max(40px,calc(50% - 560px));color:#fff}
+.pagehero .decoration_ttl{color:var(--sky)}
+.pagehero .heading-2::after{background:var(--sky)}
+.pagehero + section > .inner:first-child > :first-child{margin-top:0}
+.c-title__sub:first-child{margin-top:0}
+
+#contents{padding-top:0}
+.c-contents{border-bottom:1px solid var(--line)}
+.c-contents a{display:grid;grid-template-columns:11em 1fr 3.5rem;align-items:center;gap:0 24px;min-height:112px;padding:20px 0 20px 10px;border-top:1px solid var(--line);font-size:20px;font-weight:700;line-height:1.5;text-decoration:none;transition:background .25s}
+.c-contents .decoration_ttl{font-size:40px}
+.c-contents a::after{content:"";justify-self:center;width:12px;height:12px;border-top:2px solid var(--blue);border-right:2px solid var(--blue);transform:rotate(45deg)}
+.c-contents a:hover{background:var(--pale)}
+.c-contents li:last-child a{border-top:0;background:var(--entry);color:#fff}
+.c-contents li:last-child a:hover{background:var(--entry-d)}
+.c-contents li:last-child .decoration_ttl{color:#fff}
+.c-contents li:last-child a::after{border-color:#fff}
+
+/* 写真の暗い帯のすぐ下に暗い地の節が続くと、ページの頭と本文の境目が見えない */
+#visit.cta{background:var(--pale)}
+
+/* 3列目の札だけ中身の幅で列が広がり、写真と見出しの位置がずれていた。
+   最初の画面の札は右端を止めないと、768pxで4つ目が画面の右端の8px手前まで出る */
+@media (min-width:768px){
+  .hero-txtwrap{right:max(40px,calc(50% - 560px))}
+  .posts-people{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* 先輩の声を3列にすると本文が1行11〜13字になり、帯も2行に折れる */
+@media (min-width:768px) and (max-width:1023px){
+  .hero--txt{gap:8px 12px}
+  .hero--txt li{padding:2px 10px}
+  .posts-people{grid-template-columns:1fr;gap:48px}
+  .post-people{display:grid;grid-template-columns:240px 1fr;grid-template-rows:auto auto 1fr;column-gap:32px;align-items:start}
+  .post-people img{grid-row:1/4}
+  .post-people .people-info{justify-self:start;margin-top:0}
+}
+
+@media (max-width:767px){
+  .pagehero{height:200px;margin-top:0}
+  .pagehero__title{padding:0 20px 22px}
+  .pagehero .decoration_ttl{font-size:36px}
+  .pagehero .heading-2{margin-top:8px}
+  .pagehero .heading-2::after{margin-top:10px}
+  .c-contents a{grid-template-columns:1fr 2.5rem;gap:2px 12px;min-height:0;padding:16px 0 16px 4px;font-size:17px}
+  .c-contents .decoration_ttl{grid-column:1;font-size:28px}
+  .c-contents__name{grid-column:1}
+  .c-contents a::after{grid-column:2;grid-row:1/3}
+}
+
+/* 2列の数字の札は、狭い幅で「2026年度の予定です。」が2行に割れて語尾だけが残るので、字間と左右の余白を詰めて1行に収める */
+@media (max-width:374px){
+  .p-number__table{gap:8px}
+  .number--item{padding-right:3px;padding-left:3px}
+  .number--item p:not([class]){letter-spacing:0}
+}
