@@ -1,0 +1,109 @@
+/*
+Theme Name: ハカル勤怠 子テーマ
+Template: hakaru
+Author: 常夜燈
+Author URI: https://joyatou.com/
+Description: ハカル勤怠のサイトの子テーマです。トップページに選ばれる理由と導入事例を載せ、機能一覧、料金プラン、導入までの流れ、資料請求と無料トライアルのフォームはそれぞれのページで案内します。
+Version: 1.0.0
+*/
+
+/* 機能一覧のページでは「法令への対応」も、導入までの流れのページでは「よくある質問」もページの中の節を指すが、印はページそのものの項目にだけ付ける */
+.header__lists a[aria-current="page"]:not([href*="#"]),.header__lists a[aria-current="page"][href="#top"]{color:var(--main);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+
+.page-head{padding-top:72px;border-bottom:1px solid var(--line);background:#fff}
+.page-head .inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding-top:44px;padding-bottom:40px}
+.h1_ttl{font-size:40px;font-weight:700;line-height:1.4;letter-spacing:.02em;color:var(--ink)}
+.page-head .cv-btn-band__ctn{margin-top:0}
+/* 先頭の節は見出しをページの h1 に譲ったので、見出しの余白の代わりに上の線との間だけを空ける */
+.page-body>.section:first-child .inner{padding-top:64px}
+.page-body .global-signup-form{margin-top:0}
+/* 選択肢の下に、それぞれを選ぶと何が届くかを並べる（説明の文は functions.php で足す） */
+.page-body .fg__radio-group-ctn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+.fg__radio-note{margin:0;font-size:13px;line-height:1.7;color:var(--mute);text-wrap:pretty;word-break:auto-phrase}
+.page-content{max-width:960px;line-height:1.85}
+.page-content p{text-wrap:pretty;word-break:auto-phrase}
+.page-content>*+*{margin-top:1em}
+
+/* 見出しの無い案内の札がお知らせの見出しに寄って見えないよう、札の下からお知らせの見出しまでを節の切れ目と同じ120pxにする（お知らせの上の余白64pxと合わせて） */
+#contents .inner{padding-top:96px;padding-bottom:56px}
+.contents_items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.contents_item{display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px 20px 28px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.06);font-size:18px;font-weight:700;line-height:1.5;color:var(--ink);text-decoration:none;transition:border-color .25s,opacity .8s ease,transform .8s ease}
+.contents_item .fa-solid{display:flex;align-items:center;justify-content:center;width:66px;height:66px;border-radius:50%;background:#edf5db;color:var(--main);font-size:28px}
+.contents_item span{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.contents_item span::after{content:"";flex:none;width:8px;height:8px;border-top:2px solid var(--main);border-right:2px solid var(--main);transform:rotate(45deg)}
+.contents_item:hover{border-color:var(--main)}
+
+.news_head{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:56px}
+.news_head .h2_ttl{margin:0}
+.news_more{display:grid;place-items:center;flex:none;width:44px;height:44px}
+.news_more::before{content:"";grid-area:1/1;width:30px;height:30px;border-radius:50%;background:var(--main)}
+.news_more::after{content:"";grid-area:1/1;width:8px;height:8px;margin-left:-3px;border-top:2px solid #fff;border-right:2px solid #fff;transform:rotate(45deg)}
+.news_more:hover::before{background:var(--main-d)}
+.news_list a{color:var(--main-d);text-underline-offset:4px}
+.news_list a:hover{text-decoration:none}
+
+.news_entry{max-width:960px;margin:0 auto;padding:0 12px 24px;border-bottom:1px solid var(--line)}
+.news_entry time{display:block;margin-bottom:8px;font-size:13px;color:var(--mute)}
+.news_entry p{line-height:1.85;text-wrap:pretty;word-break:auto-phrase}
+.news_back{max-width:960px;margin:20px auto 0}
+.news_back a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding-left:40px;font-weight:700;text-decoration:none}
+.news_back a::before{content:"";position:absolute;left:0;top:7px;width:30px;height:30px;border-radius:50%;background:var(--main)}
+.news_back a::after{content:"";position:absolute;left:13px;top:18px;width:8px;height:8px;border-top:2px solid #fff;border-left:2px solid #fff;transform:rotate(-45deg)}
+
+/* ページの9つを5つと4つの2列に割り、規約と会社概要は3列目に分ける。ページを1列に9つ積むと、規約の列の下が大きく空く */
+.footer__nav{grid-template-columns:repeat(3,auto);grid-template-rows:repeat(5,auto)}
+.footer__nav a:nth-child(n+10){grid-column:3}
+/* 白い地の節が続く所は、上の節の下の余白だけで区切る。ロゴの帯の下と選ばれる理由の下が、ほかの節の切れ目より広く空いていた */
+.top2-logo-slider-v8__inner+.section>.inner{padding-top:94px}
+#reason+.section>.inner{padding-top:0}
+/* 現れる前の部品は24px下にずれているので、そのまま着地を測るとヘッダーの下にもぐる */
+.scrollanime[id]{scroll-margin-top:24px}
+@media (prefers-reduced-motion:reduce){.scrollanime[id]{scroll-margin-top:0}}
+/* WebKit は続けて並んだ nowrap の括りを、欄の幅を決める時に1つの塊として扱い、列を押し広げることがある */
+.results-case-slider__item{grid-template-columns:320px minmax(0,1fr)}
+.check-list li{min-width:0}
+/* リンクの後ろの「に」だけを行頭へ送らないよう、リンクと「に」を括る。リンクの中は「・」の後ろで折れるようにしておく */
+.check-list .nwp>a{white-space:normal}
+
+@media (max-width:1023px){
+  .h1_ttl{font-size:32px}
+}
+/* 資料請求と無料トライアルの札を3列に並べると、札の中が1行12〜13字になり、「お電話でのお問い合わせ」も2行に折れる */
+@media (min-width:768px) and (max-width:1023px){
+  .footer-cta__items{grid-template-columns:minmax(0,1fr);gap:16px}
+  .footer-cta__item{display:grid;grid-template-columns:66px minmax(0,1fr) 220px;column-gap:20px;align-items:center;padding:24px}
+  .footer-cta__item .fa-solid{grid-row:1/3;margin:0}
+  .footer-cta__item h3{grid-column:2;align-self:end;margin:0}
+  .footer-cta__item p{grid-column:2;align-self:start;margin:6px 0 0}
+  .footer-cta__item .btn{grid-column:3;grid-row:1/3;margin:0}
+  .footer-cta__item b{grid-column:3;grid-row:1;align-self:end;margin:0;text-align:center}
+  .footer-cta__item b+p{grid-column:3;grid-row:2;margin:4px 0 0;text-align:center}
+}
+@media (max-width:767px){
+  .page-head{padding-top:60px}
+  .page-head .inner{padding-top:28px;padding-bottom:26px}
+  .h1_ttl{font-size:26px}
+  /* 携帯の幅では、申し込みのボタンを下の固定の帯に任せる */
+  .page-head .cv-btn-band__ctn{display:none}
+  .page-body>.section:first-child .inner{padding-top:44px}
+  .page-body>#price:first-child .inner{padding-top:64px}
+  .top2-logo-slider-v8__inner+.section>.inner{padding-top:54px}
+  #contents .inner{padding-top:56px;padding-bottom:16px}
+  .page-body .fg__radio-group-ctn{grid-template-columns:minmax(0,1fr)}
+  .page-body .fg__radio-group-ctn .first label{order:1}
+  #kind-trial-note{order:2;margin-bottom:6px}
+  .page-body .fg__radio-group-ctn .last label{order:3}
+  #kind-doc-note{order:4}
+  /* 金額を1行に保つと、320pxでは項目と金額の最短の幅の和が白い札より広くなり、表が札の右へはみ出す。項目の「（初期設定の代行）」も1行に収まらない。金額は括りの境目で折る */
+  .price-table__option td:nth-child(2){white-space:normal}
+  .contents_items{grid-template-columns:minmax(0,1fr);gap:12px}
+  .contents_item{flex-direction:row;gap:14px;padding:14px 18px;font-size:16px}
+  .contents_item .fa-solid{flex:none;width:44px;height:44px;font-size:20px}
+  .contents_item span{flex:1;justify-content:space-between}
+  .news_head{margin-bottom:34px}
+  .footer__nav{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto)}
+  .footer__nav a:nth-child(n+10){grid-column:auto}
+  .results-case-slider__item{grid-template-columns:minmax(0,1fr)}
+  /* 携帯の下の帯は最初から出す。最初の画面のボタンは489pxまでに収まり、帯の54pxと重ならない */
+  .banner-modal-btn{visibility:visible;transform:none}
+}
