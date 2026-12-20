@@ -240,7 +240,7 @@ ul,ol{padding:0;list-style:none}
   p,li,dd,dt,th,td,figcaption,summary,label,h3{word-break:auto-phrase}
   .footer .caption{word-break:normal}
 }
-@media (min-width:768px) and (max-width:1100px){
+@media print,(min-width:768px) and (max-width:1100px){
   .bottom-ul{justify-content:space-around;gap:0}
   .list-menu__item{padding:8px 4px;font-size:13px;letter-spacing:var(--track-s)}
 }
@@ -252,7 +252,7 @@ ul,ol{padding:0;list-style:none}
   .footer__blocks-wrapper{grid-template-columns:1fr 1fr}
   .footer .tel{grid-column:1/-1}
 }
-@media (max-width:767px){
+@media screen and (max-width:767px){
   html{scroll-padding-top:69px}
   .side_navi{position:static}
   .section,#news,#products,#about{padding:56px 0}
@@ -302,12 +302,35 @@ ul,ol{padding:0;list-style:none}
   .ani-block{opacity:1;transform:none;transition:none}
 }
 @media print{
+  /* 左右を狭くするのは、既定の余白だと紙の幅が767px以下と判定され、並びが携帯用に変わるため */
+  @page{margin:10mm 5mm}
   /* Chromeの印刷は背景を既定で外すので、色の帯に置いた白い文字が紙に溶ける。背景も印刷させる */
   html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .ani-block{opacity:1!important;transform:none!important}
   .header{position:static}
   .sp-show,.header__notice{display:none!important}
   .legal dl{display:block}
+  /* ページの境で、見出しだけが残ることと、カードや表の行が割れることを防ぐ */
+  body{zoom:.88}
+  h1,h2,h3,h4{break-inside:avoid;break-after:avoid}
+  label,summary{break-after:avoid}
+  tr,figure,img,summary,footer,dl>div,form :has(>input,>select,>textarea){break-inside:avoid}
+  details::details-content{content-visibility:visible;block-size:auto}
+  summary::after{display:none!important}
+  details{break-inside:avoid}
+  p,dd{orphans:3;widows:3}
+  .section{padding-block:36px}
+  .title-wrapper{break-inside:avoid;break-after:avoid}
+  .product-grid{zoom:.84}
+  .shop>img{max-height:400px;object-fit:cover}
+  .card,.grid__item,.blog__posts li,.history li,.f_guide>div,.txtBlock,.steps li,.side_navi>div,.image-with-text__media-item{break-inside:avoid}
+  .image-with-text__media{break-inside:avoid}
+  .footer ul,.footer .tel{display:none}
+  .product-grid,.image-with-text__grid{display:block}
+  .product-grid .card{margin-bottom:36px}
+  .image-with-text__media{margin-bottom:24px}
+  .num{padding-inline:8px;font-size:13px;letter-spacing:0;white-space:nowrap}
+  .footer{zoom:.78}
 }
 body{line-break:strict}
 .rte,.rte-width,.legal dd,.card__content dd,.history li,.shop dd,.grid__item p,.steps li,.f_guide p,.product-form .instructions,.image-with-text__grid p,.smaller li,.txtBlock p,.blog__posts p{word-break:auto-phrase}
@@ -927,6 +950,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if(e.target.matches('[data-done]'))box.innerHTML='<p>（見本のため送信されていません）実際のページでは、ご注文の<span class="nw">確認メールを</span>お送りいたします。</p>';
   });
 })();
+window.addEventListener('load',function(){
+  /* 印刷は、画面に出していない写真の読み込みを待たない。表示を終えたあとで残りも読み込んでおく */
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading='eager';});
+});
 </script>
 </body>
 </html>

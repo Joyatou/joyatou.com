@@ -60,7 +60,7 @@ main:has(>.has-bg-img:last-child)~.l-footer{margin-top:0}
 .l-footer__nav a{white-space:nowrap}
 
 /* 料金の2つの箱を横に並べると、初回相談の箱が1行12字ほどになり、金額の行も「（税込）」だけが次の行へ落ちる */
-@media (min-width:768px) and (max-width:1023px){
+@media print,(min-width:768px) and (max-width:1023px){
   #price .swell-block-columns{grid-template-columns:minmax(0,1fr)}
   /* 案内の名前を折らずに3列に並べると、事務所の名前の欄と横に並ぶ幅が無い */
   .l-footer__inner{flex-direction:column;gap:20px}
@@ -71,7 +71,7 @@ main:has(>.has-bg-img:last-child)~.l-footer{margin-top:0}
   #reserve .wp-block-group{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"tel" "form" "legal"}
 }
 
-@media (max-width:767px){
+@media screen and (max-width:767px){
   /* 金額が箱に入りきらず「（税込）」だけが次の行へ落ちるので、箱の内側の幅に合わせて字を小さくする */
   .has-huge-font-size{font-size:min(32px,calc((100vw - 136px) / 6.8));white-space:nowrap}
   .p-pageHead{min-height:96px}
@@ -83,4 +83,8 @@ main:has(>.has-bg-img:last-child)~.l-footer{margin-top:0}
   .p-topGuide{margin-top:24px}
   .p-topGuide ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
   .p-topGuide__link{gap:10px;min-height:52px;font-size:16px}
+}
+/* 印刷でも、親テーマと同じ決まりでページを分ける */
+@media print{
+  .has-bg-img{break-inside:avoid}
 }

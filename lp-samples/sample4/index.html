@@ -287,7 +287,7 @@ ul{padding:0;list-style:none}
   .price_icon{right:-8px}
   .footer-cta__item .btn{width:100%;min-width:0;padding:0 12px}
 }
-@media (max-width:767px){
+@media screen and (max-width:767px){
   .section .inner{padding-top:80px;padding-bottom:80px}
   .h2_ttl{font-size:24px;margin-bottom:34px}
   .header__inner{height:60px}
@@ -376,6 +376,8 @@ ul{padding:0;list-style:none}
   .resultslogosautoplay:not(.slick-initialized){display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;gap:16px 56px;width:auto}
 }
 @media print{
+  /* 左右を狭くするのは、既定の余白だと紙の幅が767px以下と判定され、並びが携帯用に変わるため */
+  @page{margin:10mm 5mm}
   /* Chromeの印刷は背景を既定で外すので、色の帯に置いた白い文字が紙に溶ける。背景も印刷させる */
   html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .scrollanime{opacity:1!important;transform:none!important}
@@ -388,6 +390,18 @@ ul{padding:0;list-style:none}
   .resultslogosautoplay.slick-initialized span{margin-right:0}
   .resultslogosautoplay .slick-cloned,.resultslogosautoplay .logo-copy{display:none!important}
   .banner-modal-btn,.header__hamburger{display:none!important}
+  /* ページの境で、見出しだけが残ることと、カードや表の行が割れることを防ぐ */
+  body{zoom:.88}
+  h1,h2,h3,h4{break-inside:avoid;break-after:avoid}
+  label,summary{break-after:avoid}
+  tr,figure,img,summary,footer,dl>div,form :has(>input,>select,>textarea){break-inside:avoid}
+  details::details-content{content-visibility:visible;block-size:auto}
+  summary::after{display:none!important}
+  details{break-inside:avoid}
+  p,dd{orphans:3;widows:3}
+  .section .inner,.bg-brand{padding-block:40px}
+  .wor2_item,.worries_list,.reason__section,.vigor_item>div,.results-case-slider__item,.price_item,.step_box,.content-container,.footer-cta__item,.price-table>div,.app-achievement-contents,.news_list li{break-inside:avoid}
+  .reason__section+.reason__section{margin-top:40px}
 }
 @media print and (max-width:599px){
   .resultslogosautoplay:not(.slick-initialized),.resultslogosautoplay .slick-track{grid-template-columns:repeat(2,max-content);gap:16px 24px}
@@ -866,6 +880,10 @@ window.jQuery&&(function($){
     });
   });
 })(jQuery);
+window.addEventListener('load',function(){
+  /* 印刷は、画面に出していない写真の読み込みを待たない。表示を終えたあとで残りも読み込んでおく */
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading='eager';});
+});
 </script>
 </body>
 </html>

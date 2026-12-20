@@ -215,7 +215,7 @@ ul,ol{padding:0;list-style:none}
   .num{font-size:44px}
   .num small{font-size:15px}
 }
-@media (max-width:767px){
+@media screen and (max-width:767px){
   body{font-size:15px}
   .inner{padding:0 20px}
   .header .inner{height:64px;padding:0 20px;gap:10px}
@@ -279,6 +279,8 @@ ul,ol{padding:0;list-style:none}
   .js-scroll.animation{opacity:1;transform:none;transition:none}
 }
 @media print{
+  /* 左右を狭くするのは、既定の余白だと紙の幅が767px以下と判定され、並びが携帯用に変わるため */
+  @page{margin:10mm 5mm}
   /* Chromeの印刷は背景を既定で外すので、色の帯に置いた白い文字が紙に溶ける。背景も印刷させる */
   html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .js-scroll.animation{opacity:1!important;transform:none!important}
@@ -290,6 +292,24 @@ ul,ol{padding:0;list-style:none}
   .hero{height:auto;max-height:none}
   .slide:not(:first-child),.pagination,.c-floatLink,.gnav_btn{display:none!important}
   .slide:first-child{display:block;position:static}
+  /* ページの境で、見出しだけが残ることと、カードや表の行が割れることを防ぐ */
+  body{zoom:.88}
+  h1,h2,h3,h4{break-inside:avoid;break-after:avoid}
+  label,summary{break-after:avoid}
+  tr,figure,img,summary,footer,dl>div,form :has(>input,>select,>textarea){break-inside:avoid}
+  details::details-content{content-visibility:visible;block-size:auto}
+  summary::after{display:none!important}
+  details{break-inside:avoid}
+  p,dd{orphans:3;widows:3}
+  .section_pdg-sm,.cta{padding-block:32px}
+  .p-number__table,.posts-people,.flow,.p-training__flowBox,.p-welfare__gallery,.p-information__list,.p-qa__container{margin-top:32px}
+  .txt-ctr{break-inside:avoid;break-after:avoid}
+  .section_half,.post-people,.p-number__table>div,.flow,.p-welfare__item,.p-information__flow,.cta .box,.p-qa__box{break-inside:avoid}
+  .posts-people{zoom:.95}
+  .posts-people,.cta{break-inside:avoid}
+  #work{break-inside:avoid}
+  #people{break-before:page}
+  #visit{break-before:page}
 }
 body{line-break:strict}
 p,li,dd,dt,figcaption,summary{text-wrap:pretty}
@@ -736,6 +756,10 @@ if(window.jQuery){
   // jQuery が届かない時は、写真の上の白いナビが白い節に重なって読めなくならないよう、最初から白地にする
   document.body.classList.add('header-sm');
 }
+window.addEventListener('load',function(){
+  /* 印刷は、画面に出していない写真の読み込みを待たない。表示を終えたあとで残りも読み込んでおく */
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading='eager';});
+});
 </script>
 </body>
 </html>

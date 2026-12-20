@@ -85,3 +85,8 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     }, true);
   }
 })();
+
+window.addEventListener('load',function(){
+  /* 印刷は、画面に出していない写真の読み込みを待たない。表示を終えたあとで残りも読み込んでおく */
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading='eager';});
+});

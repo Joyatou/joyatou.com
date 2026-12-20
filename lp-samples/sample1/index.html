@@ -165,7 +165,7 @@ dl.facility02{display:grid;grid-auto-rows:1fr;border-top:1px solid var(--line)}
 .ghj-yado__img{width:40%}
 .ghj-yado__img img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .ghj-yado__content{width:65%;margin-top:60px;padding:30px 50px;background:#fff;position:relative}
-@media (min-width:768px){
+@media print,(min-width:768px){
   .ghj-yado:nth-child(odd) .ghj-yado__img{margin-right:-5%}
   .ghj-yado:nth-child(even) .ghj-yado__img{margin-left:-5%}
 }
@@ -299,7 +299,7 @@ dl.facility02{display:grid;grid-auto-rows:1fr;border-top:1px solid var(--line)}
   .footer-info{grid-template-columns:1fr;gap:32px}
   .footer-info>div+div{border-left:0;border-top:1px solid rgba(255,255,255,.22);padding-top:28px}
 }
-@media (max-width:767px){
+@media screen and (max-width:767px){
   body{font-size:15px}
   .section-tit{font-size:22px;margin-bottom:28px}
   .section-tit.section-tit--bg{font-size:21px;margin-bottom:0}
@@ -371,7 +371,7 @@ dl.facility02{display:grid;grid-auto-rows:1fr;border-top:1px solid var(--line)}
   .diamond-list a{padding:10px 0;font-size:14px}
     p,li,dd,dt,figcaption,th,td{word-break:auto-phrase}
 }
-@media (min-width:768px){
+@media print,(min-width:768px){
     .home-charm__sec:nth-child(3) .home-charm__main{width:46%;margin-left:-2%}
 }
 @media (max-width:359px){
@@ -382,11 +382,29 @@ dl.facility02{display:grid;grid-auto-rows:1fr;border-top:1px solid var(--line)}
   .fadein{opacity:1;transform:none;transition:none}
 }
 @media print{
+  /* 左右を狭くするのは、既定の余白だと紙の幅が767px以下と判定され、並びが携帯用に変わるため */
+  @page{margin:10mm 5mm}
   /* Chromeの印刷は背景を既定で外すので、色の帯に置いた白い文字が紙に溶ける。背景も印刷させる */
   html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .fadein{opacity:1!important;transform:none!important}
   .hero{height:auto;max-height:none}
   .hero__slide:not(:first-child),.slick-cloned,.slick-arrow,.slick-dots,.desktop-header,.reserve,.sp-fixed,.menu-btn,.pm-searchbar{display:none!important}
+  /* ページの境で、見出しだけが残ることと、カードや表の行が割れることを防ぐ */
+  body{zoom:.88}
+  h1,h2,h3,h4{break-inside:avoid;break-after:avoid}
+  label,summary{break-after:avoid}
+  tr,figure,img,summary,footer,dl>div,form :has(>input,>select,>textarea){break-inside:avoid}
+  details::details-content{content-visibility:visible;block-size:auto}
+  summary::after{display:none!important}
+  details{break-inside:avoid}
+  p,dd{orphans:3;widows:3}
+  .container{padding-block:28px!important}
+  .separator,.section-tit__subtit,.simple-textbox:has(>.section-tit){break-after:avoid}
+  .home-charm__sec,.home-charm__main,.simple-textbox,.multiitem,.ghj-yado,.pic-grid figure,.win-slide__wrap,._news__wrap li,.trans-meth,._plan-arch-links,.price-wrap table{break-inside:avoid}
+  .gallery-container{display:block}
+  .home-charm__sec{margin-bottom:32px}
+  .multiitem img,.facility02 img{max-height:340px;object-fit:cover}
+  ._access-info__map iframe{display:none}
 }
 body{line-break:strict}
 p,li,dd,dt,th,td,figcaption{text-wrap:pretty}
@@ -989,6 +1007,10 @@ window.jQuery && (function ($) {
     $('.sp-fixed').toggleClass('is-show', y > bar.offset().top + bar.outerHeight());
   });
 })(jQuery);
+window.addEventListener('load',function(){
+  /* 印刷は、画面に出していない写真の読み込みを待たない。表示を終えたあとで残りも読み込んでおく */
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading='eager';});
+});
 </script>
 </body>
 </html>

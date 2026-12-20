@@ -34,13 +34,13 @@ Version: 1.0.0
 
 /* 3列目の札だけ中身の幅で列が広がり、写真と見出しの位置がずれていた。
    最初の画面の札は右端を止めないと、768pxで4つ目が画面の右端の8px手前まで出る */
-@media (min-width:768px){
+@media print,(min-width:768px){
   .hero-txtwrap{right:max(40px,calc(50% - 560px))}
   .posts-people{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 /* 先輩の声を3列にすると本文が1行11〜13字になり、帯も2行に折れる */
-@media (min-width:768px) and (max-width:1023px){
+@media print,(min-width:768px) and (max-width:1023px){
   .hero--txt{gap:8px 12px}
   .hero--txt li{padding:2px 10px}
   .posts-people{grid-template-columns:1fr;gap:48px}
@@ -49,7 +49,7 @@ Version: 1.0.0
   .post-people .people-info{justify-self:start;margin-top:0}
 }
 
-@media (max-width:767px){
+@media screen and (max-width:767px){
   .pagehero{height:200px;margin-top:0}
   .pagehero__title{padding:0 20px 22px}
   .pagehero .decoration_ttl{font-size:36px}
@@ -66,4 +66,11 @@ Version: 1.0.0
   .p-number__table{gap:8px}
   .number--item{padding-right:3px;padding-left:3px}
   .number--item p:not([class]){letter-spacing:0}
+}
+/* 印刷でも、親テーマと同じ決まりでページを分ける */
+@media print{
+  .pagehero h1{break-after:auto}
+  #visit{break-before:auto;zoom:.78}
+  .p-information__list>div{break-inside:avoid}
+  .c-pageEntry{break-inside:avoid}
 }

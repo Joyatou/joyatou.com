@@ -238,7 +238,7 @@ main,.l-footer{word-break:auto-phrase}
   [data-spmenu="opened"] .c-gnav{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;z-index:60;background:#fff;padding:8px 20px 16px;box-shadow:0 6px 12px rgba(0,0,0,.1)}
   .l-header{position:relative}
 }
-@media (max-width:767px){
+@media screen and (max-width:767px){
   :root{--line_text:1.6}
   .l-header__inner>.swell-block-button__link{display:none}
   .c-iconBtn{margin-left:auto}
@@ -304,12 +304,32 @@ main,.l-footer{word-break:auto-phrase}
   .reveal{opacity:1;transform:none;transition:none}
 }
 @media print{
+  /* 左右を狭くするのは、既定の余白だと紙の幅が767px以下と判定され、並びが携帯用に変わるため */
+  @page{margin:10mm 5mm}
   /* Chromeの印刷は背景を既定で外すので、色の帯に置いた白い文字が紙に溶ける。背景も印刷させる */
   html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .reveal{opacity:1!important;transform:none!important}
   .p-fixBtnWrap,.c-iconBtn{display:none!important}
   .has-bg-img{color:var(--color_text);background:#fff}
   .has-bg-img img{display:none}
+  /* ページの境で、見出しだけが残ることと、カードや表の行が割れることを防ぐ */
+  body{zoom:.88}
+  h1,h2,h3,h4{break-inside:avoid;break-after:avoid}
+  label,summary{break-after:avoid}
+  tr,figure,img,summary,footer,dl>div,form :has(>input,>select,>textarea){break-inside:avoid}
+  details::details-content{content-visibility:visible;block-size:auto}
+  summary::after{display:none!important}
+  details{break-inside:avoid}
+  p,dd{orphans:3;widows:3}
+  section{margin-top:32px}
+  .swell-block-fullWide{padding-block:32px}
+  .reveal:has(>div>table),.smb-items__item,.swell-block-column,.cap_box,.wp-block-media-text,.swell-block-box-menu__item,.p-postList li,.worry-next{break-inside:avoid}
+  .wp-block-group__inner-container,#reserve .wp-block-group{display:block}
+  #reserve .wp-block-group>*{margin-bottom:20px}
+  .map-full{display:none}
+  #reserve form{zoom:.92}
+  .smb-items{border:0}
+  .smb-items__item{margin:0 -1px -1px 0;border:1px solid var(--color_border)}
 }
 body{line-break:strict}
 p,li,dd,dt,th,td,figcaption,summary,blockquote{text-wrap:pretty}
@@ -741,6 +761,10 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     this.innerHTML = '<p>見本のページのため、入力内容は送信しておりません。公開するページでは、ここにご予約の受付をお知らせする文を表示いたします。</p>';
   });
 })();
+window.addEventListener('load',function(){
+  /* 印刷は、画面に出していない写真の読み込みを待たない。表示を終えたあとで残りも読み込んでおく */
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading='eager';});
+});
 </script>
 </body>
 </html>

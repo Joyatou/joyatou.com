@@ -69,7 +69,7 @@ Version: 1.0.0
   .h1_ttl{font-size:32px}
 }
 /* 資料請求と無料トライアルの札を3列に並べると、札の中が1行12〜13字になり、「お電話でのお問い合わせ」も2行に折れる */
-@media (min-width:768px) and (max-width:1023px){
+@media print,(min-width:768px) and (max-width:1023px){
   .footer-cta__items{grid-template-columns:minmax(0,1fr);gap:16px}
   .footer-cta__item{display:grid;grid-template-columns:66px minmax(0,1fr) 220px;column-gap:20px;align-items:center;padding:24px}
   .footer-cta__item .fa-solid{grid-row:1/3;margin:0}
@@ -79,7 +79,7 @@ Version: 1.0.0
   .footer-cta__item b{grid-column:3;grid-row:1;align-self:end;margin:0;text-align:center}
   .footer-cta__item b+p{grid-column:3;grid-row:2;margin:4px 0 0;text-align:center}
 }
-@media (max-width:767px){
+@media screen and (max-width:767px){
   .page-head{padding-top:60px}
   .page-head .inner{padding-top:28px;padding-bottom:26px}
   .h1_ttl{font-size:26px}
@@ -106,4 +106,11 @@ Version: 1.0.0
   .results-case-slider__item{grid-template-columns:minmax(0,1fr)}
   /* 携帯の下の帯は最初から出す。最初の画面のボタンは489pxまでに収まり、帯の54pxと重ならない */
   .banner-modal-btn{visibility:visible;transform:none}
+}
+/* 印刷でも、親テーマと同じ決まりでページを分ける */
+@media print{
+  .section:has(.footer-cta__items){break-inside:avoid}
+  .footer-cta__items{display:block}
+  .footer-cta__item{margin-bottom:14px}
+  .price-table__ttl{break-after:avoid}
 }

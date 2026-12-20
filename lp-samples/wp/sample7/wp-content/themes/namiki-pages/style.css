@@ -57,10 +57,15 @@ Version: 1.0.0
 .PageReserve__inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px 32px;max-width:760px;margin:0 auto}
 .PageReserve div.flex-col{box-shadow:inset 0 0 0 1px var(--line)}
 
-@media (max-width:767px){
+@media screen and (max-width:767px){
   .PageTitle{height:150px;margin-top:66px}
   .PageTitle__en{font-size:15px}
   .PageBody>.section:first-child{padding-top:40px}
   .PageReserve{padding:40px 0}
   .PageReserve__inner{grid-template-columns:minmax(0,1fr)}
+}
+/* 印刷でも、親テーマと同じ決まりでページを分ける */
+@media print{
+  #access,#price{break-before:page}
+  #flow{break-before:auto}
 }

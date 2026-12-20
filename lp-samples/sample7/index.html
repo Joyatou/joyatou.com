@@ -264,7 +264,7 @@ div.flex-col p{font-size:14px;line-height:1.8}
   .Feature__blc__cont{padding:24px 20px 0}
   .BtnCont{grid-template-columns:1fr}
 }
-@media (max-width:767px){
+@media screen and (max-width:767px){
   body{font-size:15px}
   .section{padding:64px 0}
   .headLine01{font-size:25px;margin-bottom:36px}
@@ -315,12 +315,35 @@ div.flex-col p{font-size:14px;line-height:1.8}
   .fadeInUp{opacity:1;transform:none;transition:none}
 }
 @media print{
+  /* 左右を狭くするのは、既定の余白だと紙の幅が767px以下と判定され、並びが携帯用に変わるため */
+  @page{margin:10mm 5mm}
   /* Chromeの印刷は背景を既定で外すので、色の帯に置いた白い文字が紙に溶ける。背景も印刷させる */
   html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .fadeInUp{opacity:1!important;transform:none!important}
   .Header{position:static}
   .omt-fv{margin-top:0}
   .Fix__TabBar,.omt-hamburger{display:none!important}
+  /* ページの境で、見出しだけが残ることと、カードや表の行が割れることを防ぐ */
+  body{zoom:.88}
+  h1,h2,h3,h4{break-inside:avoid;break-after:avoid}
+  label,summary{break-after:avoid}
+  tr,figure,img,summary,footer,dl>div,form :has(>input,>select,>textarea){break-inside:avoid}
+  details::details-content{content-visibility:visible;block-size:auto}
+  summary::after{display:none!important}
+  details{break-inside:avoid}
+  p,dd{orphans:3;widows:3}
+  .section{padding-block:40px}
+  .fee-lead{break-after:avoid}
+  .ClinicInfo{display:block}
+  .Gmap{display:none}
+  .Feature__blc,.Feature__blc:nth-child(even){grid-template-columns:44% 1fr;margin-bottom:28px}
+  .Feature__blc:nth-child(even) .Feature__blc__img{order:0}
+  .Feature__blc__cont{padding:0 0 0 24px}
+  .Feature__blc,.omt-fee-card,.txtBox,.txtUl li,.omt-flow-cards li,.TopFaq__list__item,.gallery figure,.doctor-history__list,.Greeting__inner,.risk .container>.fadeInUp,.News li{break-inside:avoid}
+  .omt-flow-cards{break-inside:avoid}
+  #flow{break-before:page;zoom:.9}
+  .price table{break-inside:avoid}
+  .price .note{break-inside:avoid}
 }
 body{line-break:strict}
 p,li,dd,dt,th,td,figcaption,summary,blockquote{text-wrap:pretty}
@@ -688,6 +711,10 @@ window.jQuery&&$(function(){
     $('html, body').animate({scrollTop:target.offset().top-headerHight},speed,'swing');
     return false;
   });
+});
+window.addEventListener('load',function(){
+  /* 印刷は、画面に出していない写真の読み込みを待たない。表示を終えたあとで残りも読み込んでおく */
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading='eager';});
 });
 </script>
 </body>

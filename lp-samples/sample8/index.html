@@ -306,7 +306,7 @@ ul.step-block__cont__item li+li{border-top:1px solid var(--line)}
   .system .callout-wrap{grid-template-columns:1fr}
   .system figure{width:100%;max-width:420px;margin:0 auto}
 }
-@media (max-width:767px){
+@media screen and (max-width:767px){
   .pcnone{display:inline}
   .smanone{display:none}
   body{font-size:15px}
@@ -384,18 +384,38 @@ ul.step-block__cont__item li+li{border-top:1px solid var(--line)}
   .copyright{padding-bottom:66px}
 }
 @media print{
+  /* 左右を狭くするのは、既定の余白だと紙の幅が767px以下と判定され、並びが携帯用に変わるため */
+  @page{margin:10mm 5mm}
   /* Chromeの印刷は背景を既定で外すので、色の帯に置いた白い文字が紙に溶ける。背景も印刷させる */
   html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .wow{visibility:visible!important;animation:none!important}
   .header{position:static}
   .mv{margin-top:0}
   .fixedIcon,#switchBtn{display:none!important}
+  /* ページの境で、見出しだけが残ることと、カードや表の行が割れることを防ぐ */
+  body{zoom:.88}
+  h1,h2,h3,h4{break-inside:avoid;break-after:avoid}
+  label,summary{break-after:avoid}
+  tr,figure,img,summary,footer,dl>div,form :has(>input,>select,>textarea){break-inside:avoid}
+  details::details-content{content-visibility:visible;block-size:auto}
+  summary::after{display:none!important}
+  details{break-inside:avoid}
+  p,dd{orphans:3;widows:3}
+  .mv{zoom:.85}
+  .topPage-about,.topPage-reason,.topPage-case,.p-index-simulation__section,.system,.topPage-flow,.topPage-faq,.topPage-contact,.company{padding-block:36px}
+  .topPage-reason-contents{margin-top:32px}
+  .topPage-about-mainContent,.topPage-reason-contents,.topPage-case-contents,.topPage-flow-contents-wrap,.mv-form,.callout,.callout-wrap figure,.topPage-cta,.graphWrap,.parts table{break-inside:avoid}
+  .topPage-contact,.topPage-flow-contents,.parts:has(.smanone){break-inside:avoid}
+  .system .ttl-h3,.topPage-flow-des{break-after:avoid}
+  .system .callout-wrap{display:block}
+  #fee,#flow{break-before:page}
+  .lineGraphArea details{zoom:.7}
 }
 body{line-break:strict}
 p,li,dd,dt,th,td,summary{text-wrap:pretty}
 h1,h2,h3{text-wrap:balance}
 h1,h2,h3,p,li,dt,dd,summary{word-break:auto-phrase}
-@media (min-width:768px){.faq_text,.callout p,.fine,.list-disc li{word-break:normal}}
+@media print,(min-width:768px){.faq_text,.callout p,.fine,.list-disc li{word-break:normal}}
 .nw{white-space:nowrap}
 @supports not (word-break:auto-phrase){.nwp{white-space:nowrap}}
 a[href^="tel:"]{white-space:nowrap}
@@ -883,6 +903,10 @@ window.jQuery&&$(function(){
     $('.header-nav').removeAttr('style');
     $('#switchBtn').attr('aria-expanded','false');
   });
+});
+window.addEventListener('load',function(){
+  /* 印刷は、画面に出していない写真の読み込みを待たない。表示を終えたあとで残りも読み込んでおく */
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading='eager';});
 });
 </script>
 </body>

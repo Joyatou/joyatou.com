@@ -170,3 +170,8 @@
     $('.sp-fixed').toggleClass('is-show', y > (bar.length ? bar.offset().top + bar.outerHeight() : 0));
   });
 })(jQuery);
+
+window.addEventListener('load',function(){
+  /* 印刷は、画面に出していない写真の読み込みを待たない。表示を終えたあとで残りも読み込んでおく */
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading='eager';});
+});

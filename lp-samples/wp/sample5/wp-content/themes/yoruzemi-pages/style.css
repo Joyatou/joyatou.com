@@ -59,7 +59,7 @@ Version: 1.0.0
 @media (max-width:1080px){
   .pagehead01 .section_title01{font-size:32px}
 }
-@media (max-width:767px){
+@media screen and (max-width:767px){
   /* 携帯の固定の帯はいつも出ているので、最初の画面を帯の上で終わらせて、帯が見出しや実績の数字に重ならないようにする */
   .home .mainvisual{display:flex;flex-direction:column;min-height:calc(100vh - 114px);min-height:calc(100svh - 114px)}
   .home .mainvisual__maintxt{flex:1 0 auto;height:auto;padding-top:32px;padding-bottom:12px}

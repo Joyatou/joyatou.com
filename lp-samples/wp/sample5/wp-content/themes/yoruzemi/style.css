@@ -232,7 +232,7 @@ body.--unscrollable{overflow:hidden}
   .outline_cont{grid-template-columns:1fr}
   .voice_card{grid-template-columns:220px 1fr;gap:20px}
 }
-@media (max-width:767px){
+@media screen and (max-width:767px){
   body{font-size:15px}
   .section01{padding:56px 0 64px}
   .section01--compact{padding:26px 0 32px}
@@ -293,12 +293,30 @@ body.--unscrollable{overflow:hidden}
   .fade-in{opacity:1;transform:none;transition:none}
 }
 @media print{
+  /* 左右を狭くするのは、既定の余白だと紙の幅が767px以下と判定され、並びが携帯用に変わるため */
+  @page{margin:10mm 5mm}
   /* Chromeの印刷は背景を既定で外すので、色の帯に置いた白い文字が紙に溶ける。背景も印刷させる */
   html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .fade-in{opacity:1!important;transform:none!important}
   .thm-header{position:static}
   .mainvisual{margin-top:0}
   .sp_fixed_btn_box,.thm-header-hamburger{display:none!important}
+  /* ページの境で、見出しだけが残ることと、カードや表の行が割れることを防ぐ */
+  body{zoom:.88}
+  h1,h2,h3,h4{break-inside:avoid;break-after:avoid}
+  label,summary{break-after:avoid}
+  tr,figure,img,summary,footer,dl>div,form :has(>input,>select,>textarea){break-inside:avoid}
+  details::details-content{content-visibility:visible;block-size:auto}
+  summary::after{display:none!important}
+  details{break-inside:avoid}
+  p,dd{orphans:3;widows:3}
+  .section01,.cta{padding-block:36px}
+  .point_card,.outline_card,.example_list figure,.type_recommend,.teacher-grid__item,.voice_card,.results-grid,.course_set,.day_flow_list li,.news_list li{break-inside:avoid}
+  .section_text01{break-after:avoid}
+  .access_map{display:none}
+  #lesson,#teacher{zoom:.88}
+  .results-lead{break-after:avoid}
+  #law{break-inside:auto}
 }
 body{line-break:strict}
 p,li,dd,dt,th,td,figcaption,summary{text-wrap:pretty}
