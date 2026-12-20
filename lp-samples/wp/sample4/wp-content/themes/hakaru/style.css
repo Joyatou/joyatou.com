@@ -354,14 +354,28 @@ ul{padding:0;list-style:none}
   .banner-modal-btn{transition:none}
   .resultslogosautoplay:not(.slick-initialized){flex-wrap:wrap;justify-content:center;width:auto}
 }
+/* 止めて見せる6社は、中央そろえの折り返しだと390pxで1・2・2・1社、1024pxで5・1社に崩れるので、1行に収まらない幅では2列か3列の格子にする */
+@media screen and (max-width:767px){
+  .resultslogosautoplay:not(.slick-initialized){display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:16px 24px;width:auto}
+  .resultslogosautoplay:not(.slick-initialized) span{font-size:min(19px,4.2vw)}
+}
+@media screen and (min-width:768px) and (max-width:1199px){
+  .resultslogosautoplay:not(.slick-initialized){display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;gap:16px 56px;width:auto}
+}
 @media print{
   .scrollanime{opacity:1!important;transform:none!important}
   .header{position:static}
   .main-visual{padding-top:0}
-  .resultslogosautoplay:not(.slick-initialized){flex-wrap:wrap;width:auto}
-  .resultslogosautoplay .slick-track{transform:none!important;width:auto!important;display:flex;flex-wrap:wrap;row-gap:56px}
+  .top2-logo-slider-v8__inner{break-inside:avoid}
+  .resultslogosautoplay:not(.slick-initialized),.resultslogosautoplay .slick-track{display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;gap:16px 56px;width:auto}
+  .resultslogosautoplay .slick-track{transform:none!important;transition:none!important;width:auto!important}
+  .resultslogosautoplay .slick-track::before,.resultslogosautoplay .slick-track::after{display:none}
+  .resultslogosautoplay.slick-initialized span{margin-right:0}
   .resultslogosautoplay .slick-cloned,.resultslogosautoplay .logo-copy{display:none!important}
   .banner-modal-btn,.header__hamburger{display:none!important}
+}
+@media print and (max-width:599px){
+  .resultslogosautoplay:not(.slick-initialized),.resultslogosautoplay .slick-track{grid-template-columns:repeat(2,max-content);gap:16px 24px}
 }
 body{line-break:strict}
 p,li,dd,dt,th,td,figcaption,summary,blockquote{text-wrap:pretty}

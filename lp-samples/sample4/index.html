@@ -89,10 +89,12 @@ ul{padding:0;list-style:none}
 .logo-count b{font-size:20px;color:var(--ink)}
 .logo-count small{font-size:13px}
 .resultslogosautoplay{color:var(--mute)}
-.resultslogosautoplay:not(.slick-initialized){display:flex;gap:56px;width:max-content}
+.resultslogosautoplay:not(.slick-initialized){display:flex;gap:24px 56px;width:max-content;padding:0 16px}
 .resultslogosautoplay span{display:flex;align-items:center;gap:10px;height:30px;font-size:19px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 .resultslogosautoplay.slick-initialized span{display:flex;margin-right:56px}
 .resultslogosautoplay .fa-solid{font-size:24px}
+/* 流すために並べた写しの6社は、止めて見せる時に隠す。slickは初期化の時に aria-hidden を書き換えるので、写しはクラスで選ぶ */
+.resultslogosautoplay:not(.slick-initialized) .logo-copy{display:none}
 
 .section:has(.worries_list) .inner{padding-bottom:60px}
 .worries_list{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:980px;margin:0 auto}
@@ -365,14 +367,28 @@ ul{padding:0;list-style:none}
   .banner-modal-btn{transition:none}
   .resultslogosautoplay:not(.slick-initialized){flex-wrap:wrap;justify-content:center;width:auto}
 }
+/* 止めて見せる6社は、中央そろえの折り返しだと390pxで1・2・2・1社、1024pxで5・1社に崩れるので、1行に収まらない幅では2列か3列の格子にする */
+@media screen and (max-width:767px){
+  .resultslogosautoplay:not(.slick-initialized){display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:16px 24px;width:auto}
+  .resultslogosautoplay:not(.slick-initialized) span{font-size:min(19px,4.2vw)}
+}
+@media screen and (min-width:768px) and (max-width:1199px){
+  .resultslogosautoplay:not(.slick-initialized){display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;gap:16px 56px;width:auto}
+}
 @media print{
   .scrollanime{opacity:1!important;transform:none!important}
   .header{position:static}
   .main-visual{padding-top:0}
-  .resultslogosautoplay:not(.slick-initialized){flex-wrap:wrap;width:auto}
-  .resultslogosautoplay .slick-track{transform:none!important;width:auto!important;display:flex;flex-wrap:wrap;row-gap:56px}
-  .resultslogosautoplay .slick-cloned{display:none!important}
+  .top2-logo-slider-v8__inner{break-inside:avoid}
+  .resultslogosautoplay:not(.slick-initialized),.resultslogosautoplay .slick-track{display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;gap:16px 56px;width:auto}
+  .resultslogosautoplay .slick-track{transform:none!important;transition:none!important;width:auto!important}
+  .resultslogosautoplay .slick-track::before,.resultslogosautoplay .slick-track::after{display:none}
+  .resultslogosautoplay.slick-initialized span{margin-right:0}
+  .resultslogosautoplay .slick-cloned,.resultslogosautoplay .logo-copy{display:none!important}
   .banner-modal-btn,.header__hamburger{display:none!important}
+}
+@media print and (max-width:599px){
+  .resultslogosautoplay:not(.slick-initialized),.resultslogosautoplay .slick-track{grid-template-columns:repeat(2,max-content);gap:16px 24px}
 }
 body{line-break:strict}
 p,li,dd,dt,th,td,figcaption,summary,blockquote{text-wrap:pretty}
@@ -444,7 +460,7 @@ h1,h2,h3,blockquote,.wor2_item li,.check-list li,.vigor_item>div p{word-break:au
   <p>ご利用中のお客様（一部）</p>
   <div class="resultslogosautoplay">
     <span><i class="fa-solid fa-gear" aria-hidden="true"></i>大井川金属工業</span><span><i class="fa-solid fa-dove" aria-hidden="true"></i>つばさ訪問介護</span><span><i class="fa-solid fa-mountain" aria-hidden="true"></i>北山運輸</span><span><i class="fa-solid fa-print" aria-hidden="true"></i>SETO PRINT</span><span><i class="fa-solid fa-sun" aria-hidden="true"></i>みなと保育園</span><span><i class="fa-solid fa-building" aria-hidden="true"></i>山際商事</span>
-    <span aria-hidden="true"><i class="fa-solid fa-gear"></i>大井川金属工業</span><span aria-hidden="true"><i class="fa-solid fa-dove"></i>つばさ訪問介護</span><span aria-hidden="true"><i class="fa-solid fa-mountain"></i>北山運輸</span><span aria-hidden="true"><i class="fa-solid fa-print"></i>SETO PRINT</span><span aria-hidden="true"><i class="fa-solid fa-sun"></i>みなと保育園</span><span aria-hidden="true"><i class="fa-solid fa-building"></i>山際商事</span>
+    <span class="logo-copy" aria-hidden="true"><i class="fa-solid fa-gear"></i>大井川金属工業</span><span class="logo-copy" aria-hidden="true"><i class="fa-solid fa-dove"></i>つばさ訪問介護</span><span class="logo-copy" aria-hidden="true"><i class="fa-solid fa-mountain"></i>北山運輸</span><span class="logo-copy" aria-hidden="true"><i class="fa-solid fa-print"></i>SETO PRINT</span><span class="logo-copy" aria-hidden="true"><i class="fa-solid fa-sun"></i>みなと保育園</span><span class="logo-copy" aria-hidden="true"><i class="fa-solid fa-building"></i>山際商事</span>
   </div>
 </div>
 
