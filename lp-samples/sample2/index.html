@@ -302,6 +302,8 @@ ul,ol{padding:0;list-style:none}
   .ani-block{opacity:1;transform:none;transition:none}
 }
 @media print{
+  /* Chromeの印刷は背景を既定で外すので、色の帯に置いた白い文字が紙に溶ける。背景も印刷させる */
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .ani-block{opacity:1!important;transform:none!important}
   .header{position:static}
   .sp-show,.header__notice{display:none!important}

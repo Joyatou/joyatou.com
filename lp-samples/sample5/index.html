@@ -302,6 +302,8 @@ body.--unscrollable{overflow:hidden}
   .fade-in{opacity:1;transform:none;transition:none}
 }
 @media print{
+  /* Chromeの印刷は背景を既定で外すので、色の帯に置いた白い文字が紙に溶ける。背景も印刷させる */
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .fade-in{opacity:1!important;transform:none!important}
   .thm-header{position:static}
   .mainvisual{margin-top:0}
@@ -365,7 +367,7 @@ h2,h3,.hero-lead,.type_recommend li,.type_tab_cont dd b,.faq_define>div dt,.faq_
     <h2 class="section_title01 section_title01--small">お知らせ</h2>
     <ul class="news_list fade-in">
       <li><time datetime="2026-09-08">2026.09.08</time><em>募集</em><p>第<span class="nw">17期</span>の募集を開始しました。開講は<span class="nw">2026年10月27日</span>（火）で、<span class="nwp">お申し込みは</span><span class="nwp"><span class="nw">2026年10月20日</span>（火）まで</span>です。<span class="nwp">定員に</span>達し次第、受付を終了します。</p></li>
-      <li><time datetime="2026-08-22">2026.08.22</time><em>説明会</em><p><a href="#seminar-form">無料説明会</a>の日程が決定しました。<span class="nwp"><span class="nw">10月15日</span>（木）</span><span class="nw">18:30</span>からと、<span class="nwp"><span class="nw">10月17日</span>（土）</span><span class="nw">10:00</span>からの<span class="nw">2回</span>です。</p></li>
+      <li><time datetime="2026-08-22">2026.08.22</time><em>説明会</em><p><a href="#seminar-form">無料説明会</a>の日程が決定しました。<span class="nwp"><span class="nw">10月15日（木）</span></span><span class="nw">18:30</span>からと、<span class="nwp"><span class="nw">10月17日</span>（土）</span><span class="nw">10:00</span>からの<span class="nw">2回</span>です。</p></li>
     </ul>
   </div>
 </section>
@@ -395,7 +397,7 @@ h2,h3,.hero-lead,.type_recommend li,.type_tab_cont dd b,.faq_define>div dt,.faq_
     </div>
     <div class="rs-target fade-in">
       <h3>これまでの受講生</h3>
-      <p>受講生の約8割は働きながら<span class="nwp">学んでおり、</span><span class="nwp">職種は</span>営業や事務、看護、<span class="nwp">調理などさまざまです。</span><span class="nwp">残りの</span><span class="nwp">約2割は</span><span class="nwp">仕事を</span>離れて<span class="nwp">転職の</span><span class="nwp">準備を</span>している<span class="nwp">方や、</span><span class="nwp">子育てを</span>しながら<span class="nwp">通う方です。</span><span class="nwp">年代は</span><span class="nwp">30代と</span>40代が7割を占めます。</p>
+      <p>受講生の約8割は働きながら<span class="nwp">学んでおり、</span><span class="nwp">職種は</span>営業や事務、看護、<span class="nwp">調理などさまざまです。</span><span class="nwp">残りの</span><span class="nwp"><span class="nw">約2割は</span></span><span class="nwp">仕事を</span>離れて<span class="nwp">転職の</span><span class="nwp">準備を</span>している<span class="nwp">方や、</span><span class="nwp">子育てを</span>しながら<span class="nwp">通う方です。</span><span class="nwp">年代は</span><span class="nwp">30代と</span>40代が7割を占めます。</p>
     </div>
   </div>
 </section>
@@ -413,13 +415,13 @@ h2,h3,.hero-lead,.type_recommend li,.type_tab_cont dd b,.faq_define>div dt,.faq_
       <div class="outline_card fade-in">
         <ul class="outline_card_list"><li><span class="nw">2か月</span>目</li><li><span class="nw">8回</span></li></ul>
         <h3><span class="nw">ログイン</span>できる<span class="nw">アプリ</span>を作る</h3>
-        <p>演習では<span class="nw">プログラミング</span>言語の<span class="nwp">Rubyと、</span><span class="nwp">Web開発の</span><span class="nwp"><span class="nw">フレームワーク</span>である</span><span class="nwp"><span class="nw">Ruby on Rails</span>を</span><span class="nwp">使って、</span><span class="nwp">家計簿<span class="nw">アプリ</span>を</span><span class="nwp">作ります。</span><span class="nw">ルーティング</span><span class="nwp">（URLごとに</span><span class="nwp">処理を</span><span class="nwp">振り分ける</span><span class="nwp">仕組み）や</span><span class="nwp"><span class="nw">データベース</span>との</span><span class="nwp">連携を</span><span class="nwp">学び、</span><span class="nwp"><span class="nw">ログイン</span>機能も付けます。</span></p>
+        <p>演習では<span class="nw">プログラミング</span>言語の<span class="nwp">Rubyと、</span><span class="nwp">Web開発の</span><span class="nwp"><span class="nw">フレームワーク</span>である</span><span class="nwp"><span class="nw">Ruby on Rails</span>を</span><span class="nwp">使って、</span><span class="nwp">家計簿<span class="nw">アプリ</span>を</span><span class="nwp">作ります。</span><span class="nw">ルーティング</span><span class="nwp">（URLごとに</span><span class="nwp">処理を</span><span class="nwp">振り分ける</span><span class="nwp"><span class="nw">仕組み）や</span></span><span class="nwp"><span class="nw">データベース</span>との</span><span class="nwp">連携を</span><span class="nwp">学び、</span><span class="nwp"><span class="nw">ログイン</span>機能も付けます。</span></p>
         <p class="outline_card_text01">学ぶこと<br><span>Ruby</span><span>Ruby on Rails</span><span><span class="nw">データベース</span></span></p>
       </div>
       <div class="outline_card fade-in">
         <ul class="outline_card_list"><li><span class="nw">3か月</span>目</li><li><span class="nw">8回</span></li></ul>
         <h3><span class="nw">アプリ</span>を公開する</h3>
-        <p>仕事や暮らしの中から題材を<span class="nwp">選び、</span><span class="nwp">業務の</span><span class="nwp">手間を</span><span class="nwp">減らす<span class="nw">アプリ</span>などを</span><span class="nwp">自分で</span><span class="nwp">開発します。</span><span class="nwp"><span class="nw">コード</span>を</span><span class="nwp">管理する</span>Gitと<span class="nwp">GitHubの</span>使い方も<span class="nwp">学び、</span><span class="nwp">完成した</span><span class="nwp"><span class="nw">アプリ</span>は</span><span class="nwp">Renderという</span><span class="nw">サービス</span>で<span class="nwp">公開します。</span><span class="nwp">最終回は</span>作った<span class="nw">アプリ</span>の発表会です。</p>
+        <p>仕事や暮らしの中から題材を<span class="nwp">選び、</span><span class="nwp">業務の</span><span class="nwp">手間を</span><span class="nwp">減らす<span class="nw">アプリ</span>などを</span><span class="nwp">自分で</span><span class="nwp">開発します。</span><span class="nwp"><span class="nw">コード</span>を</span><span class="nwp">管理する</span>Gitと<span class="nwp">GitHubの</span>使い方も<span class="nwp">学び、</span><span class="nwp">完成した</span><span class="nwp"><span class="nw">アプリ</span>は</span><span class="nwp"><span class="nw">Renderという</span></span><span class="nw">サービス</span>で<span class="nwp">公開します。</span><span class="nwp">最終回は</span>作った<span class="nw">アプリ</span>の発表会です。</p>
         <p class="outline_card_text01">学ぶこと<br><span>Git</span><span>GitHub</span><span>Render</span></p>
       </div>
     </div>
@@ -440,7 +442,7 @@ h2,h3,.hero-lead,.type_recommend li,.type_tab_cont dd b,.faq_define>div dt,.faq_
         <div><dt>場所</dt><dd><b>東京・神田</b><span><a href="#access">JR神田駅から徒歩5分</a>です。</span></dd></div>
         <div><dt>次の開講</dt><dd><b><span class="nw">2026年10月27日</span>（火）開講、<span class="nwp">お申し込みは</span><span class="nw">10月20日</span>（火）まで</b><span>定員に達し次第、受付を終了します。<span class="nwp">空席状況は</span><a href="tel:0300000000">お電話</a>でご案内します。<br>最終回は<span class="nw">2027年1月21日</span>（木）で、<span class="nwp">年末年始は</span><span class="nwp"><span class="nw">12月29日</span>（火）から</span><span class="nwp"><span class="nw">1月3日</span>（日）まで休講です。</span></span></dd></div>
         <div><dt>欠席したとき</dt><dd><b>欠席された回の録画を翌日に<span class="nwp">お送りします</span></b><span>次の期以降の同じ回に空席があれば、<span class="nwp">無料で</span>再受講することもできます。</span></dd></div>
-        <div><dt>持ち物</dt><dd><b><span class="nw">パソコン</span></b><span>WindowsでもMacでも構いませんが、<span class="nwp"><span class="nw">メモリ</span>は</span>Macなら8GB以上、<span class="nwp">Windowsなら</span><span class="nwp">16GB以上が</span><span class="nwp">目安です。</span>機種選びも<span class="nwp">お手伝いします。</span><span class="nwp">Windowsを</span><span class="nwp">お使いの</span>方は、<span class="nw">2か月</span>目の最初の授業でRubyを<span class="nwp">動かす準備</span><span class="nwp">（WSLの導入）を</span><span class="nwp">講師と</span>一緒に行います。</span></dd></div>
+        <div><dt>持ち物</dt><dd><b><span class="nw">パソコン</span></b><span>WindowsでもMacでも構いませんが、<span class="nwp"><span class="nw">メモリ</span>は</span>Macなら8GB以上、<span class="nwp">Windowsなら</span><span class="nwp">16GB以上が</span><span class="nwp">目安です。</span><span class="nw">機種選びも</span><span class="nwp">お手伝いします。</span><span class="nwp">Windowsを</span><span class="nwp">お使いの</span>方は、<span class="nw">2か月</span>目の最初の授業でRubyを<span class="nwp">動かす準備</span><span class="nwp">（WSLの導入）を</span><span class="nwp">講師と</span>一緒に行います。</span></dd></div>
       </dl>
     </div>
   </div>
@@ -452,7 +454,7 @@ h2,h3,.hero-lead,.type_recommend li,.type_tab_cont dd b,.faq_define>div dt,.faq_
     <p class="section_text01 fade-in">火曜は小笠原が、木曜は更科が、<span class="nwp">初回から</span>最終回まで担当します。</p>
     <div class="teacher-grid">
       <div class="teacher-grid__item fade-in"><img src="img/teacher_a.jpg" alt="代表の小笠原亮介" loading="lazy"><small>代表・火曜担当</small><h3>小笠原 亮介</h3><p>受託開発会社の<span class="nw">エンジニア</span>として<span class="nwp"><span class="nw">12年</span>間勤務したのち、</span><span class="nw">2022年</span>に<span class="nw">ヨルゼミ</span>を<span class="nwp">開校しました。</span>いまも週の<span class="nwp">半分は</span>受託の案件で<span class="nwp"><span class="nw">Ruby on Rails</span>の</span><span class="nw">コード</span>を<span class="nwp">書いており、</span><span class="nwp">授業では</span>実務で<span class="nwp">使っている</span>書き方もお見せします。</p></div>
-      <div class="teacher-grid__item fade-in"><img src="img/teacher_b.jpg" alt="講師の更科あかり" loading="lazy"><small>木曜担当（<span class="nw">3期</span>修了生）</small><h3>更科 あかり</h3><p><span class="nw">2023年</span>春に<span class="nw">ヨルゼミ</span>を修了して<span class="nwp">事務職から</span><span class="nwp"><span class="nw">エンジニア</span>に</span>転職し、いまは<span class="nwp">社内<span class="nw">システム</span>の</span><span class="nwp">開発を</span><span class="nwp">しています。</span>自分が<span class="nwp">つまずいた</span>箇所を<span class="nwp">覚えているので、</span><span class="nwp">受講生の</span>手が<span class="nwp">止まりそうなところでは、</span><span class="nwp">こちらから</span><span class="nwp">声を</span>かけるようにしています。</p></div>
+      <div class="teacher-grid__item fade-in"><img src="img/teacher_b.jpg" alt="講師の更科あかり" loading="lazy"><small>木曜担当（<span class="nw">3期</span>修了生）</small><h3>更科 あかり</h3><p><span class="nw">2023年</span>春に<span class="nw">ヨルゼミ</span>を修了して<span class="nwp">事務職から</span><span class="nwp"><span class="nw">エンジニア</span>に</span>転職し、いまは<span class="nwp">社内<span class="nw">システム</span>の</span><span class="nwp">開発を</span><span class="nwp">しています。</span>自分が<span class="nwp">つまずいた</span>箇所を<span class="nwp">覚えているので、</span><span class="nwp">受講生の</span>手が<span class="nwp"><span class="nw">止まりそうな</span>ところでは、</span><span class="nwp">こちらから</span><span class="nwp">声を</span>かけるようにしています。</p></div>
     </div>
   </div>
 </section>
@@ -507,7 +509,7 @@ h2,h3,.hero-lead,.type_recommend li,.type_tab_cont dd b,.faq_define>div dt,.faq_
       <div class="fade-in"><dt>転職の相談はできますか？</dt><dd><em>授業のあとに<span class="nwp">ご相談いただけます。</span></em><span class="nwp">職務経歴書や</span><span class="nw">ポートフォリオ</span><span class="nwp">（作品集）の</span><span class="nwp">作り方も</span><span class="nwp">お伝えしています。</span></dd></div>
       <div class="fade-in"><dt>自分の年齢が気に<span class="nwp">なるのですが、</span><span class="nwp">大丈夫でしょうか？</span></dt><dd><em>年齢制限はありません。</em><span class="nwp">20代から</span><span class="nwp">50代まで、</span><span class="nw">幅広い</span>年齢の方が<span class="nwp">受講されています。</span></dd></div>
       <div class="fade-in"><dt>教育訓練給付金は使えますか？</dt><dd><span class="nw">ヨルゼミ</span>の講座は<span class="nwp">教育訓練給付制度の</span>対象外です。</dd></div>
-      <div class="fade-in"><dt><span class="nw">アプリ</span>の公開に費用はかかりますか？</dt><dd><em>受講中は費用はかかりません。</em><span class="nwp">授業では</span>Renderの無料<span class="nw">プラン</span>で<span class="nw">アプリ</span>を<span class="nwp">公開します。</span><span class="nwp">無料<span class="nw">プラン</span>の</span><span class="nwp"><span class="nw">データベース</span>は</span><span class="nwp">作成から</span><span class="nwp"><span class="nw">30日</span>で</span><span class="nwp">使えなくなるので、</span><span class="nwp">授業で</span><span class="nwp">作り直します。</span><span class="nwp">修了後も</span><span class="nwp">公開を</span><span class="nwp">続ける場合は、</span><span class="nwp"><span class="nw">データベース</span>を</span><span class="nwp">有料<span class="nw">プラン</span>に</span><span class="nwp">切り替える</span><span class="nwp">必要が</span><span class="nwp">あります。</span><span class="nwp">その利用料</span>（<span class="nw">2026年10月</span>時点で<span class="nwp"><span class="nw">月6ドルから</span>）は</span><span class="nwp">ご本人の</span>ご負担となります。</dd></div>
+      <div class="fade-in"><dt><span class="nw">アプリ</span>の公開に費用はかかりますか？</dt><dd><em>受講中は費用はかかりません。</em><span class="nwp">授業では</span>Renderの無料<span class="nw">プラン</span>で<span class="nw">アプリ</span>を<span class="nwp">公開します。</span><span class="nwp">無料<span class="nw">プラン</span>の</span><span class="nwp"><span class="nw">データベース</span>は</span><span class="nwp">作成から</span><span class="nwp"><span class="nw">30日</span>で</span><span class="nwp">使えなくなるので、</span><span class="nwp">授業で</span><span class="nwp">作り直します。</span><span class="nwp">修了後も</span><span class="nwp">公開を</span><span class="nwp">続ける場合は、</span><span class="nwp"><span class="nw">データベース</span>を</span><span class="nwp">有料<span class="nw">プラン</span>に</span><span class="nwp">切り替える</span><span class="nwp">必要が</span><span class="nwp">あります。</span><span class="nwp"><span class="nw">その利用料</span></span>（<span class="nw">2026年10月</span>時点で<span class="nwp"><span class="nw">月6ドルから）は</span></span><span class="nwp">ご本人の</span>ご負担となります。</dd></div>
     </dl>
   </div>
 </section>
@@ -543,7 +545,7 @@ h2,h3,.hero-lead,.type_recommend li,.type_tab_cont dd b,.faq_define>div dt,.faq_
       <label for="s-note">ご質問・ご要望（任意）</label>
       <textarea id="s-note"></textarea>
       <p class="form__text">いただいた内容は、説明会の<span class="nwp">ご案内と</span>ご質問への<span class="nwp">お答えに</span>使い、<span class="nwp">第三者に</span><span class="nwp">提供することは</span><span class="nwp">ありません。</span>受講の<span class="nwp">お申し込みに</span>至らなかった方の<span class="nwp">個人情報は、</span><span class="nwp">説明会の</span>日から<span class="nw">6か月</span>以内に消去します。</p>
-      <p class="form__text">ご予約後、<span class="nw">2営業日</span>以内に確認の<span class="nwp"><span class="nw">メール</span>を</span><span class="nwp">お送りします。</span>こちらの<span class="nw">フォーム</span>は<span class="nwp">見本のため、</span><span class="nwp">実際の</span>ご予約はできません。</p>
+      <p class="form__text">ご予約後、<span class="nw">2営業日</span>以内に確認の<span class="nwp"><span class="nw">メール</span>を</span><span class="nwp">お送りします。</span>こちらの<span class="nw">フォーム</span>は<span class="nwp"><span class="nw">見本のため、</span></span><span class="nwp">実際の</span>ご予約はできません。</p>
       <button class="cta_button" type="submit">この内容で予約する</button>
     </form>
   </div>
@@ -575,7 +577,7 @@ h2,h3,.hero-lead,.type_recommend li,.type_tab_cont dd b,.faq_define>div dt,.faq_
         <div><dt>支払時期</dt><dd>銀行振込・<span class="nw">クレジットカード</span>は開講日の<span class="nwp"><span class="nw">7日</span>前まで。</span>分割払いは開講月の<span class="nwp">翌<span class="nw">月27日</span>から</span><span class="nwp">（審査と</span><span class="nwp">ご契約は</span><span class="nwp">開講日の</span><span class="nw">7日</span>前まで）。</dd></div>
         <div><dt>書面の交付</dt><dd>説明会で概要書面を、<span class="nwp">お申し込み後に</span><span class="nwp">契約書面を</span>お渡しします。</dd></div>
         <div><dt><span class="nw">クーリング</span>・オフ</dt><dd>契約書面を受け取った日から数えて<span class="nwp"><span class="nw">8日</span>以内であれば、</span>書面または<span class="nwp"><span class="nw">メール</span>で</span><span class="nwp">契約を</span><span class="nwp">解除できます。</span><span class="nwp">お支払い</span><span class="nwp">済みの</span><span class="nwp">金額は</span>全額返金します。</dd></div>
-        <div><dt>中途解約</dt><dd>一括払いの総額<span class="nwp">（<span class="nw">187,000円</span>）をもとに</span><span class="nwp">精算します。</span>開講前の解約手数料は<span class="nwp"><span class="nw">15,000円</span>を</span><span class="nwp">上限とします。</span><span class="nwp">開講後の</span><span class="nwp">解約手数料は、</span><span class="nwp">契約残額</span>（一括<span class="nwp">払いの</span><span class="nwp">総額から</span>受講した<span class="nwp">回数分の</span>受講料を<span class="nwp">差し引いた</span>額）の2割と<span class="nwp"><span class="nw">5万円</span>のうち、</span>低いほうの<span class="nwp">額です。</span><span class="nwp">返金額は、</span><span class="nwp">お支払い</span>済みの額から受講した<span class="nwp">回数分の</span><span class="nwp">受講料</span><span class="nwp">（<span class="nw">1回</span><span class="nw">6,875円</span>）と</span><span class="nwp">解約手数料を</span><span class="nwp">差し引いた</span><span class="nwp">額です。</span><span class="nwp">解約手数料が</span>最も高くなるのは<span class="nwp"><span class="nw">1回</span>目の</span><span class="nwp">受講直後に</span>解約した場合で、<span class="nw">36,025円</span>です。</dd></div>
+        <div><dt>中途解約</dt><dd>一括払いの総額<span class="nwp">（<span class="nw">187,000円</span>）をもとに</span><span class="nwp">精算します。</span>開講前の解約手数料は<span class="nwp"><span class="nw">15,000円</span>を</span><span class="nwp">上限とします。</span><span class="nwp">開講後の</span><span class="nwp">解約手数料は、</span><span class="nwp">契約残額</span>（一括<span class="nwp">払いの</span><span class="nwp">総額から</span>受講した<span class="nwp">回数分の</span>受講料を<span class="nwp">差し引いた</span>額）の2割と<span class="nwp"><span class="nw">5万円</span>のうち、</span><span class="nw">低いほうの</span><span class="nwp">額です。</span><span class="nwp">返金額は、</span><span class="nwp">お支払い</span>済みの額から受講した<span class="nwp">回数分の</span><span class="nwp">受講料</span><span class="nwp">（<span class="nw">1回6,875円</span>）と</span><span class="nwp">解約手数料を</span><span class="nwp">差し引いた</span><span class="nwp">額です。</span><span class="nwp">解約手数料が</span>最も高くなるのは<span class="nwp"><span class="nw">1回</span>目の</span><span class="nwp">受講直後に</span>解約した場合で、<span class="nw">36,025円</span>です。</dd></div>
         <div><dt>役務提供地</dt><dd class="addr">東京都千代田区神田○○0-0 ○○ビル8階（架空の住所です）</dd></div>
       </dl>
     </details>
@@ -589,7 +591,7 @@ h2,h3,.hero-lead,.type_recommend li,.type_tab_cont dd b,.faq_define>div dt,.faq_
     <div><h3><span class="nw">ヨルゼミ</span>について</h3><ul><li><a href="#feature">特徴</a></li><li><a href="#target">こんな方におすすめ</a></li><li><a href="#course">カリキュラム</a></li><li><a href="#lesson">授業について</a></li><li><a href="#teacher">講師紹介</a></li><li><a href="#voice">受講生の声</a></li></ul></div>
     <div><h3>ご案内</h3><ul><li><a href="#news">お知らせ</a></li><li><a href="#price">料金</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#seminar">無料説明会</a></li><li><a href="#access">アクセス</a></li><li><a href="#law">特定商取引法に基づく表記</a></li></ul></div>
   </div>
-  <p class="note"><span class="nw">ヨルゼミ</span>は架空の教室で、この<span class="nw">ページ</span>は<span class="nwp">教室向けLP制作の</span><span class="nwp">見本です。</span>講師名・数字・住所・電話番号はすべて<span class="nwp">架空です。</span>写真と<span class="nwp">画面の</span><span class="nwp">画像には、</span><span class="nwp">素材<span class="nw">サイト</span>のものと、</span><span class="nwp">この見本のために</span><span class="nwp">制作したものを</span><span class="nwp">使っています。</span><span class="nwp">出典は</span><a href="img/credits.html">一覧</a>に記載しています。<span class="nw">制作：常夜燈</span></p>
+  <p class="note"><span class="nw">ヨルゼミ</span>は架空の教室で、この<span class="nw">ページ</span>は<span class="nwp">教室向けLP制作の</span><span class="nwp">見本です。</span>講師名・数字・住所・電話番号はすべて<span class="nwp">架空です。</span>写真と<span class="nwp">画面の</span><span class="nwp">画像には、</span><span class="nwp">素材<span class="nw">サイト</span>のものと、</span><span class="nwp"><span class="nw">この見本のために</span></span><span class="nwp">制作したものを</span><span class="nwp"><span class="nw">使っています。</span></span><span class="nwp">出典は</span><a href="img/credits.html">一覧</a>に記載しています。<span class="nw">制作：常夜燈</span></p>
   <p class="thm-footer-copyright">© YORU-ZEMI</p>
 </footer>
 

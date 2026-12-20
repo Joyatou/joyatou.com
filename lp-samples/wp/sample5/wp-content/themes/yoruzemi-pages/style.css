@@ -91,5 +91,7 @@ Version: 1.0.0
   #access .table td,#access .table tr+tr th{border-top:0}
 }
 @media print{
+  /* Chromeの印刷は背景を既定で外すので、色の帯に置いた白い文字が紙に溶ける。背景も印刷させる */
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .pagehead01{margin-top:0}
 }

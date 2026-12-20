@@ -293,6 +293,8 @@ body.--unscrollable{overflow:hidden}
   .fade-in{opacity:1;transform:none;transition:none}
 }
 @media print{
+  /* Chromeの印刷は背景を既定で外すので、色の帯に置いた白い文字が紙に溶ける。背景も印刷させる */
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .fade-in{opacity:1!important;transform:none!important}
   .thm-header{position:static}
   .mainvisual{margin-top:0}

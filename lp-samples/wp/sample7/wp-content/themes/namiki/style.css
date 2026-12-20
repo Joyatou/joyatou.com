@@ -303,6 +303,8 @@ div.flex-col p{font-size:14px;line-height:1.8}
   .fadeInUp{opacity:1;transform:none;transition:none}
 }
 @media print{
+  /* Chromeの印刷は背景を既定で外すので、色の帯に置いた白い文字が紙に溶ける。背景も印刷させる */
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .fadeInUp{opacity:1!important;transform:none!important}
   .Header{position:static}
   .omt-fv{margin-top:0}

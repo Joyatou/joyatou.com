@@ -164,5 +164,7 @@ Version: 1.1.0
   .ghj-yado__content .bttn{padding:0 12px}
 }
 @media print{
+  /* Chromeの印刷は背景を既定で外すので、色の帯に置いた白い文字が紙に溶ける。背景も印刷させる */
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .sp-head{display:none!important}
 }

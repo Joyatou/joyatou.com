@@ -267,8 +267,14 @@ ul,ol{padding:0;list-style:none}
   .js-scroll.animation{opacity:1;transform:none;transition:none}
 }
 @media print{
+  /* Chromeの印刷は背景を既定で外すので、色の帯に置いた白い文字が紙に溶ける。背景も印刷させる */
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .js-scroll.animation{opacity:1!important;transform:none!important}
   .header{position:static;background:#fff}
+  /* 頭を白地で止めるので、写真の上に置く白い社名とリンクを、下へ送ったときの濃い色にそろえる */
+  .header::before{display:none}
+  .header--logo{color:var(--text)}
+  .gnav--link{color:var(--blue)}
   .hero{height:auto;max-height:none}
   .slide:not(:first-child),.pagination,.c-floatLink,.gnav_btn{display:none!important}
   .slide:first-child{display:block;position:static}

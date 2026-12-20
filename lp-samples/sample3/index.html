@@ -304,6 +304,8 @@ main,.l-footer{word-break:auto-phrase}
   .reveal{opacity:1;transform:none;transition:none}
 }
 @media print{
+  /* Chromeの印刷は背景を既定で外すので、色の帯に置いた白い文字が紙に溶ける。背景も印刷させる */
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .reveal{opacity:1!important;transform:none!important}
   .p-fixBtnWrap,.c-iconBtn{display:none!important}
   .has-bg-img{color:var(--color_text);background:#fff}
