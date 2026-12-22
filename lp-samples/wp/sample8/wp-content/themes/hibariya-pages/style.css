@@ -1,0 +1,93 @@
+/*
+Theme Name: 雲雀谷エネルギー診断 子テーマ
+Template: hibariya
+Author: 常夜燈
+Author URI: https://joyatou.com/
+Description: 雲雀谷エネルギー診断のサイトの子テーマです。トップページに選ばれる理由と業種別の試算の例を載せ、試算の内訳、手数料、ご利用の流れ、無料診断のお申し込み、運営会社はそれぞれのページで案内します。
+Version: 1.0.0
+*/
+
+/* ご利用の流れのページでは「よくあるご質問」もページの中の節を指すが、印はページそのものの項目にだけ付ける */
+.header-nav a[aria-current="page"][href="#top"]{color:var(--orange-t);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.btn-basic[aria-current="page"]{background:var(--orange-d)}
+
+.page-title{margin-top:68px;border-bottom:1px solid var(--line);background:var(--pale)}
+.page-title .section-container{display:flex;align-items:center;min-height:150px;padding-top:24px;padding-bottom:24px}
+.page-title .title-base{margin:0;text-align:left}
+.page-title .title-base .fa-solid{margin:0 0 10px}
+/* 先頭の節は見出しをページの h1 に譲ったので、見出しの下に食い込ませていた説明の文の位置を戻し、上の線との間だけを空ける */
+.page-body>section:first-child{padding-top:56px}
+.page-body>section:first-child .section-container>p:first-child{margin-top:0}
+.page-body>.company:first-child dl{margin-top:0}
+.page-content{max-width:900px;margin:0 auto;font-size:15px}
+.page-content>*+*{margin-top:1em}
+.page-content p{text-wrap:pretty;word-break:auto-phrase}
+
+/* 試算の金額の前提は、元のページでは試算の例の下にあった。試算の内訳だけを開いた人にも、最初の段落のすぐ下で見せる */
+.sim-note{max-width:760px;margin:-28px auto 40px;text-align:center}
+
+p.topPage-cta-title{font-feature-settings:"palt"}
+/* 申し込みの帯の文の下の行に、ご利用の流れと手数料についてのページへのリンクを並べる。
+   文に続けて並べると、2つのリンクがページの道筋の表示に見え、狭い幅で折れた行の頭に左の余白が残った */
+.topPage-cta-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 32px;margin-top:4px}
+.topPage-cta-flow,.topPage-cta-fee{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--navy);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;white-space:nowrap}
+.topPage-cta-flow::after,.topPage-cta-fee::after{content:"";width:7px;height:7px;border-top:2px solid var(--orange-t);border-right:2px solid var(--orange-t);transform:rotate(45deg)}
+.topPage-cta-flow:hover,.topPage-cta-fee:hover{color:var(--orange-t)}
+
+.callout#privacy{max-width:none;margin-top:26px}
+/* 現れる前の部品は20px下にずれているので、そのまま着地を測ると固定のヘッダーの下にもぐる */
+.wow[id]{scroll-margin-top:24px}
+@media (prefers-reduced-motion:reduce){.wow[id]{scroll-margin-top:0}}
+
+/* 下層ページでは先頭の節の見出しをページの h1 に譲ったので、節の中の小見出しを h2 に上げた。見た目は元の h3 のまま */
+.p-index-simulation__section h2{font-size:18px;font-weight:700;line-height:1.5}
+.callout h2{font-size:16px;font-weight:700;margin-bottom:4px}
+
+/* 試算の例の札のリンクは別のページへ移るので、下に開く印にしない */
+.topPage-case-contents-info>a::after{content:"\f054"}
+
+/* ご利用の流れの橙の箱を札の高さまで伸ばすと、箇条の少ない01と02で箱の下半分が空く */
+.topPage-flow-contents-point{flex:none}
+/* 3列の札の中は1行17字で、03の本文の長い文節が次の行へ送られ、右が半分空く行が続いた。左右の余白を詰めて1行18字にする。
+   Safari の text-wrap:pretty は最後の3行を均して、右が3分の1以上空く行を2つ作ったので、ここでは使わない */
+@media screen and (min-width:1024px){
+  .topPage-flow-contents{padding-right:16px;padding-left:16px}
+  .topPage-flow-contents-des{text-wrap:wrap}
+}
+
+/* Safari の text-wrap:pretty は、比較の図の幅75pxの箱で「検針票から試算」を1字ずつ折った */
+.step-block p,.step-block small{text-wrap:wrap}
+
+/* 格子の欄は中身の最小幅で押し広げない。WebKit は続けて並んだ Safari だけの括りを、欄の幅を決める時に1つの塊として扱い、列を押し広げる */
+.topPage-about-mainContent,.topPage-flow dl,.topPage-case-contents-info-compare{grid-template-columns:repeat(2,minmax(0,1fr))}
+.topPage-reason-contents{grid-template-columns:minmax(0,1fr) 440px}
+.topPage-case-contents-wrap,.topPage-flow-contents-wrap,.formKv-item-wrap{grid-template-columns:repeat(3,minmax(0,1fr))}
+.system .callout-wrap{grid-template-columns:340px minmax(0,1fr)}
+.system dl div{grid-template-columns:200px minmax(0,1fr)}
+.company dl div{grid-template-columns:220px minmax(0,1fr)}
+@media (max-width:960px){
+  .formKv-item-wrap,.topPage-reason-contents,.topPage-case-contents-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .system .callout-wrap{grid-template-columns:minmax(0,1fr)}
+}
+
+/* 768〜1023pxで3列のまま並べると、札の中が1行11〜12字になる。札を縦に積み、印を左、文を右に置く */
+@media print,(min-width:768px) and (max-width:1023px){
+  .topPage-flow-contents-wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+  .topPage-flow-contents{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:24px;align-items:start;padding:40px 28px 24px}
+  .topPage-flow-contents>.fa-solid{grid-row:1/4;align-self:center;margin:0}
+  .topPage-flow-contents-title{text-align:left}
+  .topPage-flow-contents+.topPage-flow-contents::before{content:none}
+}
+@media screen and (max-width:767px){
+  .formKv-item-wrap,.topPage-about-mainContent,.topPage-reason-contents,.topPage-case-contents-wrap,.topPage-flow-contents-wrap,.topPage-flow dl,.system dl div,.company dl div{grid-template-columns:minmax(0,1fr)}
+  .page-title{margin-top:60px}
+  .page-title .section-container{min-height:112px;padding-top:20px;padding-bottom:20px}
+  .page-title .title-base .fa-solid{margin-bottom:8px}
+  .page-body>section:first-child{padding-top:40px}
+  .sim-note{margin:-14px 0 26px;text-align:left}
+}
+@media print{
+  .page-title{margin-top:0}
+  /* 親テーマはトップページの節の頭でページを分ける。下層ページではページのタイトルの直後にあるので、表紙の下が白く空く */
+  .page-body>#fee,.page-body>#flow{break-before:auto}
+}
