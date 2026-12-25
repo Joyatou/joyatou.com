@@ -1,17 +1,25 @@
 ---
-layout: default
+layout: app
+css: /assets/css/legal.css
 ---
-<main>
-  <div class="doc-header">
-    <div class="container">
-      <a class="back" href="/calorie-forecast/">カロリー予報</a>
-      <h1{% if page.compact %} class="compact"{% endif %}>{{ page.heading }}</h1>
-    </div>
-  </div>
+{%- assign parts = content | split: '<h2 id="' -%}
+<section class="band" data-hero>
+  <h1>{{ page.heading }}</h1>
+  <svg class="glyph" aria-hidden="true"><use href="#sun"/><use class="part" href="#sun-part"/></svg>
+</section>
 
-  <div class="container">
-    <div class="doc-body">
-      {{ content }}
-    </div>
-  </div>
-</main>
+<section class="doc">
+  {% if parts.size > 1 %}<details class="toc" open>
+    <summary>目次</summary>
+    <nav aria-label="目次">
+    <ul>
+      {% for part in parts offset: 1 %}{% assign id = part | split: '"' | first %}{% assign tag = part | split: '</h2>' | first %}{% assign opening = id | append: '">' %}<li><a href="#{{ id }}">{{ tag | remove_first: opening }}</a></li>
+      {% endfor %}
+    </ul>
+    </nav>
+  </details>
+  <script>document.querySelector(".toc").open = matchMedia("(min-width: 1024px)").matches;</script>
+  {% endif %}<article>
+{{ content }}
+  </article>
+</section>

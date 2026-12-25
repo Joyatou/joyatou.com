@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-  <rect x="60" y="23" width="80" height="10" fill="#16181d"></rect>
-  <rect x="77" y="43" width="46" height="3" fill="#16181d"></rect>
-  <rect x="50" y="57" width="100" height="57" stroke="#16181d" stroke-width="6" fill="none"></rect>
-  <circle cx="100" cy="85" r="9" fill="#16181d"></circle>
-  <rect x="77" y="123" width="46" height="3" fill="#16181d"></rect>
-  <rect x="60" y="137" width="80" height="10" fill="#16181d"></rect>
-  <rect x="83" y="160" width="34" height="17" fill="#16181d"></rect>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 15 170 170">
+  <style>
+    svg { color: #4a0f2a }
+    @media (prefers-color-scheme: dark) { svg { color: #cfe4f2 } }
+  </style>
+  <path fill="currentColor" d="M60 23H140V33H60zM77 43H123V46H77zM77 123H123V126H77zM60 137H140V147H60zM83 160H117V177H83z"/>
+  <path fill="none" stroke="currentColor" stroke-width="6" d="M50 57H150V114H50z"/>
+  <circle fill="currentColor" cx="100" cy="85" r="9"/>
 </svg>

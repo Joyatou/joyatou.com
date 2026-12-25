@@ -1,9 +1,8 @@
 ---
-layout: default
-body_class: theme-night
-title: "常夜燈 ｜ JOYATOU"
+layout: site
+title: "常夜燈（JOYATOU）"
+css: /assets/css/home.css
 description: "常夜燈（JOYATOU）公式サイト。"
-page_css: /assets/home.css
 ---
 <script type="application/ld+json">
 {
@@ -24,13 +23,71 @@ page_css: /assets/home.css
   }
 }
 </script>
-<section class="hero">
-  <div class="bg" aria-hidden="true"></div>
-  <div class="hero-inner">
-    <div class="hero-center reveal">
-      <svg class="hero-lantern" aria-hidden="true"><use href="#lantern"/></svg>
-      <div class="hero-name">常夜燈</div>
-      <div class="hero-en">JOYATOU</div>
-    </div>
+<div class="letters" data-hero>
+  <ul>
+    <li><a href="#documents"><svg class="glyph" aria-hidden="true"><use href="#j"/></svg><span>月次レポート</span></a></li>
+    <li><a href="/samples/#video"><svg class="glyph" aria-hidden="true"><use href="#play"/></svg><span>動画の編集</span></a></li>
+    <li><a href="/samples/#automation"><svg class="glyph" aria-hidden="true"><use href="#y"/><use class="part" href="#y-part" style="--n:0;--from:translateY(-320px)"/></svg><span>業務の自動化</span></a></li>
+    <li><a href="/samples/#ebook"><svg class="glyph" aria-hidden="true"><use href="#a"/><use class="part" href="#a-part" style="--n:1;--from:translateY(150px)"/></svg><span>電子書籍</span></a></li>
+    <li><a href="#sites"><svg class="glyph" aria-hidden="true"><use href="#t"/><use class="part" href="#t-part" style="--n:2;--from:translateY(70px)"/></svg><span>サイトの制作</span></a></li>
+    <li><a href="#app"><svg class="glyph" aria-hidden="true"><use href="#sun"/><use class="part core" href="#sun-part" style="--n:3;--from:scale(0)"/></svg><span>カロリー予報</span></a></li>
+    <li><a href="#documents"><svg class="glyph" aria-hidden="true"><use href="#u"/><use class="part" href="#u-part" style="--n:4;--from:translateY(-214px)"/></svg><span>資料の作成</span></a></li>
+  </ul>
+  <div class="name">
+    <h1>常夜燈</h1>
+    <p>7つの文字は、ぜんぶ<br>作っている物の形です。</p>
+  </div>
+</div>
+
+<section class="docs on-ice" id="documents">
+  <h2>資料の作成と<br>月次レポート</h2>
+  <div class="papers">
+    <figure class="clipped">
+      <svg class="glyph clip clip-back" aria-hidden="true"><use class="part" href="#u-part"/></svg>
+      <div class="sheet">
+        <h3>旅館の客室単価の改定案</h3>
+        <picture>
+          <source media="(max-width: 639px)" srcset="/assets/img/ryokan_sp.avif" width="1050" height="644">
+          <img src="/assets/img/ryokan.avif" width="1800" height="612" alt="旅館の費目ごとの値上がりを比べた棒グラフ。架空の題材で作った提案資料の見本">
+        </picture>
+      </div>
+      <svg class="glyph clip" aria-hidden="true"><use href="#u"/></svg>
+    </figure>
+    <figure class="sheet sheet-monthly">
+      <h3>フィットネスクラブ3店舗の<br class="wide">月次レポート</h3>
+      <img src="/assets/img/sales.avif" width="700" height="560" loading="lazy" alt="フィットネスクラブの12か月の売上の棒グラフ。架空の題材で作った月次レポートの見本">
+    </figure>
+  </div>
+  <div class="docs-end">
+    <p>題材はどちらも架空です。</p>
+    <a class="link" href="/samples/">制作サンプルをすべて見る</a>
+  </div>
+</section>
+
+<section class="sites" id="sites">
+  <div class="tab on-ice"><svg aria-hidden="true" viewBox="0 0 110 26"><use href="#dots"/></svg><h2>サイトの制作</h2></div>
+  <a class="inn on-coral" href="/lp-samples/works/sample1/">
+    <picture>
+      <source media="(max-width: 639px)" srcset="/assets/img/inn_sp.avif" width="780" height="1092">
+      <img src="/assets/img/inn.avif" width="1940" height="1116" loading="lazy" alt="茅葺き屋根の一棟貸しの宿のサイトの最初の画面。架空の題材で作った見本">
+    </picture>
+    <span class="title"><span class="link">一棟貸しの宿のサイト</span></span>
+  </a>
+  <a class="attendance" href="/lp-samples/works/sample4/">
+    <img src="/assets/img/kintai.avif" width="1760" height="839" loading="lazy" alt="クラウド勤怠管理サービスのサイトの最初の画面。架空の題材で作った見本">
+    <span class="title"><span class="link">クラウド勤怠管理サービスのサイト</span></span>
+  </a>
+  <p class="sites-end">どちらも架空の題材で作った見本です。</p>
+</section>
+
+<section class="app on-coral" id="app">
+  <div class="app-text">
+    <h2>カロリー予報</h2>
+    <p>カレンダーの予定をもとに、これから消費するカロリーを予測し、その日に食べていい量の目安を示すアプリです。常夜燈が開発し、運営しています。</p>
+    <a class="link" href="/calorie-forecast/">カロリー予報のページを見る</a>
+  </div>
+  <div class="sun">
+    <svg class="glyph" aria-hidden="true"><use href="#sun"/><use class="part" href="#sun-part"/></svg>
+    <div class="phone"><img src="/assets/img/calendar.avif" width="660" height="1434" loading="lazy" alt="カロリー予報の月のカレンダー。消費カロリーの多い日ほど濃い色で表示する"></div>
   </div>
 </section>

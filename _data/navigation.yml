@@ -1,0 +1,17 @@
+# カロリー予報の4ページは、アプリの規約を見に来た人が受託業務のページへ直接移らないように分けてある。
+# appに受託業務・制作サンプル・相談・事業者情報・受託のプライバシーポリシーを足さない。
+site:
+  - { url: /services/, label: 受託業務, glyph: j }
+  - { url: /samples/, label: 制作サンプル, glyph: t }
+  - { url: /calorie-forecast/, label: カロリー予報, glyph: sun }
+  - { url: "/services/#contact", label: 相談, glyph: u }
+site_footer:
+  - { url: /samples/, label: 制作サンプル }
+  - { url: /services/, label: 受託業務 }
+  - { url: /calorie-forecast/, label: カロリー予報 }
+  - { url: /about/, label: 事業者情報 }
+  - { url: /privacy/, label: プライバシーポリシー }
+app_legal:
+  - { url: /calorie-forecast/terms.html, label: 利用規約 }
+  - { url: /calorie-forecast/privacy-policy.html, label: プライバシーポリシー }
+  - { url: /calorie-forecast/tokushoho.html, label: 特定商取引法に基づく表記 }

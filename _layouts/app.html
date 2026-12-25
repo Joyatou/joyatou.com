@@ -1,0 +1,59 @@
+---
+layout: default
+ground: coral
+og_image: /assets/og-calorie-forecast.jpg
+---
+{%- assign legal = site.data.navigation.app_legal -%}
+{%- capture menu -%}
+      <li><a href="/calorie-forecast/"{% if page.url == "/calorie-forecast/" %} aria-current="page"{% endif %}>カロリー予報</a></li>
+      {% for item in legal %}{% include nav-item.html item=item %}
+      {% endfor %}<li><a href="/">常夜燈のトップページ</a></li>
+{%- endcapture -%}
+<header class="head app-head">
+  {% include brand.html %}
+  <nav aria-label="メニュー">
+    <ul>
+      {{ menu }}
+    </ul>
+  </nav>
+  <button class="text-button" type="button" id="menu-open" aria-haspopup="dialog">メニュー</button>
+</header>
+
+<dialog class="menu app-menu" id="menu" aria-label="メニュー">
+  <div class="menu-head"><button class="text-button" type="button" id="menu-close">閉じる</button></div>
+  <ul>
+      {{ menu }}
+  </ul>
+  <div class="menu-info">
+    <h2>アプリに関するお問い合わせ</h2>
+    <p><a href="mailto:support@joyatou.com">support@joyatou.com</a></p>
+    <h2>運営</h2>
+    <p>常夜燈<br>〒150-0043<br>東京都渋谷区道玄坂1-16-6<br>二葉ビル8B</p>
+  </div>
+</dialog>
+
+<div class="page">
+<main>
+{{ content }}
+</main>
+
+<footer class="app-foot on-grape">
+  <div class="app-foot-cols">
+    <p class="app-foot-name">常夜燈（JOYATOU）</p>
+    <div>
+      <h2>規約・法的表記</h2>
+      <ul>
+        {% for item in legal %}{% include nav-item.html item=item %}
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2>アプリに関するお問い合わせ</h2>
+      <a class="app-foot-mail" href="mailto:support@joyatou.com">support@joyatou.com</a>
+    </div>
+  </div>
+  {% if site.google_analytics %}<p class="app-foot-note">このページは、アクセス解析に「<span class="keep">Google Analytics</span>」を使っています。<span class="keep">Google Analytics</span>は、Cookieを使ってデータを集めます。くわしくは、Googleのページ「<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用</a>」をご覧ください。</p>
+  {% endif %}<p class="app-foot-copy">© {{ site.time | date: "%Y" }} JOYATOU</p>
+  <div class="app-foot-sun"><svg class="glyph" aria-hidden="true"><use href="#sun"/><use class="part" href="#sun-part"/></svg></div>
+</footer>
+</div>

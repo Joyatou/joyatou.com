@@ -1,0 +1,103 @@
+/* 題名の帯。太陽はカロリー予報のページの最初の画面と同じ形で、帯の下端から半分だけ昇る */
+.band { position: relative; height: max(160px, calc(168 * var(--u))); padding: calc(var(--bar) + 4px) var(--edge) 0; overflow: clip; }
+.band h1 { font-size: calc(28 * var(--u)); white-space: nowrap; }
+.band .glyph { --part: var(--grape); position: absolute; right: 0; top: 100%; width: calc(120 * var(--u)); translate: 0 -50%; color: var(--ice); }
+
+.doc { background: #FFF; }
+
+/* 目次。1024以上では左に貼り付く一覧、それより狭い画面では1行に畳む */
+.toc { background: var(--ice); }
+.toc summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 var(--edge); font-weight: 800; letter-spacing: 0; list-style: none; cursor: pointer; }
+.toc summary::-webkit-details-marker { display: none; }
+/* 画面の幅いっぱいなので、フォーカスの枠線を外に出すと左右が切れる */
+.toc summary:focus-visible { outline-offset: -5px; }
+.toc summary::after { content: ""; width: 14px; height: 9px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.toc[open] summary::after { rotate: 180deg; }
+.toc ul { padding: 0 var(--edge) 16px; }
+.toc a { display: flex; align-items: center; min-height: 44px; padding-block: 10px; line-height: 1.5; letter-spacing: 0; text-decoration: none; word-break: auto-phrase; }
+
+/* 本文 */
+.doc article { padding: 40px var(--edge) 80px; }
+.doc h2 { margin: 48px 0 12px; font-size: 21px; line-height: 1.45; word-break: auto-phrase; scroll-margin-top: 88px; }
+.doc h3 { margin: 28px 0 6px; font-size: 17px; }
+.doc p + p { margin-top: 1em; }
+.doc strong { font-weight: 800; }
+.addr { white-space: nowrap; }
+/* 前後で改行し、320pxの幅に入らない時だけ中でも改行する */
+.phrase { display: inline-block; }
+.doc article ul { margin-top: 1em; }
+.doc article li { position: relative; padding-left: 1.3em; }
+.doc article li + li { margin-top: .5em; }
+.doc article li::before { content: ""; position: absolute; left: .2em; top: .7em; width: .4em; height: .4em; background: currentColor; }
+.doc .date { margin-top: 56px; }
+
+.doc table { width: 100%; border-collapse: collapse; }
+.doc :is(th, td) { padding: 0; text-align: left; vertical-align: top; }
+.doc th { font-weight: 800; letter-spacing: 0; }
+.doc :is(li, td) { word-break: auto-phrase; text-wrap: pretty; }
+.doc td a { text-decoration-thickness: 2px; text-underline-offset: .3em; }
+/* 行の高さを変えずに、押せる範囲だけを44px以上に広げる。フォーカスの枠線は、上の行に重なるので広げる前の大きさで囲む */
+.doc [href^="mailto:"] { padding-block: 12px; }
+.doc [href^="mailto:"]:focus-visible { padding-block: 2px; }
+
+@media (max-width: 639px) {
+  /* 1行が20字ほどなので、文節ごとに改行すると行の右端が大きく空く。文字ごとに改行して右端まで埋める */
+  .doc article { font-size: 16px; }
+  .doc :is(p, li, .tokusho-table td) { word-break: normal; line-break: strict; }
+  .doc p .keep { white-space: normal; }
+}
+
+@media (max-width: 1023px) {
+  .doc :is(tr, td), .tokusho-table th { display: block; }
+  .tokusho-table td { margin-bottom: 28px; }
+  .tokusho-table + .date { margin-top: 28px; }
+
+  /* 3列のままでは1列が110pxほどになるので、1行を1まとまりにして積む。表のままだと、320pxで中身の長さに合わせて広がる */
+  .data-table, .data-table tbody { display: block; }
+  .data-table thead { display: none; }
+  .data-table tr { margin-top: 32px; }
+  .data-table td { --label: 136px; padding-left: var(--label); overflow-wrap: break-word; }
+  /* inline-blockで並べると、中身が長い時に項目名の下の行へ落ちる */
+  .data-table td::before { content: attr(data-label); float: left; width: var(--label); margin-left: calc(-1 * var(--label)); font-weight: 800; font-size: .8334em; line-height: 2.16; }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .band { height: 220px; padding-top: calc(var(--bar) + 16px); }
+  .band h1 { font-size: 36px; }
+  .band .glyph { width: 220px; }
+
+  .doc h2 { margin: 56px 0 14px; font-size: 27px; }
+  .doc h3 { margin: 32px 0 8px; font-size: 20px; }
+  .data-table td { --label: 168px; }
+}
+
+@media (min-width: 1024px) {
+  .band { --band: max(240px, 300 * var(--u)); display: grid; align-items: end; height: var(--band); padding-block: 0 calc(44 * var(--u)); }
+  .band h1 { font-size: calc(56 * var(--u)); }
+  /* 光線の上端を、メニューの行の下端に合わせる */
+  .band .glyph { width: calc(2 * (var(--band) - var(--bar))); }
+
+  .doc { display: grid; grid-template-columns: calc(360 * var(--u)) calc(680 * var(--u)); column-gap: calc(40 * var(--u)); padding: calc(96 * var(--u)) var(--edge) calc(160 * var(--u)); }
+  .toc { position: sticky; top: 96px; align-self: start; margin-top: -7px; background: none; }
+  .toc summary { display: none; }
+  .toc ul { padding: 0; }
+  .toc a { position: relative; font-size: 15px; }
+  .toc a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
+  .toc [aria-current] { font-weight: 800; }
+  .toc [aria-current]::before { content: ""; position: absolute; left: -20px; width: 8px; height: 8px; background: var(--coral); }
+
+  .doc article { grid-column: 2; padding: 0; }
+  .doc h2 { margin: calc(64 * var(--u)) 0 calc(16 * var(--u)); font-size: max(20px, calc(26 * var(--u))); scroll-margin-top: 96px; }
+  .doc h3 { margin: calc(32 * var(--u)) 0 calc(8 * var(--u)); font-size: max(16px, calc(19 * var(--u))); }
+  .doc .date { margin-top: calc(72 * var(--u)); }
+
+  .doc article:only-child { grid-column: 1 / -1; }
+  .tokusho-table th { width: calc(240 * var(--u)); }
+  .tokusho-table :is(th, td) { padding-bottom: calc(28 * var(--u)); }
+  .tokusho-table + .date { margin: calc(44 * var(--u)) 0 0 calc(240 * var(--u)); }
+
+  .doc .data-table { width: max(100%, 640px); margin-top: calc(28 * var(--u)); table-layout: fixed; font-size: max(15px, calc(16 * var(--u))); }
+  .data-table th { width: 32%; padding: 10px 12px; background: var(--ice); font-size: 15px; }
+  .data-table th:last-child { width: 36%; }
+  .data-table td { padding: 14px 12px; }
+}

@@ -1,11 +1,8 @@
 ---
-layout: default
-body_class: theme-night
-show_legal_links: true
+layout: app
 title: "カロリー予報｜予定から消費カロリーを予測するダイエットアプリ"
 description: "記録も我慢もしないダイエット。カレンダーの予定から将来の消費カロリーを予測し、その日に「食べていい量」がわかる iOS / Android アプリ。基礎代謝と活動量から自動で先読みします。"
-page_css: /assets/app.css
-og_image: /assets/og-calorie-forecast.jpg
+css: /assets/css/calorie-forecast.css
 ---
 <script type="application/ld+json">
 {
@@ -31,79 +28,6 @@ og_image: /assets/og-calorie-forecast.jpg
   }
 }
 </script>
-<!-- ───────── ヒーロー ───────── -->
-<section class="app-hero">
-  <div class="bg" aria-hidden="true"></div>
-  <div class="app-hero-inner">
-    <div class="app-hero-text">
-      <h1>カロリー予報<span class="en">CALORIE FORECAST</span></h1>
-      <p class="lead">
-        明日の予定から、今日の食事量を逆算する。
-        カレンダーと地図に登録された予定をもとに、将来の消費カロリーを自動で予測します。
-      </p>
-      <div class="store-badges">
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id6773821202" aria-label="App Store でダウンロード">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M17.05 12.74c-.02-2.4 1.96-3.56 2.05-3.62-1.12-1.64-2.86-1.87-3.48-1.9-1.48-.15-2.89.87-3.64.87-.76 0-1.91-.85-3.15-.83-1.62.03-3.12.95-3.95 2.4-1.69 2.93-.43 7.26 1.21 9.63.8 1.16 1.76 2.46 3.01 2.42 1.21-.05 1.67-.78 3.14-.78 1.46 0 1.88.78 3.16.76 1.31-.03 2.13-1.18 2.93-2.35.92-1.35 1.3-2.66 1.32-2.73-.03-.01-2.53-.97-2.6-3.87zM14.7 5.7c.66-.81 1.11-1.94.99-3.05-.96.04-2.12.64-2.81 1.45-.62.72-1.16 1.86-1.02 2.96 1.07.08 2.18-.55 2.84-1.36z"/>
-          </svg>
-          <span class="text">
-            <span class="small">Download on the</span>
-            <span class="big">App Store</span>
-          </span>
-        </a>
-        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.joyatou.calorieforecast" aria-label="Google Play で入手">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M3.6 1.6c-.3.3-.4.7-.4 1.2v18.4c0 .5.1.9.4 1.2l.1.1L13.9 12.1v-.2L3.7 1.5l-.1.1zM17.4 15.6L14.5 12.7l2.9-2.9 3.6 2c1 .6 1 1.5 0 2.1l-3.6 1.7zM14.5 11.3l2.9-2.9-13.5-7.6 10.6 10.5zM14.5 12.7l-10.6 10.5 13.5-7.6-2.9-2.9z"/>
-          </svg>
-          <span class="text">
-            <span class="small">入手</span>
-            <span class="big">Google Play</span>
-          </span>
-        </a>
-      </div>
-    </div>
-
-    <div class="app-mock" aria-hidden="true">
-      <div class="app-screen">
-        <img src="/assets/calorie-forecast-screen.jpg" alt="カロリー予報アプリの予報画面" width="900" height="1955">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ───────── 特徴 ───────── -->
-<section class="features">
-  <div class="container">
-    <div class="features-head reveal">
-      <div>
-        <h2>明日の予定が、今日の献立を決める。</h2>
-      </div>
-      <p class="lead">
-        カレンダーの予定を読み取り、活動内容・移動距離・基礎代謝から消費カロリーを自動計算。
-天気予報のようにカロリー消費量を予報し、「今日食べていい量」を直感的に示します。
-      </p>
-    </div>
-
-    <div class="features-grid reveal">
-      <div class="feat">
-        <h3>カレンダーから自動取得</h3>
-        <p>デバイスのカレンダーを読み取り、予定のタイトルから活動内容を自動判定。
-場所情報があれば自宅からの距離を計算し、移動カロリーだって自動で追加します。</p>
-      </div>
-      <div class="feat">
-        <h3>消費カロリー予報</h3>
-        <p>消費カロリーと「食べていい量」を表示。明日の天気のような感覚で、体の収支をざっくり把握できます。</p>
-      </div>
-      <div class="feat">
-        <h3>端末内AIのアドバイス</h3>
-        <p>対応デバイスでは、インターネット接続不要のオンデバイスAIがその日の予定に合わせたアドバイスを生成します。
-非対応端末ではテンプレートで表示します。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ───────── よくある質問 ───────── -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -142,73 +66,101 @@ og_image: /assets/og-calorie-forecast.jpg
   ]
 }
 </script>
-<section class="features">
-  <div class="container">
-    <div class="features-head reveal">
-      <div>
-        <h2>よくある質問</h2>
-      </div>
-      <p class="lead">
-        カロリー予報の使い方や対応端末について、よく寄せられる質問をまとめました。
-      </p>
+<section class="top" data-hero>
+  <div class="top-text">
+    <h1>カロリー予報<span lang="en">CALORIE FORECAST</span></h1>
+    <p class="top-lead">明日の予定から、今日の食事量を逆算する。カレンダーと地図に登録された予定をもとに、将来の消費カロリーを自動で予測します。</p>
+    <div class="stores">
+      <a class="store" href="https://apps.apple.com/jp/app/id6773821202" aria-label="App Storeでダウンロード">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 12.74c-.02-2.4 1.96-3.56 2.05-3.62-1.12-1.64-2.86-1.87-3.48-1.9-1.48-.15-2.89.87-3.64.87-.76 0-1.91-.85-3.15-.83-1.62.03-3.12.95-3.95 2.4-1.69 2.93-.43 7.26 1.21 9.63.8 1.16 1.76 2.46 3.01 2.42 1.21-.05 1.67-.78 3.14-.78 1.46 0 1.88.78 3.16.76 1.31-.03 2.13-1.18 2.93-2.35.92-1.35 1.3-2.66 1.32-2.73-.03-.01-2.53-.97-2.6-3.87zM14.7 5.7c.66-.81 1.11-1.94.99-3.05-.96.04-2.12.64-2.81 1.45-.62.72-1.16 1.86-1.02 2.96 1.07.08 2.18-.55 2.84-1.36z"/></svg>
+        <span><small>Download on the</small><b>App Store</b></span>
+      </a>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.joyatou.calorieforecast" aria-label="Google Playで入手">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.6c-.3.3-.4.7-.4 1.2v18.4c0 .5.1.9.4 1.2l.1.1L13.9 12.1v-.2L3.7 1.5l-.1.1zM17.4 15.6L14.5 12.7l2.9-2.9 3.6 2c1 .6 1 1.5 0 2.1l-3.6 1.7zM14.5 11.3l2.9-2.9-13.5-7.6 10.6 10.5zM14.5 12.7l-10.6 10.5 13.5-7.6-2.9-2.9z"/></svg>
+        <span><small>入手</small><b>Google Play</b></span>
+      </a>
     </div>
+  </div>
+  <div class="sun-phone">
+    <svg class="glyph" aria-hidden="true"><use href="#sun"/><use class="part" href="#sun-part"/></svg>
+    <div class="phone"><img src="/assets/img/forecast.avif" width="560" height="1216" alt="カロリー予報アプリの予報画面"></div>
+  </div>
+</section>
 
-    <div class="features-grid reveal">
-      <div class="feat">
-        <h3>カロリー予報はどんなアプリですか？</h3>
-        <p>カレンダーや地図に登録した予定から、その日に消費するカロリーを天気予報のように先読みし、「今日食べていい量」の目安を示すアプリです。</p>
-      </div>
-      <div class="feat">
-        <h3>食事や運動を記録する必要はありますか？</h3>
-        <p>毎食の記録は必要ありません。予定から消費カロリーを自動で予測するので、記録が続かない方でも無理なく使えます。</p>
-      </div>
-      <div class="feat">
-        <h3>消費カロリーはどうやって予測するのですか？</h3>
-        <p>予定のタイトルから活動内容を判定し、場所があれば自宅からの移動距離を計算します。基礎代謝と合算して、一日の消費カロリーを見積もります。</p>
-      </div>
-      <div class="feat">
-        <h3>無料で使えますか？</h3>
-        <p>基本の予報機能は無料でお使いいただけます。広告の非表示やカレンダーの無制限閲覧は、月額・年額のプレミアムでご利用いただけます。</p>
-      </div>
-      <div class="feat">
-        <h3>対応している端末は？</h3>
-        <p>iPhone（iOS）と Android スマートフォンに対応しています。お使いのカレンダーと連携して予定を読み取ります。</p>
-      </div>
-      <div class="feat">
-        <h3>端末内AIのアドバイスとは何ですか？</h3>
-        <p>対応端末では、インターネット接続なしで動く端末内のAIが、その日の予定に合わせた食事のアドバイスを生成します。非対応端末ではテンプレートで表示します。</p>
-      </div>
+<section class="features on-grape">
+  <h2>明日の予定が、<br>今日の献立を<br class="narrow">決める。</h2>
+  <p class="features-lead">カレンダーの予定を読み取り、活動内容・移動距離・基礎代謝から消費カロリーを自動計算。天気予報のようにカロリー消費量を予報し、<span class="keep">「今日食べていい量」</span>を直感的に示します。</p>
+  <div class="feature-map">
+    <div class="day">
+      <svg class="disc" viewBox="0 0 2 2" aria-hidden="true"><circle cx="1" cy="1" r="1"/></svg>
+      <div class="phone"><img src="/assets/img/day.avif" width="800" height="1738" loading="lazy" alt="1日の予定と、予定ごとの消費カロリーを並べた画面"></div>
+    </div>
+    <div class="feature">
+      <h3>カレンダーから自動取得</h3>
+      <p>デバイスのカレンダーを読み取り、予定のタイトルから活動内容を自動判定。場所情報があれば自宅からの距離を計算し、移動カロリーだって自動で追加します。</p>
+    </div>
+    <div class="feature">
+      <h3>消費カロリー予報</h3>
+      <p>消費カロリーと「食べていい量」を表示。明日の天気のような感覚で、体の収支をざっくり把握できます。</p>
+    </div>
+    <div class="feature">
+      <h3>端末内AIのアドバイス</h3>
+      <p>対応デバイスでは、インターネット接続不要のオンデバイスAIがその日の予定に合わせたアドバイスを生成します。非対応端末ではテンプレートで表示します。</p>
     </div>
   </div>
 </section>
 
-<!-- ───────── データとアカウントの削除 ───────── -->
-<section class="features">
-  <div class="container">
-    <div class="features-head reveal">
-      <div>
-        <h2>データとアカウントの削除</h2>
-      </div>
-      <p class="lead">
-        ご登録いただいたアカウントと、クラウドに保存された情報は、アプリ内からいつでもお客様ご自身で削除できます。
-        アプリをご利用になれない場合は、<a href="mailto:support@joyatou.com">support@joyatou.com</a> からも削除をご依頼いただけます。
-      </p>
+<section class="faq on-ice">
+  <div>
+    <h2>よくある質問</h2>
+    <p class="faq-lead">カロリー予報の使い方や対応端末について、よく寄せられる質問をまとめました。</p>
+  </div>
+  <div>
+    <div class="qa">
+      <h3>カロリー予報は<br class="wide">どんなアプリですか？</h3>
+      <p>カレンダーや地図に登録した予定から、その日に消費するカロリーを天気予報のように先読みし、「今日食べていい量」の目安を示すアプリです。</p>
     </div>
-
-    <div class="features-grid reveal">
-      <div class="feat">
-        <h3>アプリ内で削除する</h3>
-        <p>アプリの「設定」からアカウント画面を開き、「アカウントを削除」を選ぶと、クラウド上の保有データをすべて削除できます。
-アプリ本体を削除すれば、端末内に保存された情報も消去されます。</p>
-      </div>
-      <div class="feat">
-        <h3>削除される情報</h3>
-        <p>メールアドレス・表示名・誕生日・身体情報（身長・体重・性別）・自宅の位置など、アカウントに紐づく情報が対象です。</p>
-      </div>
-      <div class="feat">
-        <h3>残る情報と保持期間</h3>
-        <p>匿名の統計データと、購入履歴など法令で保管が義務付けられた情報は、定められた期間が経過するまで保管します。</p>
-      </div>
+    <div class="qa">
+      <h3>食事や運動を記録する<br class="wide">必要はありますか？</h3>
+      <p>毎食の記録は必要ありません。予定から消費カロリーを自動で予測するので、記録が続かない方でも無理なく使えます。</p>
+    </div>
+    <div class="qa">
+      <h3>消費カロリーは<br>どうやって予測するのですか？</h3>
+      <p>予定のタイトルから活動内容を判定し、場所があれば自宅からの移動距離を計算します。基礎代謝と合算して、一日の消費カロリーを見積もります。</p>
+    </div>
+    <div class="qa">
+      <h3>無料で使えますか？</h3>
+      <p>基本の予報機能は無料でお使いいただけます。広告の非表示やカレンダーの無制限閲覧は、月額・年額のプレミアムでご利用いただけます。</p>
+    </div>
+    <div class="qa">
+      <h3>対応している端末は？</h3>
+      <p>iPhone（iOS）とAndroidスマートフォンに対応しています。お使いのカレンダーと連携して予定を読み取ります。</p>
+    </div>
+    <div class="qa">
+      <h3>端末内AIのアドバイスとは<br class="wide">何ですか？</h3>
+      <p>対応端末では、インターネット接続なしで動く端末内のAIが、その日の予定に合わせた食事のアドバイスを生成します。非対応端末ではテンプレートで表示します。</p>
     </div>
   </div>
+  <div class="dawn"><svg class="glyph" aria-hidden="true"><use href="#sun"/><use class="part" href="#sun-part"/></svg></div>
+</section>
+
+<section class="delete">
+  <div class="delete-head">
+    <h2>データと<br>アカウントの<br class="narrow">削除</h2>
+    <p class="delete-lead">ご登録いただいたアカウントと、クラウドに保存された情報は、アプリ内からいつでもお客様ご自身で削除できます。アプリをご利用になれない場合は、<a href="mailto:support@joyatou.com">support@joyatou.com</a>からも削除をご依頼いただけます。</p>
+  </div>
+  <ul>
+    <li>
+      <h3>アプリ内で削除する</h3>
+      <p>アプリの「設定」からアカウント画面を開き、「アカウントを削除」を選ぶと、クラウド上の保有データをすべて削除できます。アプリ本体を削除すれば、端末内に保存された情報も消去されます。</p>
+    </li>
+    <li>
+      <h3>削除される情報</h3>
+      <p>メールアドレス・表示名・誕生日・身体情報（身長・体重・性別）・自宅の位置など、アカウントに紐づく情報が対象です。</p>
+    </li>
+    <li>
+      <h3>残る情報と保持期間</h3>
+      <p>匿名の統計データと、購入履歴など法令で保管が義務付けられた情報は、定められた期間が経過するまで保管します。</p>
+    </li>
+  </ul>
 </section>

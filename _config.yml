@@ -2,6 +2,10 @@ title: 常夜燈
 description: 常夜燈（JOYATOU）公式サイト
 url: https://joyatou.com
 
+# Google Analytics 4の測定ID。空にすると、計測のタグもアプリのページの計測の説明も出ない。
+# 受託業務のプライバシーポリシーの説明は残るので、計測をやめる時は privacy/index.html も直す
+google_analytics: G-X277D3JE1T
+
 plugins:
   - jekyll-sitemap
 

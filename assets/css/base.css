@@ -1,0 +1,168 @@
+@font-face {
+  font-family: "Joyatou Gothic";
+  src: url(/assets/fonts/joyatou-gothic.woff2) format("woff2");
+  font-weight: 500 800;
+  font-display: swap;
+}
+
+:root {
+  --grape: #4A0F2A;
+  --ice: #CFE4F2;
+  --coral: #FF6B4A;
+  --bar: 60px;
+  --edge: 20px;
+  --snap: cubic-bezier(.2, .8, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+/* 地の色。partは形の差し色で、珊瑚色の地では地に溶けるので氷色に替える */
+.on-grape { --ground: var(--grape); --ink: var(--ice); --part: var(--coral); }
+.on-ice { --ground: var(--ice); --ink: var(--grape); --part: var(--coral); }
+.on-coral { --ground: var(--coral); --ink: var(--grape); --part: var(--ice); }
+.on-grape, .on-ice, .on-coral { background: var(--ground); color: var(--ink); }
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font: 500 15px/1.8 "Joyatou Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  letter-spacing: .02em;
+}
+section { scroll-margin-top: 64px; }
+img, svg { display: block; }
+img { width: 100%; height: auto; }
+a { color: inherit; overflow-wrap: anywhere; }
+a, button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+/* 1uは、390か1440の配置での1px。100cqwはスクロールバーを除いた幅になる */
+.page { container-type: inline-size; }
+.page > * { --u: calc(100cqw / 390); }
+
+/* 文字 */
+h1, h2 { font-weight: 800; font-size: clamp(40px, calc(44 * var(--u)), 55px); line-height: 1.25; letter-spacing: 0; }
+h3, .title { display: block; font-weight: 800; font-size: clamp(16px, calc(17 * var(--u)), 21px); line-height: 1.5; letter-spacing: 0; }
+p { word-break: auto-phrase; text-wrap: pretty; }
+p a { text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
+a:hover .link, a.link:hover { text-decoration-thickness: 4px; }
+a.link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; letter-spacing: 0; }
+.wide { display: none; }
+.keep { white-space: nowrap; }
+
+/* 形は「地の部分」と「はまる部分」に分けて1か所で定義し、最初の画面、下の節、印、メニューから呼ぶ */
+.glyph { aspect-ratio: 1; fill: currentColor; }
+.glyph .part { fill: var(--part); }
+.solid .part { fill: currentColor; }
+/* 1色で使うと、地とはまる部分の継ぎ目が細く透けるので、下端を動かさずに上へ少し重ねる */
+.solid [href="#t-part"], .solid [href="#y-part"] { transform: scaleY(1.08); transform-box: fill-box; transform-origin: 0 100%; }
+
+/* ヘッダー */
+.head { position: absolute; z-index: 10; inset: 0 0 auto; height: var(--bar); padding: 0 var(--edge); display: flex; align-items: center; justify-content: space-between; }
+.head.is-stuck { position: fixed; height: 64px; background: var(--grape); color: var(--ice); animation: drop .28s var(--snap); }
+@keyframes drop { from { transform: translateY(-100%); } }
+.js .head nav { display: none; }
+.text-button { display: none; min-height: 44px; margin-right: -12px; padding: 0 12px; border: 0; background: none; color: inherit; font: 800 15px/1 "Joyatou Gothic", sans-serif; cursor: pointer; }
+.js .text-button { display: block; }
+
+.brand { display: flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; }
+.logo { --mark: 28px; display: flex; align-items: center; gap: calc(.43 * var(--mark)); }
+/* SVGの中で行灯の線が左端から4分の1ほど内側にあるので、本文の左端に線をそろえる */
+.logo .glyph { width: var(--mark); margin-left: calc(-.25 * var(--mark)); }
+.wordmark { width: calc(2.1924 * var(--mark)); aspect-ratio: 4060 / 1762; fill: currentColor; }
+
+/* 開いたメニュー */
+.menu { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0 20px 40px; border: 0; background: var(--coral); color: var(--grape); overflow-y: auto; }
+.menu::backdrop { background: var(--coral); }
+.menu:focus { outline: none; }
+.menu-head { height: 60px; display: flex; align-items: center; justify-content: flex-end; }
+.menu li a { display: flex; align-items: center; min-height: 64px; font-weight: 800; line-height: 1.2; letter-spacing: 0; text-decoration: none; }
+html:has(.menu[open]) { overflow: hidden; }
+
+.site-menu ul { display: grid; align-content: space-evenly; height: min(calc(100% - 60px), 560px); }
+.site-menu li a { gap: 20px; font-size: min(44px, 11.2vw); }
+.menu [aria-current] { text-decoration: underline; text-decoration-thickness: .09em; text-underline-offset: .25em; }
+.site-menu .glyph { flex: none; width: 48px; }
+
+.app-menu li a { font-size: min(28px, 7.2vw); }
+.app-menu li:first-child a { font-size: min(44px, 11.2vw); min-height: 84px; }
+.menu-info { margin-top: 48px; }
+.menu-info h2 { margin-top: 20px; font-size: 13px; }
+.menu-info a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* 受託のページのフッター */
+.foot { padding: 72px var(--edge) 0; overflow: clip; }
+.foot-links ul { display: grid; grid-template-columns: 1fr 1fr; }
+.foot-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; letter-spacing: 0; white-space: nowrap; text-decoration: none; }
+.foot-links a:hover, .foot-links [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
+.foot-links p { margin-top: 12px; font-weight: 800; }
+.foot-letters { display: flex; justify-content: space-between; margin-top: 32px; }
+.foot-letters .glyph { width: calc(100% / 7 - 4px); aspect-ratio: 5 / 4; }
+
+/* カロリー予報のページのフッター */
+.app-foot { position: relative; padding: 72px var(--edge) 0; overflow: clip; }
+.app-foot-name { font-weight: 800; font-size: 17px; letter-spacing: 0; }
+.app-foot h2 { margin-top: 32px; font-size: 15px; line-height: 1.5; }
+.app-foot ul { margin-top: 8px; }
+.app-foot li a, .app-foot-mail { display: inline-flex; align-items: center; min-height: 44px; }
+.app-foot-note { margin-top: 32px; font-size: 13px; text-wrap: balance; }
+.app-foot-copy { margin-top: 24px; font-size: 13px; letter-spacing: 0; }
+.app-foot-sun { display: grid; justify-content: center; height: 190px; margin: 40px calc(-1 * var(--edge)) 0; overflow: clip; }
+.app-foot-sun .glyph { width: 380px; }
+
+@media (min-width: 640px) {
+  .narrow { display: none; }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  body { font-size: 18px; }
+}
+
+@media (min-width: 1024px) {
+  :root { --bar: 72px; --edge: 40px; }
+  .page > * { --u: calc(100cqw / 1440); --edge: calc(40 * var(--u)); }
+  html { font-size: max(15px, calc(17 * 100vw / 1440)); }
+  body { font-size: 1rem; }
+  h1, h2 { font-size: calc(56 * var(--u)); }
+  h3, .title { font-size: max(16px, calc(22 * var(--u))); }
+  .wide { display: inline; }
+
+  .head { --edge: calc(40 * 100vw / 1440); }
+  .js .head nav { display: block; }
+  .head ul { display: flex; gap: 36px; }
+  .app-head ul { gap: 28px; }
+  .head li a { display: flex; align-items: center; min-height: 44px; font-weight: 800; font-size: 15px; letter-spacing: 0; text-decoration: none; }
+  .head li a:hover, .head [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
+  .js .text-button { display: none; }
+
+  .foot { padding-top: calc(96 * var(--u)); }
+  .foot-links { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+  .foot-links ul { display: flex; gap: calc(36 * var(--u)); }
+  .foot-links a, .foot-links p { font-size: 15px; }
+  /* 全角の括弧の空きを外して、下の文字の右端にそろえる */
+  .foot-links p { margin: 0 -.52em 0 0; }
+  .foot-letters { width: 100%; margin-top: calc(28 * var(--u)); }
+  .foot-letters .glyph { width: calc(180 * var(--u)); }
+
+  .app-foot { min-height: calc(560 * var(--u)); padding-block: calc(72 * var(--u)); }
+  .app-foot-cols { display: flex; gap: calc(64 * var(--u)); }
+  .app-foot-name { font-size: 16px; line-height: 1.4; }
+  .app-foot h2 { margin: 0; }
+  .app-foot li a, .app-foot-mail { font-size: 15px; }
+  .app-foot-note { width: calc(640 * var(--u)); font-size: 15px; }
+  .app-foot-copy { font-size: 15px; }
+  .app-foot-sun { position: absolute; right: 0; bottom: 0; height: calc(360 * var(--u)); margin: 0; }
+  .app-foot-sun .glyph { width: calc(720 * var(--u)); }
+}
+
+@media (max-width: 1023px) {
+  /* スクリプトが動かない時は、ボタンの代わりに項目を並べる */
+  html:not(.js) { --bar: 0px; }
+  html:not(.js) .head { position: relative; display: block; height: auto; padding-block: 8px; }
+  html:not(.js) .head ul { display: flex; flex-wrap: wrap; column-gap: 18px; }
+  html:not(.js) .head li a { display: flex; align-items: center; min-height: 44px; font-weight: 800; letter-spacing: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .head.is-stuck { animation: none; }
+}

@@ -1,116 +1,52 @@
+{%- assign ground = page.ground | default: layout.ground | default: "grape" -%}
+{%- case ground -%}
+  {%- when "ice" -%}{%- assign theme_color = "#CFE4F2" -%}
+  {%- when "coral" -%}{%- assign theme_color = "#FF6B4A" -%}
+  {%- when "paper" -%}{%- assign theme_color = "#FF6B4A" -%}
+  {%- else -%}{%- assign theme_color = "#4A0F2A" -%}
+{%- endcase -%}
+{%- assign og_image = page.og_image | default: layout.og_image | default: "/assets/og-default.jpg" | absolute_url -%}
 <!doctype html>
-<html lang="ja" data-theme="light">
+<html lang="ja" class="on-{{ ground }}">
 <head>
 <meta charset="utf-8">
-<title>{{ page.title }}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
 {% if page.description %}<meta name="description" content="{{ page.description }}">
 {% endif %}<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta name="theme-color" content="{{ theme_color }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="常夜燈 JOYATOU">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:title" content="{{ page.title }}">
 {% if page.description %}<meta property="og:description" content="{{ page.description }}">
-{% endif %}<meta property="og:image" content="{{ page.og_image | default: '/assets/og-default.jpg' | absolute_url }}">
+{% endif %}<meta property="og:image" content="{{ og_image }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ page.title }}">
-{% if page.description %}<meta name="twitter:description" content="{{ page.description }}">
-{% endif %}<meta name="twitter:image" content="{{ page.og_image | default: '/assets/og-default.jpg' | absolute_url }}">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/joyatou.css">
-<link rel="stylesheet" href="/assets/site.css">
-{% if page.page_css %}<link rel="stylesheet" href="{{ page.page_css }}">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="/assets/fonts/joyatou-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/base.css">
+{% if layout.css %}<link rel="stylesheet" href="{{ layout.css }}">
+{% endif %}{% if page.css %}<link rel="stylesheet" href="{{ page.css }}">
+{% endif %}{% comment %}手元のjekyll serveやbuildのアクセスを数えないように、GitHub Pagesのビルド（production）だけで読み込む{% endcomment %}{% if site.google_analytics and jekyll.environment == "production" %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag("js", new Date());
+  gtag("config", "{{ site.google_analytics }}");
+</script>
 {% endif %}</head>
-<body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
+<body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="lantern" viewBox="0 0 200 200" fill="none">
-    <rect x="60"  y="23"  width="80"  height="10" fill="currentColor"/>
-    <rect x="77"  y="43"  width="46"  height="3"  fill="currentColor"/>
-    <rect x="50"  y="57"  width="100" height="57" stroke="currentColor" stroke-width="6" fill="none"/>
-    <circle cx="100" cy="85" r="9" fill="currentColor"/>
-    <rect x="77"  y="123" width="46"  height="3"  fill="currentColor"/>
-    <rect x="60"  y="137" width="80"  height="10" fill="currentColor"/>
-    <rect x="83"  y="160" width="34"  height="17" fill="currentColor"/>
-  </symbol>
-</svg>
-
-<nav class="nav" id="topnav">
-  <div class="nav-inner">
-    <a class="brand" href="/">
-      <svg class="mark" aria-hidden="true"><use href="#lantern"/></svg>
-      <span class="brand-text">
-        <span class="jp">常夜燈</span>
-        <span class="en">JOYATOU</span>
-      </span>
-    </a>
-    <div class="nav-links">
-      <button class="nav-menu-btn" id="menubtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="menu-overlay">
-        <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
-      </button>
-    </div>
-  </div>
-</nav>
-
-<div class="menu-overlay" id="menu-overlay" aria-hidden="true">
-  <div class="bg-img" aria-hidden="true"></div>
-  <div class="menu-inner">
-    <nav class="menu-primary">
-      <a href="/calorie-forecast/">
-        <span>カロリー予報</span>
-        <span class="en">CALORIE FORECAST</span>
-      </a>
-    </nav>
-    <div class="menu-secondary">
-      <div class="group">
-        <span class="k">連　絡　先</span>
-        <a href="mailto:support@joyatou.com">support@joyatou.com</a>
-      </div>
-      <div class="group">
-        <span class="k">事　業　者</span>
-        <div class="info">
-          常夜燈<br>
-          東京都渋谷区道玄坂 1-16-6<br>
-          二葉ビル 8b
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+{% include glyphs.html %}
 
 {{ content }}
 
-<footer>
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <svg class="mark" aria-hidden="true" style="width:45px;height:50px"><use href="#lantern"/></svg>
-        <span class="footer-brand-text">
-          <span class="jp">常夜燈</span>
-          <span class="en">JOYATOU</span>
-        </span>
-      </div>
-      {% if page.show_legal_links %}<div class="footer-col">
-        <h4>法的表記</h4>
-        <a href="/calorie-forecast/terms.html">利用規約</a>
-        <a href="/calorie-forecast/privacy-policy.html">プライバシーポリシー</a>
-        <a href="/calorie-forecast/tokushoho.html">特定商取引法に基づく表記</a>
-      </div>
-      {% endif %}<div class="footer-col">
-        <h4>連絡先</h4>
-        <a href="mailto:support@joyatou.com">support@joyatou.com</a>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<script src="/assets/site.js"></script>
-</body>
+<script src="/assets/js/site.js"></script>
+{% if page.js %}<script src="{{ page.js }}"></script>
+{% endif %}</body>
 </html>

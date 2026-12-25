@@ -1,0 +1,273 @@
+:root { --tabs: 52px; }
+html { scroll-padding-top: calc(64px + var(--tabs)); }
+.job { scroll-margin-top: 0; }
+h2 { font-size: clamp(25px, calc(27 * var(--u)), 44px); }
+h3 { word-break: auto-phrase; }
+
+/* 題名の帯。Tの横棒と同じ3つの丸を置き、ページ全体を1つの窓に見せる */
+main { padding-top: var(--bar); }
+.bar { display: flex; align-items: center; gap: calc(18 * var(--u)); height: calc(88 * var(--u)); padding: 0 var(--edge); }
+.bar svg { flex: none; width: calc(84 * var(--u)); fill: currentColor; }
+.bar h1 { font-size: calc(40 * var(--u)); line-height: 1; white-space: nowrap; }
+.notice { padding: 12px var(--edge); font-size: 13px; line-height: 1.65; letter-spacing: 0; }
+
+/* 業務へ移るリンク。貼り付いたヘッダーのすぐ下に残る */
+.tabs { position: sticky; z-index: 5; top: 64px; overflow-x: auto; scrollbar-width: none; background: var(--grape); color: var(--ice); }
+.tabs ul { display: flex; width: max-content; }
+.tabs a { display: flex; align-items: center; height: var(--tabs); padding: 0 9px; font-weight: 800; font-size: 13px; line-height: 1; letter-spacing: 0; text-decoration: none; white-space: nowrap; }
+.tabs li:first-child a { padding-left: var(--edge); }
+.tabs li:last-child a { padding-right: var(--edge); }
+.tabs a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
+.tabs a:focus-visible { outline-offset: -6px; }
+.tabs [aria-current] { background: var(--ice); color: var(--grape); }
+
+/* 見本1件 */
+.work { position: relative; }
+.text { margin-top: 16px; }
+.text p { margin-top: 6px; }
+.text .fiction { margin-top: 0; font-size: 13px; }
+.lead h3 { font-size: clamp(18px, calc(20.5 * var(--u)), 30px); line-height: 1.4; }
+/* 画像を押しても開くように、リンクの範囲を見本の全体へ広げる */
+.work a::after { content: ""; position: absolute; inset: 0; }
+.work a:focus-visible { outline: none; }
+.work a:focus-visible::after { outline: 3px solid var(--ink); outline-offset: 6px; }
+.shot { transition: translate .2s var(--snap); }
+.work:has(a:hover) .shot { translate: 0 -6px; }
+
+/* 画面の一部を、読める大きさまで寄せる。--iと--jは元の画面の幅と高さ、--x・--y・--w・--hは見せる範囲 */
+.crop { --x: 0; --y: 0; overflow: hidden; aspect-ratio: var(--w) / var(--h); }
+.crop img { width: calc(var(--i) / var(--w) * 100%); max-width: none; translate: calc(var(--x) / var(--i) * -100%) calc(var(--y) / var(--j) * -100%); }
+.pc { --i: 1440; --j: 900; }
+.sp { --i: 390; --j: 844; --w: 390; --h: 844; }
+
+/* LP・小規模サイトの制作 */
+.lp { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 56px; padding: 18px var(--edge) 88px; }
+.inn { display: grid; grid-template-columns: 1fr calc(150 * var(--u) - var(--edge)); grid-template-rows: auto 1fr; column-gap: 9px; margin: -42px calc(-1 * var(--edge)) 0; padding: 0 var(--edge) 28px; }
+.inn-pc { --w: 1400; --h: 720; grid-column: 1 / -1; margin: 0 calc(-1 * var(--edge)); }
+.inn-sp { position: relative; grid-area: 2 / 2 / 4 / 3; width: calc(100% + var(--edge)); aspect-ratio: 390 / 657; margin-top: calc(-124 * var(--u)); object-fit: cover; object-position: top; }
+.inn .text { display: contents; }
+.inn h3 { align-self: end; }
+.inn .fiction ~ * { grid-column: 1 / -1; }
+.inn .fiction + p { margin-top: 16px; }
+
+.fp .stage { padding: calc(28 * var(--u)) calc(28 * var(--u)) 0 0; }
+.fp .shot { width: calc(100% + var(--edge)); margin-left: calc(-1 * var(--edge)); }
+.attendance .stage { padding: 0 calc(28 * var(--u)) calc(28 * var(--u)); }
+.school .stage, .orthodontics .stage, .energy .stage { padding: calc(24 * var(--u)) calc(24 * var(--u)) 0; }
+.school .crop { --y: 74; --h: 341; }
+.orthodontics .crop { --h: 322; }
+.energy .crop { --y: 262; --h: 303; }
+.attendance .crop { --x: 20; --y: 44; --w: 350; --h: 226; }
+.factory .stage { margin: 0 calc(-1 * var(--edge)); }
+.factory .crop { --y: 230; --h: 478; }
+.wagashi .stage { padding: calc(28 * var(--u)) calc(50 * var(--u)) 0; }
+.wagashi .crop { --h: 592; }
+
+/* 資料作成。クリップは上の節の氷色から下がり、紙の上の端を留める */
+.document { position: relative; isolation: isolate; padding: 0 var(--edge); }
+.clip { position: absolute; right: var(--edge); top: 0; width: calc(132 * var(--u)); color: var(--ice); }
+.clip-back { z-index: -1; }
+.document h2 { padding-top: calc(84 * var(--u)); }
+.sheet { background: var(--paper); }
+.ryokan .sheet { --paper: #F6F7F9; margin: 24px calc(-1 * var(--edge)) 0; padding: calc(32 * var(--u)) var(--edge) 20px; }
+.schedule { display: none; }
+.quarter, .pitch { margin-top: 64px; }
+.quarter .sheet { --paper: #F6F7F9; padding: 24px 16px; }
+.quarter .crop { --i: 870; --j: 338; --x: 4; --w: 862; --h: 338; }
+.pitch .sheet { --paper: #050505; margin: 0 calc(60 * var(--u)) 0 calc(-1 * var(--edge)); }
+
+/* 調査レポート */
+.research { padding: 96px var(--edge) 0; }
+.subscription { margin-top: 24px; }
+.subscription .sheet { --paper: #FFF; margin-left: calc(-1 * var(--edge)); padding: 28px 24px 32px var(--edge); }
+.subscription .crop { --i: 1190; --j: 466; --w: 590; --h: 466; }
+.sitetools { margin-top: 64px; }
+.sitetools .sheet { --paper: #F7F5F0; margin-left: calc(60 * var(--u)); padding: 24px 0 48px 24px; }
+
+/* データ分析と月次レポート。Jの3本の棒は、下の節の地から伸びる */
+.data { position: relative; padding: 96px var(--edge) 72px; }
+.bars { position: absolute; right: var(--edge); bottom: 0; width: calc(130 * var(--u)); }
+.fitness .sheet { --paper: #F6F5F2; margin-top: 24px; }
+.fitness .text { width: calc(200 * var(--u)); }
+
+.video, .ebook, .translation, .automation { padding: 80px var(--edge) 0; }
+
+/* 動画編集。再生ボタンは、トップページの1つ目のO */
+.take { display: grid; grid-template-columns: calc(120 * var(--u)) 1fr; gap: 12px 16px; margin-top: 20px; }
+.still { position: relative; align-self: start; }
+.still span { position: absolute; left: 0; bottom: 0; padding: 4px 10px; background: var(--grape); color: var(--ice); font-weight: 800; font-size: 13px; line-height: 1.5; letter-spacing: 0; }
+.still video { display: block; width: 100%; height: auto; }
+/* 操作部が下の端に出るので、題材のラベルを上へ逃がす */
+.still:has([controls]) span { top: 0; bottom: auto; }
+.still-pc { grid-column: 1 / -1; margin: 0 calc(-1 * var(--edge)); }
+.take .text { margin-top: 0; }
+.take small { display: block; margin-top: 4px; font-size: 13px; }
+.play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: calc(104 * var(--u)); padding: 0; border: 0; border-radius: 50%; background: var(--ice); color: var(--grape); cursor: pointer; transition: scale .2s var(--snap); }
+.play:hover { scale: 1.06; }
+.play:focus-visible { outline-color: var(--coral); }
+
+/* 電子書籍の制作代行。開いて立てた本の左に、表紙を立てかける */
+.book { position: relative; margin-top: 20px; padding-bottom: calc(28 * var(--u)); }
+.book img { position: absolute; left: 0; bottom: 0; width: calc(150 * var(--u)); }
+
+/* 多言語化（翻訳） */
+.translation .stage { display: flow-root; margin-top: 20px; padding: calc(36 * var(--u)) calc(50 * var(--u)) 0; }
+/* 画面の下を面の外へ出し、出た分だけ題名を下げる */
+.translation img { margin-bottom: calc(-32 * var(--u)); border-radius: calc(24 * var(--u)); }
+.translation .text { padding-top: calc(32 * var(--u)); }
+
+/* 業務自動化ツールの開発。2本の線が1つに集まる先に、できあがる表を置く */
+.flow { width: calc(240 * var(--u)); margin: 24px auto calc(-72 * var(--u)); }
+.automation .sheet { --paper: #FAFAFB; position: relative; margin-right: calc(-1 * var(--edge)); padding: 12px 0 20px 12px; }
+.automation .crop { --i: 1092; --j: 490; --w: 480; --h: 330; }
+
+/* AI導入支援 */
+.ai { padding: 96px var(--edge) 104px; }
+.metal { margin-top: 24px; }
+.metal .sheet { --paper: #1E2437; margin: 0 calc(-1 * var(--edge)); padding: 20px 0 20px 4px; }
+.metal .crop { --i: 890; --j: 366; --y: 222; --w: 430; --h: 144; }
+.office { margin-top: 64px; }
+
+/* 制作のご相談 */
+.contact { padding: 80px var(--edge) 88px; }
+.contact p { margin-top: 12px; }
+.button { display: flex; align-items: center; justify-content: center; min-height: 80px; margin-top: 28px; background: var(--coral); color: var(--grape); font-weight: 800; font-size: 20px; letter-spacing: 0; text-decoration: none; }
+.button:hover { background: var(--ice); }
+
+@media (max-width: 767px) {
+  .quarter .support { display: none; }
+}
+
+@media (min-width: 768px) {
+  .school .crop { --i: 1440; --j: 900; --x: 180; --y: 66; --w: 730; --h: 524; }
+  .orthodontics .crop { --i: 1440; --j: 900; --y: 0; --w: 1440; --h: 742; }
+  .energy .crop { --i: 1440; --j: 900; --x: 190; --y: 96; --w: 1060; --h: 780; }
+  .factory .crop { --i: 1440; --j: 900; --y: 0; --w: 1440; --h: 836; }
+
+  /* 768から1023は共通の寸法が390の配置のままなので、このページの中だけ1440の配置へ切り替える */
+  .page > main { --u: calc(100cqw / 1440); --edge: calc(40 * var(--u)); }
+  main .wide { display: inline; }
+  h2 { font-size: calc(56 * var(--u)); }
+  .text { margin-top: calc(20 * var(--u)); }
+  .text .fiction { font-size: 15px; }
+  .lead h3 { font-size: max(19px, calc(36 * var(--u))); line-height: 1.35; }
+
+  .bar { gap: calc(48 * var(--u)); height: calc(168 * var(--u)); }
+  .bar svg { width: calc(169 * var(--u)); }
+  .bar h1 { font-size: calc(80 * var(--u)); }
+
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: calc(40 * var(--u)); align-items: start; }
+
+  .lp { grid-template-rows: auto auto 1fr; row-gap: calc(56 * var(--u)); padding: 0 var(--edge) calc(136 * var(--u)); }
+  .lp h2 { grid-area: 1 / 1 / 2 / 5; padding-top: calc(40 * var(--u)); }
+  .inn { grid-area: 1 / 5 / 4 / 13; grid-template-columns: 1fr calc(340 * var(--u)); column-gap: calc(32 * var(--u)); margin: 0 calc(-1 * var(--edge)) 0 0; padding: calc(40 * var(--u)) var(--edge); }
+  .inn-pc { --y: 104; --w: 1440; --h: 688; margin: 0; }
+  .inn-sp { grid-area: 2 / 2; width: 100%; margin: calc(-197 * var(--u)) 0 calc(-140 * var(--u)); }
+  .inn .text { display: block; grid-area: 2 / 1; margin-top: calc(60 * var(--u)); }
+  .inn .fiction + p { margin-top: calc(16 * var(--u)); }
+  .fp { grid-area: 2 / 1 / 3 / 5; }
+  .fp .stage { padding: calc(32 * var(--u)) calc(32 * var(--u)) 0 0; }
+  .attendance { grid-area: 3 / 1 / 5 / 5; }
+  .attendance .stage { padding: 0 calc(32 * var(--u)) calc(32 * var(--u)); }
+  .school { grid-area: 4 / 5 / 5 / 13; display: grid; grid-template-columns: subgrid; align-items: end; margin-top: calc(64 * var(--u)); }
+  .school .stage { grid-column: 1 / 6; padding: calc(32 * var(--u)) calc(32 * var(--u)) 0 0; }
+  .school .text { grid-column: 6 / 9; margin: 0; }
+  .orthodontics { grid-area: 5 / 1 / 6 / 8; margin-top: calc(64 * var(--u)); }
+  .orthodontics .stage { margin-left: calc(-1 * var(--edge)); padding: calc(40 * var(--u)) calc(40 * var(--u)) 0 0; }
+  .energy { grid-area: 5 / 8 / 6 / 13; margin-top: calc(64 * var(--u)); }
+  .energy .stage { margin-right: calc(-1 * var(--edge)); padding: calc(40 * var(--u)) 0 0 calc(40 * var(--u)); }
+  .factory { grid-area: 6 / 1 / 7 / 9; margin-top: calc(64 * var(--u)); }
+  .factory .stage { margin: 0 0 0 calc(-1 * var(--edge)); }
+  .factory p { max-width: calc(660 * var(--u)); }
+  .wagashi { grid-area: 6 / 9 / 7 / 13; margin-top: calc(64 * var(--u)); }
+  .wagashi .stage { padding: calc(40 * var(--u)) calc(48 * var(--u)) 0; }
+
+  .document h2 { grid-area: 1 / 1 / 2 / 5; padding-top: calc(96 * var(--u)); }
+  .clip { right: calc(120 * var(--u)); width: calc(280 * var(--u)); }
+  .ryokan { grid-area: 1 / 1 / 2 / 13; display: grid; grid-template-columns: subgrid; padding-top: calc(160 * var(--u)); }
+  .ryokan .sheet { grid-area: 1 / 5 / 2 / 13; margin: 0 calc(-1 * var(--edge)) 0 0; padding: calc(152 * var(--u)) var(--edge) calc(40 * var(--u)); }
+  .ryokan .schedule { display: block; grid-area: 1 / 1 / 2 / 5; align-self: start; margin: calc(150 * var(--u)) 0 0 calc(-1 * var(--edge)); padding: calc(24 * var(--u)) 0; }
+  .schedule .crop { --i: 1050; --j: 292; --x: 372; --w: 668; --h: 262; }
+  .ryokan .text { grid-area: 1 / 1 / 2 / 5; align-self: end; margin: 0; }
+  .quarter { grid-area: 2 / 1 / 3 / 7; margin-top: calc(96 * var(--u)); }
+  .quarter .sheet { padding: calc(40 * var(--u)); }
+  .quarter .support { margin-top: calc(24 * var(--u)); }
+  .pitch { grid-area: 2 / 7 / 3 / 13; margin-top: calc(96 * var(--u)); }
+  .pitch .sheet { margin: 0 calc(-1 * var(--edge)) 0 0; }
+
+  .research { padding-top: calc(144 * var(--u)); }
+  .research h2 { grid-area: 1 / 1 / 2 / 9; }
+  .subscription { grid-area: 2 / 1 / 3 / 9; margin-top: calc(48 * var(--u)); }
+  .subscription .sheet { padding: calc(48 * var(--u)) calc(40 * var(--u)) calc(48 * var(--u)) var(--edge); }
+  .subscription .crop { --w: 1190; }
+  .sitetools { grid-area: 1 / 9 / 3 / 13; margin-top: calc(10 * var(--u)); }
+  .sitetools .sheet { margin: 0; padding: calc(40 * var(--u)) 0 calc(100 * var(--u)) calc(32 * var(--u)); }
+
+  .data { padding-block: calc(144 * var(--u)) calc(136 * var(--u)); }
+  .bars { width: calc(480 * var(--u)); }
+  .fitness { width: calc(780 * var(--u)); }
+  .fitness .sheet { margin-top: calc(48 * var(--u)); }
+  .fitness .text { width: calc(427 * var(--u)); }
+
+  .pair { padding-top: calc(136 * var(--u)); padding-inline: var(--edge); }
+  .pair .job { padding: 0; scroll-margin-top: calc(40 * var(--u)); }
+  .video, .automation { grid-column: span 8; }
+  .ebook, .translation { grid-column: span 4; }
+  .take { grid-template-columns: 1fr calc(260 * var(--u)); grid-template-rows: auto 1fr; gap: 0 calc(40 * var(--u)); margin-top: calc(48 * var(--u)); }
+  .still-pc { grid-column: 1; margin-right: 0; }
+  .still-sp { grid-area: 1 / 2 / 3 / 3; }
+  .still span { padding: 6px 14px; font-size: 15px; }
+  .take .text { margin-top: calc(20 * var(--u)); }
+  .play { width: calc(150 * var(--u)); }
+  .book { margin-top: calc(48 * var(--u)); padding-bottom: calc(40 * var(--u)); }
+  .book img { width: calc(190 * var(--u)); }
+  /* 全角の括弧の空きを外して、上の行の左端にそろえる */
+  .hang { margin-left: -.5em; }
+  .translation .stage { margin-top: calc(48 * var(--u)); padding: calc(48 * var(--u)) calc(56 * var(--u)) 0; }
+  .translation img { margin-bottom: calc(-40 * var(--u)); }
+  .translation .text { padding-top: calc(40 * var(--u)); }
+  .flow { width: calc(400 * var(--u)); margin: calc(-140 * var(--u)) 0 calc(-120 * var(--u)) auto; }
+  .automation .sheet { margin: 0; padding: calc(32 * var(--u)); }
+  .automation .crop { --w: 1092; --h: 490; }
+
+  .ai { padding: calc(136 * var(--u)) var(--edge); }
+  .ai h2 { grid-area: 1 / 1 / 2 / 9; }
+  .metal { grid-area: 2 / 1 / 3 / 9; margin-top: calc(48 * var(--u)); }
+  .metal .sheet { margin-right: 0; padding: calc(16 * var(--u)) 0 calc(40 * var(--u)); }
+  .metal .crop { --y: 0; --w: 890; --h: 366; }
+  .office { grid-area: 2 / 9 / 3 / 13; margin-top: calc(48 * var(--u)); }
+
+  .contact { display: grid; grid-template-columns: 1fr calc(660 * var(--u)); align-items: center; padding-block: calc(112 * var(--u)); }
+  .contact p { max-width: calc(440 * var(--u)); margin-top: calc(20 * var(--u)); }
+  .button { grid-area: 1 / 2 / 3 / 3; min-height: calc(168 * var(--u)); margin: 0; font-size: calc(36 * var(--u)); }
+}
+
+/* 9項目が1行に収まらない幅では、隠れる項目が出ないように2段に組む */
+@media (min-width: 768px) and (max-width: 1247px) {
+  :root { --tabs: 88px; }
+  .tabs ul { display: grid; grid-template-columns: repeat(5, auto); width: auto; }
+  .tabs a { height: 44px; padding: 0 14px; }
+  .tabs li:nth-child(6) a { padding-left: var(--edge); }
+}
+
+@media (min-width: 1248px) {
+  :root { --tabs: 64px; }
+  .tabs ul { width: auto; }
+  .tabs li { flex: auto; }
+  .tabs a { justify-content: center; padding: 0 calc(18 * var(--u)); font-size: clamp(13px, calc(15 * var(--u)), 15px); }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  main { font-size: 15px; }
+  .school .stage, .school .text { grid-column: 1 / -1; }
+  .school .text { margin-top: calc(20 * var(--u)); }
+}
+
+@media (min-width: 1024px) {
+  .window { position: relative; }
+  .notice { position: absolute; right: var(--edge); top: 50%; translate: 0 -50%; width: max(392px, calc(427 * var(--u))); padding: 0; color: var(--grape); font-size: max(14px, calc(14 * var(--u))); line-height: 1.75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot, .play { transition: none; }
+}

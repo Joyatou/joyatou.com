@@ -1,0 +1,26 @@
+{%- capture subject -%}依頼の相談（常夜燈のサイトから）{%- endcapture -%}
+{%- capture body -%}
+■ご依頼の内容（作りたいもの、困っていること）
+
+
+■使う場面や目的
+
+
+■ご希望の時期
+
+
+■ご予算の目安
+
+
+■お手元の資料や原稿、参考になるサイトのアドレス
+
+
+■クラウドワークスの会員ですか（過去5年以内に会員だった場合を含みます。規約に沿ってご案内するために伺っています）
+はい／いいえ
+
+■お名前（会社やお店の名前があれば、あわせてお書きください）
+
+{% endcapture -%}
+{%- comment -%}メールの本文の改行はCRLFで渡す決まり（RFC 6068）。url_encodeは空白を+にするので%20へ戻す。
+WindowsのChromeは2048字を超えるmailtoを開かないので、変換後の長さを2000字までに抑える{%- endcomment -%}
+mailto:support@joyatou.com?subject={{ subject | url_encode | replace: "+", "%20" }}&amp;body={{ body | url_encode | replace: "+", "%20" | replace: "%0A", "%0D%0A" }}

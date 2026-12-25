@@ -1,0 +1,44 @@
+---
+layout: default
+---
+<header class="head">
+  {% include brand.html mark_only=page.mark_only %}
+  <nav aria-label="メニュー">
+    <ul>
+      {% for item in site.data.navigation.site %}{% include nav-item.html item=item %}
+      {% endfor %}
+    </ul>
+  </nav>
+  <button class="text-button" type="button" id="menu-open" aria-haspopup="dialog">メニュー</button>
+</header>
+
+<dialog class="menu site-menu" id="menu" aria-label="メニュー">
+  <div class="menu-head"><button class="text-button" type="button" id="menu-close">閉じる</button></div>
+  <ul>
+    {% for item in site.data.navigation.site %}{% include nav-item.html item=item glyph=true %}
+    {% endfor %}
+  </ul>
+</dialog>
+
+<div class="page">
+<main>
+{{ content }}
+</main>
+
+<footer class="foot on-ice">
+  {% if page.url == "/" %}<h2>相談はメールで</h2>
+  <a class="mail" href="{% include mailto.html %}">support@joyatou.com</a>
+  <p>返信は2営業日以内（土日祝日を除く）です。</p>
+  {% endif %}<div class="foot-links">
+    <ul>
+      {% for item in site.data.navigation.site_footer %}{% include nav-item.html item=item %}
+      {% endfor %}
+    </ul>
+    <p>常夜燈（JOYATOU）</p>
+    <div class="foot-letters" aria-hidden="true">
+      {% assign letters = "j,play,y,a,t,sun,u" | split: "," %}{% for id in letters %}<svg class="glyph solid" viewBox="0 0 320 256"><use href="#{{ id }}" width="320" height="320"/>{% unless id == "j" or id == "play" %}<use class="part" href="#{{ id }}-part" width="320" height="320"/>{% endunless %}</svg>
+      {% endfor %}
+    </div>
+  </div>
+</footer>
+</div>

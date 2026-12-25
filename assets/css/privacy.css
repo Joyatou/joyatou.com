@@ -1,0 +1,18 @@
+/* 縦に長い画面でも、断ち落とした7文字を画面の下端に置く */
+.page { display: grid; grid-template: 1fr auto / minmax(0, 1fr); min-height: 100svh; }
+
+.policy { padding: calc(var(--bar) + 48px) var(--edge) 96px; }
+.policy h1 { font-size: calc(35 * var(--u)); white-space: nowrap; }
+.policy-text { margin-top: 32px; font-size: 16px; line-height: 1.9; }
+.policy-text p + p { margin-top: 1.6em; }
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .policy h1 { font-size: 52px; }
+  .policy-text { font-size: 18px; }
+}
+
+@media (min-width: 1024px) {
+  .policy { display: grid; grid-template-columns: calc(700 * var(--u)) calc(640 * var(--u)); padding: calc(var(--bar) + 120 * var(--u)) var(--edge) calc(160 * var(--u)); }
+  .policy h1 { font-size: calc(56 * var(--u)); }
+  .policy-text { margin-top: 0; font-size: max(16px, calc(20 * var(--u))); }
+}

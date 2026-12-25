@@ -1,0 +1,1 @@
+<li><a href="{{ include.item.url }}"{% if page.url == include.item.url %} aria-current="page"{% endif %}>{% if include.glyph %}{% include glyph.html id=include.item.glyph %}{% endif %}{{ include.item.label }}</a></li>

@@ -1,0 +1,89 @@
+
+/* 最初の画面 */
+.top { padding: calc(var(--bar) + 24px) var(--edge) 0; overflow: clip; }
+.top h1 { font-weight: 800; font-size: calc(58 * var(--u)); line-height: 1.1; letter-spacing: 0; white-space: nowrap; }
+.top h1 span { display: block; margin-top: 10px; font-size: 15px; line-height: 1.4; }
+.top-lead { margin-top: 18px; }
+.stores { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 22px; }
+.store { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 10px; background: var(--grape); color: var(--ice); text-decoration: none; }
+.store:hover { background: var(--ice); color: var(--grape); }
+.store:focus-visible { outline-color: var(--grape); }
+.store svg { flex: none; width: 26px; fill: currentColor; }
+.store small { display: block; font-size: 13px; line-height: 1.3; letter-spacing: 0; white-space: nowrap; }
+.store b { display: block; font-weight: 800; font-size: clamp(16px, calc(17 * var(--u)), 17px); line-height: 1.3; letter-spacing: 0; white-space: nowrap; }
+.phone { overflow: hidden; border-radius: calc(.125 * var(--w)); width: var(--w); }
+/* 1440では節の全面に重なるので、下にあるストアのボタンへ押した操作を通す */
+.sun-phone { pointer-events: none; position: relative; margin: 40px calc(50% - 50cqw) 0; height: calc(588 * var(--u)); color: var(--ice); }
+.sun-phone .glyph { --part: var(--grape); position: absolute; left: 50%; top: 0; width: calc(600 * var(--u)); translate: -50%; }
+.sun-phone .phone { --w: calc(226 * var(--u)); position: absolute; left: 50%; top: calc(56 * var(--u)); translate: -50%; }
+
+/* 3つの機能 */
+.features { padding: 80px var(--edge); overflow: clip; }
+.features-lead { margin-top: 20px; }
+.day { position: relative; margin-top: 44px; }
+.disc { position: absolute; left: 50%; top: 50%; width: calc(380 * var(--u)); translate: -50% -50%; fill: var(--coral); }
+.day .phone { --w: calc(248 * var(--u)); position: relative; margin: 0 auto; }
+.feature { margin-top: 36px; }
+.day + .feature { margin-top: 48px; }
+.feature p { margin-top: 8px; }
+
+/* よくある質問。太陽の円は下の節の地と同じ色で、節の境目から昇って見える */
+.faq { position: relative; padding: 72px var(--edge) 0; overflow: clip; }
+.faq-lead, .delete-lead { margin-top: 16px; }
+.qa { margin-top: 36px; }
+.qa p, .delete li p { margin-top: 6px; }
+.dawn { height: calc(240 * var(--u)); margin: 56px 0 0 calc(-140 * var(--u)); }
+.dawn .glyph { width: calc(480 * var(--u)); }
+
+/* データとアカウントの削除 */
+.delete { padding: 72px var(--edge) 80px; }
+.delete li { margin-top: 36px; }
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .top h1 { font-size: calc(48 * var(--u)); }
+  .stores { grid-template-columns: repeat(2, 220px); }
+  .sun-phone { height: calc(400 * var(--u)); }
+  .sun-phone .glyph { width: calc(420 * var(--u)); }
+  .sun-phone .phone { --w: calc(160 * var(--u)); top: calc(36 * var(--u)); }
+  .day .phone { --w: calc(180 * var(--u)); }
+  .disc { width: calc(280 * var(--u)); }
+}
+
+@media (min-width: 1024px) {
+  .top { position: relative; height: calc(1000 * var(--u)); padding: 0; }
+  .top-text { position: absolute; left: var(--edge); top: calc(310 * var(--u)); width: calc(480 * var(--u)); }
+  .top h1 { font-size: calc(96 * var(--u)); }
+  .top h1 span { margin-top: calc(14 * var(--u)); font-size: max(15px, calc(17 * var(--u))); }
+  .top-lead { margin-top: calc(28 * var(--u)); }
+  .stores { display: flex; gap: 12px; margin-top: calc(36 * var(--u)); }
+  .store { min-width: 190px; min-height: 64px; padding: 8px 20px 8px 16px; gap: 12px; }
+  .store small { font-size: 15px; }
+  .sun-phone { position: absolute; inset: 0; height: auto; margin: 0; }
+  /* 太陽の上端は、メニューの文字に重ならない高さから始める */
+  .sun-phone .glyph { left: calc(1160 * var(--u)); top: calc(90 * var(--u)); width: calc(980 * var(--u)); }
+  .sun-phone .phone { --w: calc(280 * var(--u)); left: calc(1160 * var(--u)); top: calc(580 * var(--u)); translate: -50% -50%; }
+
+  .features { position: relative; padding: calc(112 * var(--u)) var(--edge); }
+  .features-lead { position: absolute; left: calc(880 * var(--u)); top: calc(120 * var(--u)); width: calc(520 * var(--u)); margin: 0; }
+  .feature-map { display: grid; grid-template-columns: calc(840 * var(--u)) 1fr; align-content: space-between; margin-top: calc(72 * var(--u)); }
+  .day { grid-row: 1 / span 3; width: calc(560 * var(--u)); margin: 0; }
+  .disc { width: calc(760 * var(--u)); }
+  .day .phone { --w: calc(400 * var(--u)); }
+  .feature { grid-column: 2; align-self: center; margin: 0; }
+  .day + .feature { margin: 0; }
+  .feature h3 { font-size: calc(36 * var(--u)); }
+
+  .faq { display: grid; grid-template-columns: calc(400 * var(--u)) 1fr; column-gap: calc(80 * var(--u)); padding: calc(96 * var(--u)) var(--edge) calc(52 * var(--u)); }
+  .qa { display: grid; grid-template-columns: calc(340 * var(--u)) 1fr; column-gap: calc(40 * var(--u)); margin: 0 0 calc(44 * var(--u)); }
+  .qa p { margin: 0; }
+  .dawn { position: absolute; left: calc(-150 * var(--u)); bottom: 0; height: calc(310 * var(--u)); margin: 0; }
+  .dawn .glyph { width: calc(620 * var(--u)); }
+
+  .delete { padding: calc(96 * var(--u)) var(--edge) calc(112 * var(--u)); }
+  .delete-head, .delete ul { display: grid; grid-template-columns: calc(440 * var(--u)) repeat(2, minmax(0, 1fr)); column-gap: calc(40 * var(--u)); }
+  .delete-head { align-items: end; }
+  .delete h2 { white-space: nowrap; }
+  .delete-lead { grid-column: 2 / span 2; margin: 0; }
+  .delete ul { margin-top: calc(72 * var(--u)); }
+  .delete li { margin: 0; }
+}

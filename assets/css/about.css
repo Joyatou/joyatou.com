@@ -1,0 +1,42 @@
+/* 縦に長い画面でも、断ち落とした7文字を画面の下端に置く */
+.page { display: grid; grid-template: 1fr auto / minmax(0, 1fr); min-height: 100svh; }
+
+/* 大きな文字が屋号なので、過ぎるまではヘッダーの屋号を外して印だけにする */
+.head:not(.is-stuck) .logo > span { display: none; }
+
+.profile { padding: calc(var(--bar) + 12px) var(--edge) 0; }
+.profile h1 { font-size: 18px; }
+/* 3文字の線の左端から右端までは2.938文字分。左の空きの.052文字分を戻して、左右を余白にそろえる */
+.name { margin: 4px 0 0 -.052em; font-weight: 800; font-size: calc((100cqw - 2 * var(--edge)) / 2.938); line-height: 1; letter-spacing: 0; white-space: nowrap; }
+
+.facts { margin-top: 40px; }
+.facts dl, .facts dd { margin: 0; }
+.facts dt { font-weight: 800; font-size: 13px; line-height: 1.4; letter-spacing: 0; }
+.facts dd { margin-top: 4px; font-size: calc(18 * var(--u)); line-height: 1.6; letter-spacing: 0; }
+.facts dd + dt, .facts div + div, .facts > p { margin-top: 28px; }
+.facts dd a { padding-block: 12px; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+/* 押せる範囲のまま囲むと、フォーカスの枠線が項目の名前に重なる */
+.facts dd a:focus-visible { padding-block: 2px; }
+.facts .work { font-size: 16px; line-height: 1.8; letter-spacing: .02em; word-break: auto-phrase; text-wrap: pretty; }
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .facts dt { font-size: 15px; }
+  .facts dd { font-size: 24px; }
+  .facts .work { font-size: 18px; }
+}
+
+@media (min-width: 1024px) {
+  .profile { padding-top: calc(var(--bar) + 20 * var(--u)); }
+  .profile h1 { font-size: max(18px, calc(20 * var(--u))); }
+  .name { margin-top: calc(-18 * var(--u)); }
+  .facts { display: grid; grid-template-columns: calc(640 * var(--u)) calc(660 * var(--u)); column-gap: calc(60 * var(--u)); margin-top: calc(64 * var(--u)); }
+  .facts dl { display: contents; }
+  .facts dl div { margin: 0; }
+  .facts div:first-child { grid-row: span 2; }
+  .facts dt { font-size: 15px; }
+  .facts dd { margin-top: 8px; font-size: max(21px, calc(24 * var(--u))); line-height: 1.5; }
+  .facts dd + dt { margin-top: calc(32 * var(--u)); }
+  .facts .work { font-size: max(17px, calc(20 * var(--u))); line-height: 1.8; }
+  /* 右の列の下に置き、左のメールアドレスと行をそろえる */
+  .facts > p { align-self: end; margin: 0; }
+}

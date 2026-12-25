@@ -1,0 +1,129 @@
+@media (max-width: 1023px) {
+  h3, .title { font-size: clamp(14px, calc(16 * var(--u)), 21px); }
+}
+
+/* 屋号は最初の画面に大きく出ているので、ロゴは貼り付いたヘッダーにだけ出す */
+.head:not(.is-stuck) .brand { visibility: hidden; }
+
+/* 最初の画面 */
+.letters { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: calc(196 * var(--u)); padding: var(--bar) calc(20 * var(--u)) 0; min-height: calc(844 * var(--u)); }
+.letters ul { display: contents; }
+.letters a { display: block; width: calc(160 * var(--u)); text-decoration: none; }
+.letters span { display: block; margin-top: 5px; font-weight: 800; font-size: 13px; line-height: 1.4; letter-spacing: 0; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.letters a:hover span { text-decoration-line: underline; }
+/* 漢字の上端を、隣の字の上端にそろえるための引き上げ */
+.letters h1 { white-space: nowrap; margin-top: -.1em; font-weight: 800; font-size: calc(50 * var(--u)); line-height: 1.1; letter-spacing: .02em; }
+.letters p { margin-top: calc(16 * var(--u)); font-weight: 800; font-size: clamp(13px, calc(15 * var(--u)), 15px); line-height: 1.6; letter-spacing: 0; white-space: nowrap; }
+
+.letters .part { animation: fit .42s var(--snap) calc(.2s + var(--n) * .09s) both; transition: translate .2s var(--snap); }
+@keyframes fit { from { transform: var(--from); } }
+.core { transform-origin: 160px 160px; }
+.letters a:hover .glyph, .letters a:focus-visible .glyph { overflow: visible; }
+.letters a:hover .part, .letters a:focus-visible .part { translate: 0 -6px; }
+
+/* 資料の作成と月次レポート。紙は画面の端で断ち落とし、中身の左右を節の余白にそろえる */
+.docs { position: relative; isolation: isolate; padding: 72px 0 56px; }
+.docs h2, .docs-end { margin-inline: var(--edge); }
+.sheet { padding: 24px var(--edge) 28px; background: #FFF; }
+.clipped { position: relative; margin-top: calc(84 * var(--u)); }
+.clip { position: absolute; left: 50%; top: 0; width: calc(132 * var(--u)); translate: -50% -42%; }
+.clip-back { z-index: -1; }
+.clipped .sheet { padding-top: calc(92 * var(--u)); background: #F6F7F9; }
+.sheet img { margin-top: 18px; }
+.sheet-monthly { margin-top: 24px; }
+.docs-end { margin-top: 24px; }
+
+/* サイトの制作。Tの横棒をブラウザの上の帯、縦棒を宿のサイト、差し色の足を題名にする */
+.sites { overflow: clip; padding: 64px 0 72px; }
+.tab { display: flex; align-items: center; gap: calc(18 * var(--u)); height: calc(112 * var(--u)); padding: 0 var(--edge); }
+.tab svg { flex: none; width: calc(80 * var(--u)); fill: currentColor; }
+.tab h2 { font-size: calc(40 * var(--u)); white-space: nowrap; }
+.sites a { text-decoration: none; }
+.inn { display: block; width: calc(300 * var(--u)); margin: 0 auto; }
+.inn .title { padding: 18px 16px 20px; }
+.attendance { display: block; margin: 56px var(--edge) 0; }
+.attendance .title { margin-top: 12px; }
+.sites-end { margin: 12px var(--edge) 0; }
+
+/* カロリー予報 */
+.app { overflow: clip; padding-top: 72px; }
+.app-text { padding: 0 var(--edge); }
+.app-text p { margin-top: 16px; }
+.sun { position: relative; height: calc(610 * var(--u)); margin-top: 32px; color: var(--ice); }
+.sun .glyph { --part: var(--grape); position: absolute; left: 50%; top: 0; width: calc(664 * var(--u)); translate: -50%; }
+.phone { position: absolute; left: 50%; top: calc(332 * var(--u)); translate: -50% -50%; width: calc(224 * var(--u)); overflow: hidden; border-radius: calc(28 * var(--u)); }
+
+/* 相談 */
+.mail { display: inline-block; margin-top: 20px; padding: 6px 0; font-weight: 800; font-size: calc(31 * var(--u)); line-height: 1.2; letter-spacing: 0; white-space: nowrap; }
+.foot > p { margin-top: 12px; }
+.foot-links { margin-top: 88px; }
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* 2列のままだと7文字が1画面に収まらず屋号が読めないので、最初の画面だけ4列にする */
+  .letters { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; row-gap: 40px; min-height: 0; padding: var(--bar) 24px 56px; column-gap: 24px; }
+  .letters a { width: 100%; }
+  .letters span { margin-top: 10px; font-size: 15px; }
+  .letters h1 { font-size: 6.6cqw; }
+  .letters p { margin-top: 12px; font-size: max(13px, 1.85cqw); }
+  .clip { width: calc(96 * var(--u)); }
+  .clipped { margin-top: calc(56 * var(--u)); }
+  .clipped .sheet { padding-top: calc(66 * var(--u)); }
+  .sheet-monthly { width: 60%; margin-left: auto; }
+  .tab { height: calc(84 * var(--u)); }
+  .tab h2 { font-size: calc(32 * var(--u)); }
+  .tab svg { width: calc(64 * var(--u)); }
+  .sun { height: calc(450 * var(--u)); }
+  .sun .glyph { width: calc(480 * var(--u)); }
+  .phone { top: calc(240 * var(--u)); width: calc(164 * var(--u)); border-radius: calc(20 * var(--u)); }
+}
+
+@media (min-width: 1024px) {
+  .letters { grid-template-columns: repeat(4, 25%); grid-auto-rows: calc(414 * var(--u)); min-height: calc(900 * var(--u)); padding: var(--bar) 0 0; }
+  .letters li, .name { padding: calc(20 * var(--u)) calc(20 * var(--u)) 0; }
+  .letters a { width: calc(320 * var(--u)); }
+  .letters span { margin-top: calc(14 * var(--u)); font-size: max(15px, calc(15 * var(--u))); }
+  .letters h1 { font-size: calc(72 * var(--u)); }
+  .letters p { font-size: max(15px, calc(19 * var(--u))); line-height: 1.7; }
+
+  /* クリップの腕は節の上端まで伸ばし、上の節の葡萄色から下がって見えるようにする */
+  .docs { padding: 0 0 calc(56 * var(--u)); }
+  .docs h2 { position: absolute; left: calc(1060 * var(--u)); top: calc(96 * var(--u)); margin: 0; }
+  .papers { display: grid; grid-template-columns: calc(980 * var(--u)) calc(420 * var(--u)); justify-content: space-between; align-items: end; }
+  .clipped { margin: 0; padding-top: calc(200 * var(--u)); }
+  .clip { width: calc(320 * var(--u)); translate: -50%; }
+  .sheet { padding-top: calc(32 * var(--u)); padding-bottom: calc(40 * var(--u)); }
+  .clipped .sheet { padding-top: calc(48 * var(--u)); }
+  .clipped .sheet img { margin-top: calc(84 * var(--u)); }
+  .sheet-monthly { margin: 0; }
+  .sheet-monthly img { margin-top: calc(24 * var(--u)); }
+  .docs-end { display: grid; grid-template-columns: calc(1020 * var(--u)) 1fr; align-items: center; margin-top: calc(24 * var(--u)); }
+
+  .sites { padding: calc(96 * var(--u)) 0; }
+  .tab { gap: calc(48 * var(--u)); height: calc(150 * var(--u)); }
+  .tab h2 { font-size: calc(56 * var(--u)); }
+  .tab svg { width: calc(196 * var(--u)); }
+  .inn { width: calc(1000 * var(--u)); }
+  .inn .title { padding: calc(24 * var(--u)) calc(32 * var(--u)) calc(28 * var(--u)); }
+  .attendance { display: grid; grid-template-columns: calc(880 * var(--u)) 1fr; align-items: end; gap: calc(40 * var(--u)); margin-top: calc(96 * var(--u)); }
+  /* 断り書きは2枚目の題名の下に置き、画像の下端にそろえる */
+  .attendance .title { margin-bottom: calc(1.8rem + 4 * var(--u)); }
+  .sites-end { margin: -1.8rem 0 0 calc(960 * var(--u)); font-size: 1rem; }
+
+  .app { position: relative; height: calc(900 * var(--u)); padding: 0; }
+  .sun { position: absolute; inset: 0; height: auto; margin: 0; }
+  .sun .glyph { width: calc(1200 * var(--u)); left: calc(1000 * var(--u)); top: calc(-150 * var(--u)); }
+  .phone { left: calc(1000 * var(--u)); top: calc(450 * var(--u)); width: calc(330 * var(--u)); border-radius: calc(42 * var(--u)); }
+  .app-text { position: absolute; left: var(--edge); top: calc(96 * var(--u)); width: calc(360 * var(--u)); padding: 0; }
+  .app-text p { margin-top: calc(20 * var(--u)); }
+
+  .mail { margin-top: calc(24 * var(--u)); font-size: calc(88 * var(--u)); }
+  .foot-links { margin-top: calc(140 * var(--u)); }
+}
+
+@media (max-width: 1023px) {
+  html:not(.js) .head .brand { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letters .part { animation: none; transition: none; }
+}
