@@ -1,959 +1,156 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>御菓子司 玉水｜松江・明治三十二年創業の和菓子の通販</title>
-<meta name="description" content="松江・白潟本町で明治三十二年から茶席の菓子を作ってきた御菓子司 玉水。上生菓子の詰合せ「季」と羊羹の「初霜」、半生菓子の「川霧」を全国へお届けします。のし紙・掛け紙と名入れは無料、詰合せは2,916円から。">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="御菓子司 玉水">
-<meta property="og:title" content="御菓子司 玉水｜松江・明治三十二年創業の和菓子の通販">
-<meta property="og:description" content="松江の茶席で親しまれてきた上生菓子を詰め合わせた「季」と、羊羹の「初霜」、半生菓子の「川霧」を全国へお届けします。のし紙・掛け紙と名入れは無料で承ります。">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/svgs/solid/droplet.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery-ui-dist@1.13.2/jquery-ui.min.css" integrity="sha384-l1kDk0p6IL5xF2Si2lJ43sizHk9pvbZmtScevg9CUi44uF4VApJM3+7WveNz9QTh" crossorigin="anonymous">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"御菓子司 玉水","foundingDate":"1899","address":{"@type":"PostalAddress","addressRegion":"島根県","addressLocality":"松江市","addressCountry":"JP"},"telephone":"0852-00-0000","openingHours":"Mo,Tu,Th,Fr,Sa,Su 09:00-18:00"}
-</script>
-<style>
-:root{
-  --text:#333;--head:#222;--mute:#6b6b6b;--line:#e5e2dd;--line-d:#cfcac2;--gray:#9c948c;
-  --base:#fff;--beige:#f4f1ec;--beige-d:#ece8e1;--beni:#7d2e3a;--beni-d:#62222d;--dark:#5b4f4a;
-  --track-s:.04em;--track-m:.08em;--track-l:.12em;--track-xl:.18em;--narrow:800px;
-  --mincho:"游明朝",YuMincho,"Yu Mincho","ヒラギノ明朝 ProN","Hiragino Mincho ProN","HGS明朝E","MS P明朝",serif;
-}
-*,::before,::after{box-sizing:border-box}
-html{scroll-padding-top:122px}
-body{margin:0;font-family:var(--mincho);font-size:15px;line-height:1.8;letter-spacing:var(--track-s);color:var(--text);background:var(--base)}
-img{max-width:100%;height:auto;vertical-align:middle}
-a{color:inherit;text-decoration:none}
-h1,h2,h3,p,dl,dd,ul,ol,figure{margin:0}
-ul,ol{padding:0;list-style:none}
-.page-width{max-width:1240px;margin:0 auto;padding:0 20px}
-.section{padding:72px 0}
-#news{padding:56px 0}
-#products,#about{padding:88px 0}
-.color-scheme-3{background:var(--beige)}
-:focus-visible{outline:2px solid var(--beni);outline-offset:3px}
-
-.title-wrapper{text-align:center;margin-bottom:40px}
-.title{font-size:28px;font-weight:500;letter-spacing:var(--track-l);line-height:1.4;color:var(--head)}
-.sub-title{display:block;font-size:13px;letter-spacing:var(--track-m);color:var(--mute);margin-top:4px}
-
-.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 34px;border-radius:6px;
-  background:var(--beni);color:#fff;font-size:15px;letter-spacing:var(--track-m);transition:background .3s}
-.button:hover{background:var(--beni-d)}
-.drawer__inner .drawer__close{background:#fff;border:1px solid var(--gray);color:var(--text)}
-.drawer__inner .drawer__close:hover{background:var(--beige)}
-
-.header__notice{background:var(--beni);color:#fff;font-size:13px;letter-spacing:var(--track-m);text-align:center;padding:6px 16px}
-.header__notice a{display:inline-block;margin-left:1em;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.6);line-height:1.4;white-space:nowrap}
-
-.header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
-.header__inner{display:flex;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto;padding:16px 20px 8px}
-.header__heading{font-size:24px;font-weight:600;letter-spacing:var(--track-xl);line-height:1.2;color:var(--head)}
-.header__heading small{display:block;font-size:12px;font-weight:400;letter-spacing:var(--track-m);color:var(--mute);margin-bottom:4px}
-.header__heading .yomi{display:inline;margin:0 0 0 .3em;letter-spacing:var(--track-s)}
-.header__icons{display:flex;align-items:center;gap:22px;font-size:13px}
-.header__icons .tel b{display:block;font-size:20px;letter-spacing:var(--track-s);font-weight:500;line-height:1.3}
-.header__icons .tel span{font-size:12px;color:var(--mute)}
-.header__icons .button{min-height:44px;padding:0 26px;font-size:14px}
-.bottom-ul{display:flex;justify-content:center;gap:4px;padding-bottom:6px}
-.list-menu__item{display:block;padding:8px 18px;font-size:14px;letter-spacing:var(--track-m)}
-.list-menu__item:hover{color:var(--beni)}
-.hamburger{display:none}
-
-.banner{background:var(--beige)}
-.slideshow__slide{display:grid;grid-template-columns:40% 60%;min-height:560px}
-.banner__content{display:flex;flex-direction:column;justify-content:center;padding:40px 44px 40px max(20px,calc((100vw - 1240px)/2 + 20px))}
-.banner__text{font-size:24px;font-weight:500;letter-spacing:var(--track-s);line-height:1.6;color:var(--head);text-wrap:balance}
-.banner__heading{font-size:20px;font-weight:600;letter-spacing:var(--track-m);line-height:1.5;color:var(--head);margin:18px 0 4px}
-.banner__content .price{font-size:15px}
-.price-item{margin:0 .15em 0 .35em}
-.banner__content .price .price-item{font-size:24px}
-.banner__note{font-size:13px;color:var(--mute)}
-.btn-wrapper{align-self:flex-start;margin-top:24px}
-.banner__media img{width:100%;height:100%;object-fit:cover}
-.sub-ttl{margin-top:26px;font-size:13px;letter-spacing:var(--track-m);color:var(--mute)}
-.banner__content ul li{margin-top:10px}
-.banner__content ul a{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.5}
-.banner__content ul a:hover{color:var(--beni)}
-.banner__content ul img{width:56px;height:56px;object-fit:cover;flex:none}
-.banner__content ul small{display:block;font-size:13px;color:var(--mute)}
-
-.blog__posts{max-width:var(--narrow);margin:0 auto;border-top:1px solid var(--line)}
-.blog__posts li{padding:18px 8px;border-bottom:1px solid var(--line)}
-.blog__posts time{display:block;font-size:13px;color:var(--mute)}
-.blog__posts p{margin-top:2px}
-.blog__posts a,.rte-width a,.image-with-text__grid p a,.grid__item p a,.txtBlock p a,.legal dd a{border-bottom:1px solid var(--gray);white-space:nowrap}
-
-.grid{display:grid;gap:4px}
-.grid--4-col-desktop{grid-template-columns:repeat(4,1fr)}
-.grid--3-col-desktop{grid-template-columns:repeat(3,1fr);gap:24px}
-.multicolumn-card{position:relative;color:#fff}
-.multicolumn-card img{width:100%;aspect-ratio:1;object-fit:cover}
-.multicolumn-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:64px 16px 14px;letter-spacing:var(--track-m);
-  background:linear-gradient(transparent,rgba(0,0,0,.52) 42%,rgba(0,0,0,.76))}
-.multicolumn-card figcaption span{display:block;font-size:13px}
-.rte-width{max-width:var(--narrow);margin:32px auto 0;text-align:center;text-wrap:balance}
-.center{margin:20px auto 0;text-align:center}
-.center .price-item{font-size:24px}
-.center .button{margin-left:18px}
-
-.product-grid{display:grid;gap:56px}
-.card{display:grid;grid-template-columns:44% 1fr;gap:40px;align-items:start;scroll-margin-top:16px}
-.card__media{background:var(--beige);border-radius:50%;overflow:hidden;aspect-ratio:1;max-width:420px;width:100%;justify-self:center}
-.card__media img{width:100%;height:100%;object-fit:cover}
-.card__heading{font-size:24px;font-weight:600;letter-spacing:var(--track-m);color:var(--head)}
-.card__heading small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
-.card__badge{display:inline-block;margin:14px 0 10px;padding:2px 12px;border:1px solid var(--gray);font-size:13px}
-.card .price{margin-bottom:12px}
-.card .price .price-item{font-size:24px}
-.card__order{display:inline-block;margin-left:1em;padding:3px 0;border-bottom:1px solid currentColor;color:var(--beni);font-size:14px;line-height:1.4}
-.card__order:hover{color:var(--beni-d)}
-.card__content dl{margin-top:16px;border-top:1px solid var(--line);font-size:14px}
-.card__content dl div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
-.card__content dl dt{color:var(--mute)}
-
-.image-with-text__grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:30px 48px;align-items:start}
-.image-with-text__content{grid-column:2;grid-row:1/span 2}
-.image-with-text__media{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.image-with-text__media img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.image-with-text__media figcaption{font-size:13px;color:var(--mute);margin-top:6px}
-.image-with-text__grid h3{font-size:20px;font-weight:600;letter-spacing:var(--track-m);margin-bottom:14px;color:var(--head)}
-.image-with-text__grid p+p{margin-top:1em}
-.image-with-text__media-item ul{border-top:1px solid var(--line);font-size:14px}
-.image-with-text__media-item ul li{display:grid;grid-template-columns:110px 1fr;padding:8px 0;border-bottom:1px solid var(--line)}
-.image-with-text__grid p:has(>cite){margin-top:24px;padding:18px 22px;background:#fff}
-.image-with-text__grid p:has(>cite) cite{display:block;font-size:13px;color:var(--mute);font-style:normal;margin-top:6px}
-
-.grid__item img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.img-wrapper{position:relative}
-.num{position:absolute;left:0;top:0;padding:14px 10px;background:rgba(94,86,80,.88);color:#fff;writing-mode:vertical-rl;letter-spacing:var(--track-l)}
-.grid__item p{margin-top:16px}
-.history{max-width:var(--narrow);margin:64px auto 0}
-.history h3{font-size:20px;font-weight:600;letter-spacing:var(--track-m);margin-bottom:14px;color:var(--head)}
-.history ol{border-top:1px solid var(--line)}
-.history li{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
-.history b{font-weight:600;color:var(--beni)}
-.link{position:relative;font-size:.82em;line-height:0;vertical-align:super;color:var(--beni)}
-.link::after{content:"";position:absolute;left:50%;top:50%;width:28px;height:28px;transform:translate(-50%,-50%)}
-
-.shipFee{max-width:var(--narrow);margin:0 auto;overflow-x:auto}
-.shipFee table{width:100%;border-collapse:collapse;font-size:14px;text-align:center;font-variant-numeric:tabular-nums;background:#fff}
-.shipFee caption{caption-side:top;padding-bottom:6px;text-align:left;font-size:14px;color:var(--mute)}
-.shipFee th,.shipFee td{border:1px solid var(--line-d);padding:12px 8px}
-.shipFee thead th{background:var(--beige-d);font-weight:600}
-.shipFee thead th+th{width:25%}
-.shipFee tbody th{background:var(--beige);font-weight:600;white-space:nowrap}
-.smaller{max-width:var(--narrow);margin:18px auto 0;font-size:14px}
-.smaller li{position:relative;padding-left:1.2em}
-.smaller li::before{content:"※";position:absolute;left:0}
-.f_guide{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:var(--narrow);margin:32px auto 0}
-.f_guide div{padding:24px 26px;background:#fff}
-.f_guide h3{font-size:17px;font-weight:600;margin-bottom:8px;letter-spacing:var(--track-s);color:var(--head)}
-
-.sysContent{max-width:var(--narrow);margin:0 auto}
-.txtBlock+.txtBlock{margin-top:28px}
-.pattern01{padding:4px 0 4px 14px;border-left:4px solid var(--beni);font-size:17px;font-weight:600;letter-spacing:var(--track-s);color:var(--head)}
-.txtBlock p{margin-top:10px}
-
-.grid--2-col-tablet{grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
-.side_navi{position:sticky;top:132px}
-.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-.steps li:first-child{padding-top:0}
-.steps b{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--beni);color:#fff;font-weight:400}
-.side_navi .tel{margin-top:28px;padding:24px;background:#fff;text-align:center}
-.side_navi .tel p{font-size:14px}
-.side_navi .tel b{display:block;font-size:28px;font-weight:500;letter-spacing:var(--track-s);color:var(--head)}
-.product-form,.drawer__inner{padding:32px 34px;background:#fff}
-.product-form label,.product-form legend{display:block;font-size:14px;font-weight:600;margin:16px 0 6px;padding:0}
-.noshi-required,.light{margin-left:6px;padding:1px 6px;border-radius:3px;font-size:12px;font-weight:700;vertical-align:middle}
-.noshi-required{background:var(--beni);color:#fff}
-.light{background:#fff;color:var(--mute);box-shadow:inset 0 0 0 1px var(--gray)}
-.product-form input,.product-form select,.product-form textarea{width:100%;padding:10px 20px;border:1px solid var(--gray);border-radius:0;background:#fff;font:inherit;font-size:16px}
-.product-form select{height:51px}
-.product-form textarea{min-height:100px}
-.product-form input[type=radio]{flex:none;width:18px;height:18px;padding:0;accent-color:var(--beni)}
-.product-form fieldset{border:0;margin:26px 0 0;padding:0}
-.product-form__input{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
-.product-form .product-form__input label{display:flex;align-items:center;gap:6px;min-height:32px;margin:0;font-weight:400}
-.product-form button,.drawer__inner button{margin-top:24px;width:100%;border:0;cursor:pointer;font-family:inherit}
-.instructions{font-size:14px;color:var(--mute);margin-top:6px}
-.product-form>.instructions:first-child{margin:0 0 14px}
-.product-form>.instructions:first-child .noshi-required{margin:0 6px 0 0}
-.product-form>.instructions:last-child{margin-top:10px}
-.instructions a{text-decoration:underline}
-.product-form legend{font-size:15px;margin-top:0;padding-bottom:4px;border-bottom:1px solid var(--line);width:100%}
-.grid--2-col{grid-template-columns:1fr 1fr;gap:0 14px}
-#o-other{margin-top:4px}
-.product-form__quantity-selector{display:grid;grid-template-columns:1fr 5em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
-.product-form .product-form__quantity-label{margin:0;font-weight:400}
-.product-form .product-form__quantity-input{padding:10px 5px;text-align:center}
-#date{cursor:pointer}
-.product-form fieldset+.noshi-area{margin-top:26px}
-.product-form .noshi-title{margin:0 0 6px}
-.noshi-details,.noshi-name-area{display:none;margin-top:16px}
-.drawer__inner h3{font-size:17px;margin-bottom:14px}
-.drawer__inner dl{display:grid;grid-template-columns:9em 1fr;gap:10px 16px;font-size:14px;margin:0}
-.drawer__inner dt{font-weight:600}
-.drawer__inner dd{margin:0;word-break:auto-phrase}
-.drawer__inner .totals__total-value{font-size:17px;font-weight:600;color:var(--beni)}
-.cart__ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.cart__ctas .button{flex:1 1 140px;margin-top:0;padding:0 10px;white-space:nowrap}
-.ui-datepicker,.ui-datepicker select,.ui-datepicker button{font-family:var(--mincho)}
-.ui-datepicker .ui-widget-header{background:var(--beige);border-color:var(--line)}
-.ui-datepicker .ui-state-default{background:#fff;border-color:var(--line);color:var(--text)}
-.ui-datepicker .ui-state-highlight{background:var(--beige)}
-.ui-datepicker .ui-state-active{background:var(--beni);border-color:var(--beni);color:#fff}
-
-.shop{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
-.shop img{width:100%;aspect-ratio:3/2;object-fit:cover}
-.shop .button{margin-top:24px}
-.shop dl{border-top:1px solid var(--line);font-size:14px}
-.shop dl div{display:grid;grid-template-columns:100px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
-.shop dt{color:var(--mute)}
-
-.footer{background:var(--beige);padding:56px 0 36px;font-size:14px}
-.footer__blocks-wrapper{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:32px;max-width:var(--narrow);margin:0 auto;padding:0 20px}
-.footer__blocks-wrapper ul a{display:inline-block;padding:4px 0}
-.footer .tel{text-align:center}
-.footer .tel b{display:block;font-size:24px;font-weight:500;letter-spacing:var(--track-s);margin:4px 0}
-.footer .tel p{font-size:13px;color:var(--mute)}
-.logo-footer{text-align:center;margin:48px 0 28px;font-size:24px;font-weight:600;letter-spacing:var(--track-xl);line-height:1.3;color:var(--head)}
-.logo-footer small{display:block;font-size:12px;font-weight:400;letter-spacing:var(--track-m);color:var(--mute)}
-.legal{max-width:var(--narrow);margin:0 auto;padding:0 20px}
-.legal+.legal{margin-top:12px}
-.legal summary{cursor:pointer;text-align:center;font-size:14px;padding:10px;border:1px solid var(--line-d);background:#fff}
-.legal dl{margin-top:14px;font-size:13px;line-height:1.7}
-.legal dl div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line-d)}
-.footer .caption{max-width:var(--narrow);margin:22px auto 0;padding:0 20px;font-size:12px;color:var(--mute)}
-.footer .caption a{text-decoration:underline;white-space:nowrap}
-.footer__copyright{text-align:center;font-size:12px;letter-spacing:var(--track-m);margin-top:18px;color:var(--mute)}
-
-.ani-block{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
-.ani-block.fade-in{opacity:1;transform:none}
-
-.sp-show{display:none}
-@media (max-width:1100px){
-  p,li,dd,dt,th,td,figcaption,summary,label,h3{word-break:auto-phrase}
-  .footer .caption{word-break:normal}
-}
-@media print,(min-width:768px) and (max-width:1100px){
-  .bottom-ul{justify-content:space-around;gap:0}
-  .list-menu__item{padding:8px 4px;font-size:13px;letter-spacing:var(--track-s)}
-}
-@media (max-width:900px){
-  .grid--2-col-tablet,.shop,.image-with-text__grid{grid-template-columns:1fr}
-  .grid--2-col-tablet{gap:32px}
-  .image-with-text__grid{grid-template-rows:none}
-  .image-with-text__content{grid-column:auto;grid-row:auto}
-  .footer__blocks-wrapper{grid-template-columns:1fr 1fr}
-  .footer .tel{grid-column:1/-1}
-}
-@media screen and (max-width:767px){
-  html{scroll-padding-top:69px}
-  .side_navi{position:static}
-  .section,#news,#products,#about{padding:56px 0}
-  .title{font-size:22px}
-  .header__notice{font-size:12px;letter-spacing:var(--track-s)}
-  .header__inner{padding:12px 16px}
-  .header__heading{font-size:19px}
-  .header__icons .tel,.header__icons .button{display:none}
-  .hamburger{display:block;width:44px;height:44px;padding:0;border:0;background:var(--dark);color:#fff;font:inherit;font-size:12px;line-height:44px;letter-spacing:var(--track-s);cursor:pointer}
-  .bottom-ul{display:none;flex-direction:column;align-items:stretch;padding:0 0 12px;background:#fff}
-  .bottom-ul.active{display:flex}
-  .list-menu__item{padding:12px 20px;border-top:1px solid var(--line)}
-  .slideshow__slide{grid-template-columns:1fr;min-height:0}
-  .banner__media{order:-1}
-  .banner__media img{aspect-ratio:4/3}
-  .banner__content{padding:26px 18px 44px}
-  .banner__text{font-size:20px}
-  .banner__heading{font-size:19px}
-  .grid--4-col-desktop{grid-template-columns:1fr 1fr}
-  .grid--3-col-desktop{grid-template-columns:1fr}
-  .card{grid-template-columns:1fr;gap:20px}
-  .card__media{max-width:280px}
-  .card__content dl div,.shop dl div{grid-template-columns:1fr;gap:2px}
-  .center .button{display:flex;width:fit-content;margin:14px auto 0}
-  .image-with-text__grid h3{font-size:17px;letter-spacing:var(--track-s)}
-  .f_guide{grid-template-columns:1fr}
-  .pattern01{font-size:16px;text-wrap:pretty}
-  .history li{grid-template-columns:1fr;gap:2px}
-  .product-form,.drawer__inner{padding:22px 18px}
-  .grid--2-col,.drawer__inner dl{grid-template-columns:1fr}
-  .drawer__inner dl{gap:2px}
-  .drawer__inner dd{margin-bottom:8px}
-  .legal dl div{grid-template-columns:1fr;gap:2px}
-  .sp-show{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:40}
-  .sp-show a{display:flex;align-items:center;justify-content:center;height:52px;color:#fff;font-size:14px;letter-spacing:var(--track-s)}
-  .sp-show a:first-child{background:var(--beni)}
-  .sp-show a:last-child{background:var(--dark)}
-  .sp-show.in-order{grid-template-columns:1fr}
-  .sp-show.in-order a:first-child{display:none}
-  .footer{padding-bottom:80px}
-}
-@media (max-width:360px){
-  .shipFee tbody th{white-space:normal;word-break:auto-phrase}
-  .shipFee th,.shipFee td{padding:10px 4px}
-}
-@media (prefers-reduced-motion:reduce){
-  .ani-block{opacity:1;transform:none;transition:none}
-}
-@media print{
-  /* 左右を狭くするのは、既定の余白だと紙の幅が767px以下と判定され、並びが携帯用に変わるため */
-  @page{margin:10mm 5mm}
-  /* Chromeの印刷は背景を既定で外すので、色の帯に置いた白い文字が紙に溶ける。背景も印刷させる */
-  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .ani-block{opacity:1!important;transform:none!important}
-  .header{position:static}
-  .sp-show,.header__notice{display:none!important}
-  .legal dl{display:block}
-  /* ページの境で、見出しだけが残ることと、カードや表の行が割れることを防ぐ */
-  body{zoom:.88}
-  h1,h2,h3,h4{break-inside:avoid;break-after:avoid}
-  label,summary{break-after:avoid}
-  tr,figure,img,summary,footer,dl>div,form :has(>input,>select,>textarea){break-inside:avoid}
-  details::details-content{content-visibility:visible;block-size:auto}
-  summary::after{display:none!important}
-  details{break-inside:avoid}
-  p,dd{orphans:3;widows:3}
-  .section{padding-block:36px}
-  .title-wrapper{break-inside:avoid;break-after:avoid}
-  .product-grid{zoom:.84}
-  .shop>img{max-height:400px;object-fit:cover}
-  .card,.grid__item,.blog__posts li,.history li,.f_guide>div,.txtBlock,.steps li,.side_navi>div,.image-with-text__media-item{break-inside:avoid}
-  .image-with-text__media{break-inside:avoid}
-  .footer ul,.footer .tel{display:none}
-  .product-grid,.image-with-text__grid{display:block}
-  .product-grid .card{margin-bottom:36px}
-  .image-with-text__media{margin-bottom:24px}
-  .num{padding-inline:8px;font-size:13px;letter-spacing:0;white-space:nowrap}
-  .footer{zoom:.78}
-}
-body{line-break:strict}
-.rte,.rte-width,.legal dd,.card__content dd,.history li,.shop dd,.grid__item p,.steps li,.f_guide p,.product-form .instructions,.image-with-text__grid p,.smaller li,.txtBlock p,.blog__posts p{word-break:auto-phrase}
-p,li,dd,dt,th,td,figcaption,summary{text-wrap:pretty}
-h1,h2,h3{text-wrap:balance}
-.nw{white-space:nowrap}
-@supports not (word-break:auto-phrase){.nwp{white-space:nowrap}}
-a[href^="tel:"]{white-space:nowrap}
-a[href^="https://creativecommons.org"]{white-space:nowrap}
-</style>
-<noscript><style>.ani-block{opacity:1;transform:none}</style></noscript>
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<title>御菓子司 玉水｜松江・明治三十二年創業</title>
+<meta name="description" content="松江・白潟で明治三十二年から続く和菓子店、御菓子司 玉水です。月替わりの上生菓子と、羊羹「初霜」、半生菓子「川霧」をお届けします。">
+<meta name="design-option" content="B 暦">
+<meta name="page-kind" content="top">
+<meta name="hero-type" content="短いコピーと余白">
+<meta name="priority-1" content="睦月">
+<meta name="same-copy" content="同じ店の同じ原稿を、構成の違う3つの案で組むため">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&amp;text=0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.%2C%3A%2F%40-&amp;display=swap">
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="img/mon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js")</script>
+<script src="js/site.js" defer></script>
 </head>
-<body>
+<body id="top">
 
-<div class="header__notice">「初霜」「川霧」は、お届け先<span class="nw">1件</span>につき税込8,640円<span class="nwp">以上</span>の<span class="nw">お買い上げで</span><span class="nw">送料無料です</span><a href="#shipping">送料と保存方法</a></div>
+<a class="skip" href="#main">本文へ移動</a>
 
-<header class="header">
-  <div class="header__inner">
-    <h1 class="header__heading"><small>松江・明治三十二年創業</small><a href="#top">御菓子司 玉水</a><small class="yomi">（たまみず）</small></h1>
-    <div class="header__icons">
-      <p class="tel"><span>お電話でのご注文</span><b><a href="tel:0852000000">0852-00-0000</a></b></p>
-      <a class="button" href="#order">ご注文</a>
-      <button class="hamburger" type="button" aria-expanded="false" aria-controls="menu">MENU</button>
-    </div>
+<header class="site-header">
+  <div class="waku">
+    <h1 class="yago">
+      <a href="index.html" aria-label="御菓子司 玉水">
+        <svg viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><path id="mon" fill="currentColor" d="M985 500C985 767.9 767.9 985 500 985C232.1 985 15 767.9 15 500C15 232.1 232.1 15 500 15C767.9 15 985 232.1 985 500ZM919 500C919 268.6 731.4 81 500 81C268.6 81 81 268.6 81 500C81 731.4 268.6 919 500 919C731.4 919 919 731.4 919 500ZM249.6 727.9Q247.2 728.2 245.2 725.8Q243.2 723.5 242.2 719.3L236.7 694.4Q236 691.2 236.1 687.7Q236.4 681.9 238.7 678.2Q241.1 674.4 244.1 674.9Q265 678.2 280.4 678.7L295.3 679.8H461.1V495.2L329.7 495.2L315.2 495.7Q301 495.7 284 497.9Q281.6 498.2 279.6 495.9Q277.6 493.6 276.7 489.5L271.1 465Q270.4 461.8 270.6 458.3Q270.8 452.5 273.2 448.8Q275.5 445 278.5 445.5Q299.4 448.8 314.7 449.3L329.6 449.9H461.1V308.6L313.1 308.6L298.5 309.1Q284.3 309.1 267.3 311.3Q265 311.6 263 309.3Q261 307 260 302.9L254.5 278.4Q253.7 275.2 253.9 271.7Q254.2 265.9 256.5 262.1Q258.8 258.4 261.9 258.8Q282.8 262.1 298.1 262.7L312.9 263.2H641.8Q646.9 263.2 649.7 260.7Q651.8 258 656.1 252.2Q660.8 245.9 665.2 239.8Q669.7 233.6 671.4 231.4Q671.5 231.2 671.6 231.1Q678.8 222 690.3 228.2Q696.3 231.1 706.7 238.9Q716.8 246.5 726.6 254.7Q736.4 262.7 740.2 267.1Q744.2 270.8 746 276.5Q748.9 285.3 746.5 295Q743.1 308.6 733.4 308.6H531.4V449.9H634Q638.9 449.9 640.3 448Q640.5 447.7 640.7 447.4Q644.4 443.2 652 433.2Q659.7 423.1 662.4 419.3Q662.5 419.1 662.7 418.9Q669.7 410.1 681.1 414.6Q681.3 414.7 681.6 414.9Q688.1 418.4 697.9 426.2Q707.5 433.8 716.2 441.4Q725 449.1 729.6 453.7Q733.8 457.9 735.6 464.1Q738.3 473.6 735.3 483.1Q731.5 495.2 722.3 495.2H531.4V679.8H650.6Q654.8 679.8 658 676.7Q660.4 673.8 665.7 667.7Q671.2 661.4 677 654.5Q682.8 647.5 684.8 645.5Q692.4 637.2 703 642.5Q709.6 645.5 720.8 653.9Q731.7 662 742.4 670.4Q752.9 678.7 756.9 683.2Q760.9 686.8 762.7 692.5Q765.6 701.4 763.1 711Q759.8 724.6 750.1 724.6L709 724.6L643.1 724.3L559.8 724H327.4Q302.5 724 296 724.6Q295.9 724.6 295.9 724.6L281.4 725.2Q266.6 725.7 249.6 727.9ZM670.4 631 670.3 631Q660.5 635.3 649.8 631.6Q638.7 627.8 633.4 613.7Q622.9 588 605.8 565.1Q588.8 542.5 566.1 527.4Q564.5 526.2 563.9 524.3Q561.9 518 564.5 513.4Q567.1 508.9 573.3 507.3Q574.6 507 575.9 507.3Q600.4 512.8 623.3 522.5Q646.5 532.4 663.7 546Q681.7 560.3 688.1 579.9Q694.2 597.1 688.2 611.3Q682.2 625.6 670.4 631Z"/></svg>
+        <span class="kata">御菓子司</span>
+        <span class="na">玉水</span>
+      </a>
+    </h1>
+    <a class="menu-button" href="#footer-nav" aria-label="メニュー"><span></span></a>
   </div>
-  <nav id="menu" aria-label="ページ内の案内">
-    <ul class="bottom-ul">
-      <li><a class="list-menu__item" href="#news">お知らせ</a></li>
-      <li><a class="list-menu__item" href="#season">季節の和菓子</a></li>
-      <li><a class="list-menu__item" href="#products">お品書き</a></li>
-      <li><a class="list-menu__item" href="#gift">贈り物とのし</a></li>
-      <li><a class="list-menu__item" href="#about">玉水のこだわり</a></li>
-      <li><a class="list-menu__item" href="#shipping">送料と保存方法</a></li>
-      <li><a class="list-menu__item" href="#faq">よくあるご質問</a></li>
-      <li><a class="list-menu__item" href="#shop">店舗のご案内</a></li>
-    </ul>
-  </nav>
 </header>
 
-<main id="top">
-<section class="banner" aria-label="おすすめの詰合せ">
-  <div class="slideshow__slide">
-    <div class="banner__content">
-      <p class="banner__text">松江の茶席で親しまれてきた<span class="nw">上生菓子を、</span><span class="nw">全国へ</span>お届けします。</p>
-      <p class="banner__heading">上生菓子詰合せ「季（とき）」</p>
-      <p class="price"><span class="nw">6個</span>入<span class="price-item">4,320円</span>（税込）</p>
-      <p class="banner__note">写真は一例です。</p>
-      <a class="button btn-wrapper" href="#toki">詳しく見る<span>→</span></a>
-      <p class="sub-ttl">ほかの詰合せ</p>
-      <ul>
-        <li><a href="#hatsushimo"><img src="img/yokan_cut.jpg" alt="染付皿にのせた練羊羹"><span>羊羹詰合せ「初霜」<small>全国菓子大博覧会 名誉総裁賞※</small></span></a></li>
-        <li><a href="#kawagiri"><img src="img/monaka.jpg" alt="俵形の最中と、その割り口"><span>半生菓子詰合せ「川霧」<small>最中・一口栗羊羹・桃山</small></span></a></li>
+<nav id="menu" class="menu" aria-label="メニュー" hidden>
+  <div class="waku">
+    <ul class="menu-main">
+      <li><a href="koyomi/index.html">今月の菓子</a></li>
+      <li><a href="okashi/index.html">お菓子</a></li>
+      <li><a href="about/index.html">玉水について</a></li>
+      <li><a href="shop/index.html">店舗案内</a></li>
+      <li><a href="news/index.html">お知らせ</a></li>
+      <li><a href="guide/index.html">ご注文</a></li>
+    </ul>
+    <ul class="menu-sub">
+      <li><a href="guide/index.html">ご注文とお届け</a></li>
+      <li><a href="gift/index.html">贈り物とのし</a></li>
+      <li><a href="faq/index.html">よくあるご質問</a></li>
+      <li><a href="order/index.html">ご注文フォーム</a></li>
+      <li><a href="law/index.html">特定商取引法に基づく表記</a></li>
+    </ul>
+    <p class="menu-denwa">
+      <span>お電話でのご注文・お問い合わせ</span>
+      <span><span class="bango">0852-00-0000</span>（9:00〜18:00・水曜定休）</span>
+    </p>
+  </div>
+</nav>
+
+<main id="main" class="waku">
+  <section class="ichimai">
+    <div class="ichimai-ue">
+      <h2 class="tsukina"><span class="nen">令和九年</span><span class="mei">睦月</span></h2>
+      <img class="ichimai-e" src="img/kankobai-v-800.jpg"
+        srcset="img/kankobai-v-400.jpg 400w, img/kankobai-v-800.jpg 800w"
+        sizes="(min-width: 768px) 400px, calc(100vw - 126px)"
+        width="800" height="1200" alt="黒い盆にのせた寒紅梅、紅から白へぼかした五弁の梅の練切" fetchpriority="high">
+      <ul class="kamei">
+        <li><a href="koyomi/index.html#kankobai"><span class="mei">寒紅梅</span><span class="sei">練切製</span></a></li>
+        <li><a href="koyomi/index.html#hanabira"><span class="mei">花びら餅</span><span class="sei">求肥製</span></a></li>
+        <li><a href="koyomi/index.html#yukimagusa"><span class="mei">雪間草</span><span class="sei">きんとん製</span></a></li>
       </ul>
+      <a class="koyomi-he yuki" href="koyomi/index.html">十二か月の菓子</a>
     </div>
-    <div class="banner__media"><img src="img/noshibox.jpg" alt="黒塗りの盆にのせた桃の形の練り切りと煎茶" fetchpriority="high"></div>
-  </div>
-</section>
+    <div class="ichimai-shita">
+      <ul>
+        <li><a href="news/2027-01-08/index.html"><time datetime="2027-01-08">2027年1月8日</time><span>雪の影響によるお届けの遅れについて</span></a></li>
+        <li><a href="news/2027-01-03/index.html"><time datetime="2027-01-03">2027年1月3日</time><span>御年賀・寒中御見舞の掛け紙を承ります</span></a></li>
+        <li><a href="news/2026-12-20/index.html"><time datetime="2026-12-20">2026年12月20日</time><span>睦月の上生菓子のご案内</span></a></li>
+      </ul>
+      <a class="yuki" href="news/index.html">お知らせ一覧</a>
+    </div>
+  </section>
 
-<section class="section" id="news">
-  <div class="page-width">
-    <div class="title-wrapper ani-block"><h2 class="title">お知らせ</h2><span class="sub-title">INFORMATION</span></div>
-    <ul class="blog__posts ani-block">
-      <li><time datetime="2026-08-25"><span class="nw">2026年8月25日</span></time><p><span class="nw">9月21日</span>の敬老の日にお届けを<span class="nwp">ご希望の場合は、</span><span class="nwp">ご注文<span class="nw">フォーム</span>から</span><span class="nw">9月16日</span>までに<span class="nwp">ご注文ください。</span><span class="nwp">お電話での</span>ご注文は、<span class="nwp"><span class="nw">9月16日</span>が</span><span class="nw">定休日のため、</span><span class="nw">9月15日</span>までとなります。</p></li>
-      <li><time datetime="2026-08-01"><span class="nw">2026年8月1日</span></time><p>長月の上生菓子を<span class="nw">9月1日</span>より<span class="nwp">販売いたします。</span>詳しくは<a href="#season">季節の和菓子</a>をご覧ください。</p></li>
-      <li><time datetime="2026-07-10"><span class="nw">2026年7月10日</span></time><p>7〜9月は「初霜」「川霧」を<span class="nwp"><span class="nw">クール</span>便で</span><span class="nwp">お送りしています。</span><span class="nwp">詳しくは</span><a href="#shipping">送料と保存方法</a>を<span class="nwp">ご覧ください。</span></p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section color-scheme-3" id="season">
-  <div class="page-width">
-    <div class="title-wrapper ani-block"><h2 class="title">季節の和菓子</h2><span class="sub-title">SEASON</span></div>
-    <div class="grid grid--4-col-desktop ani-block">
-      <figure class="multicolumn-card"><img src="img/tsukimi.jpg" alt="黒い皿にのせた白い薯蕷饅頭" loading="lazy"><figcaption><span>薯蕷饅頭</span>月見</figcaption></figure>
-      <figure class="multicolumn-card"><img src="img/kikyo.jpg" alt="紫の花の練り切り" loading="lazy"><figcaption><span>練り切り</span>桔梗</figcaption></figure>
-      <figure class="multicolumn-card"><img src="img/kurinoko.jpg" alt="茶巾絞りの栗きんとん" loading="lazy"><figcaption><span>栗きんとん</span><span class="nw">栗の子</span></figcaption></figure>
-      <figure class="multicolumn-card"><img src="img/hatsukari.jpg" alt="白い布に広げた青と紫の琥珀糖" loading="lazy"><figcaption><span>琥珀糖</span>初雁</figcaption></figure>
-    </div>
-    <p class="rte-width ani-block"><a href="#toki">詰合せ「季」</a>でお届けする<span class="nwp">長月の</span>上生菓子は、月見・桔梗・<span class="nwp"><span class="nw">栗の子</span>の</span>3種類です。琥珀糖の初雁は<span class="nwp">店頭限定で、</span>「季」には入りません。</p>
-    <p class="center ani-block">上生菓子詰合せ「季」<br><span class="nw">6個</span>入<span class="price-item">4,320円</span>（税込）<a class="button" href="#order">ご注文</a></p>
-  </div>
-</section>
-
-<section class="section" id="products">
-  <div class="page-width">
-    <div class="title-wrapper ani-block"><h2 class="title">お品書き</h2><span class="sub-title">PRODUCTS</span></div>
-    <div class="product-grid">
-      <article class="card ani-block" id="toki">
-        <div class="card__media"><img src="img/toki.jpg" alt="葉の形の青磁皿3枚に1つずつのせた上生菓子とフォーク" loading="lazy"></div>
-        <div class="card__content">
-          <h3 class="card__heading">季<small>とき</small></h3>
-          <span class="card__badge">上生菓子詰合せ・冷蔵</span>
-          <p class="price"><span class="nw">6個</span>入<span class="price-item">4,320円</span><span class="nwp">（税込）</span><a class="card__order" href="#order">ご注文フォームへ</a></p>
-          <p class="rte">その月の上生菓子3種類を<span class="nw">2個</span>ずつ<span class="nwp">詰め合わせました。</span>長月は月見<span class="nwp">（薯蕷饅頭）</span>・桔梗（<span class="nw">練り切り</span>）・<span class="nw">栗の子</span><span class="nw">（栗きんとん）です。</span><span class="nw">※原材料名と</span>アレルゲンは、<span class="nwp">長月の</span><span class="nw">3種類について</span><span class="nwp">表示しています。</span><span class="nwp"><span class="nw">※写真は</span>一例です。</span></p>
-          <dl>
-            <div><dt>原材料名</dt><dd><span class="nw">白いんげん豆</span>（手亡豆）、<span class="nwp">砂糖、</span>小豆、栗、<span class="nwp">やまいも、</span><span class="nwp">米粉／着色料</span>（<span class="nw">紅麹</span>、<span class="nw">クチナシ</span>）</dd></div>
-            <div><dt>アレルゲン</dt><dd>特定原材料等のうち、<span class="nwp">使用しているのは</span><span class="nwp">薯蕷饅頭の</span><span class="nwp">やまいもだけです。</span><span class="nwp">本品製造工場では、</span><span class="nwp">小麦・卵を</span>含む<span class="nwp">製品を</span><span class="nwp">製造しております。</span></dd></div>
-            <div><dt>消費期限</dt><dd>製造日から<span class="nw">4日</span>（要冷蔵）。<span class="nwp">お届け時点での</span><span class="nwp">日持ちは</span><span class="nw">2日</span>以上です。</dd></div>
-          </dl>
-        </div>
-      </article>
-      <article class="card ani-block" id="hatsushimo">
-        <div class="card__media"><img src="img/yokan2.jpg" alt="練羊羹の一切れと葛饅頭" loading="lazy"></div>
-        <div class="card__content">
-          <h3 class="card__heading">初霜<small>はつしも</small></h3>
-          <span class="card__badge">羊羹詰合せ・常温</span>
-          <p class="price"><span class="nw">2棹</span>入<span class="price-item">2,916円</span>（税込）<br><span class="nw">4棹</span>入<span class="price-item"><span class="nw">5,400円</span></span><span class="nwp">（税込）</span><a class="card__order" href="#order">ご注文フォームへ</a></p>
-          <p class="rte">餡と寒天を練り上げた本練り羊羹と、<span class="nwp">小豆の</span>粒を入れた小倉羊羹を詰め合わせました。原材料は小豆・白双糖・寒天だけです。本練りは<span class="nwp"><span class="nw">全国菓子大博覧会</span>で</span><span class="nw">名誉総裁賞<a class="link" href="#note">※</a>を</span>受賞しました。</p>
-          <dl>
-            <div><dt>原材料名</dt><dd>小豆、砂糖（白双糖）、寒天</dd></div>
-            <div><dt>アレルゲン</dt><dd>特定原材料等は<span class="nwp">使用しておりません。</span><span class="nwp">本品製造工場では、</span><span class="nwp">小麦・卵を</span>含む<span class="nwp">製品を</span><span class="nwp">製造しております。</span></dd></div>
-            <div><dt>賞味期限</dt><dd>製造日から<span class="nw">90日</span>（常温）。<span class="nwp">お届け時点での</span><span class="nwp">日持ちは</span><span class="nw">60日</span>以上です。</dd></div>
-          </dl>
-        </div>
-      </article>
-      <article class="card ani-block" id="kawagiri">
-        <div class="card__media"><img src="img/kawagiri.jpg" alt="個包装の菓子と粉糖をふった焼き菓子を詰めた白い箱" loading="lazy"></div>
-        <div class="card__content">
-          <h3 class="card__heading">川霧<small>かわぎり</small></h3>
-          <span class="card__badge">半生菓子詰合せ・常温</span>
-          <p class="price"><span class="nw">8個</span>入<span class="price-item"><span class="nw">3,780円</span></span>（税込）<br><span class="nw">16個</span>入<span class="price-item"><span class="nw">7,020円</span></span><span class="nwp">（税込）</span><a class="card__order" href="#order">ご注文フォームへ</a></p>
-          <p class="rte">最中（2種類）・一口栗羊羹・桃山の<span class="nwp">4種類を、</span><span class="nw">8個</span>入は<span class="nwp"><span class="nw">2個</span>ずつ、</span><span class="nw">16個</span>入は<span class="nwp"><span class="nw">4個</span>ずつ</span><span class="nwp">詰め合わせました。</span>桃山は、<span class="nwp">白餡に</span><span class="nwp">卵黄を</span><span class="nwp">加えて</span>焼き上げた菓子です。</p>
-          <dl>
-            <div><dt>原材料名</dt><dd>小豆、砂糖（和三盆糖、<span class="nwp">白双糖）</span>、もち米、鶏卵、<span class="nw">白いんげん豆（手亡豆）、</span>栗、寒天</dd></div>
-            <div><dt>アレルゲン</dt><dd>特定原材料等のうち、<span class="nwp">使用しているのは</span><span class="nwp">桃山の</span><span class="nwp">卵だけです。</span><span class="nwp">本品製造工場では、</span><span class="nwp">小麦を</span><span class="nwp">含む</span>製品を製造しております。</dd></div>
-            <div><dt>賞味期限</dt><dd>製造日から<span class="nw">30日</span>（常温）。<span class="nwp">お届け時点での</span><span class="nwp">日持ちは</span><span class="nw">20日</span>以上です。</dd></div>
-          </dl>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section color-scheme-3" id="gift">
-  <div class="page-width">
-    <div class="title-wrapper ani-block"><h2 class="title">贈り物とのし</h2><span class="sub-title">GIFT</span></div>
-    <div class="image-with-text__grid">
-      <div class="image-with-text__media ani-block">
-        <figure><img src="img/noshi.jpg" alt="蝶結びの水引を刷ったのし紙を掛けた菓子箱と、包装した箱" loading="lazy"><figcaption><span class="nw">蝶結びののし紙</span></figcaption></figure>
-        <figure><img src="img/gift.jpg" alt="御礼ののし紙" loading="lazy"><figcaption>表書き「御礼」ののし紙</figcaption></figure>
-      </div>
-      <div class="image-with-text__content ani-block">
-        <h3><span class="nw">のし紙・掛け紙</span>と名入れは無料です</h3>
-        <p>お中元・お歳暮などのご進物の際は、<a href="#order">ご注文フォーム</a>に<span class="nwp">ご用途と</span>名入れの<span class="nwp">ご希望を</span><span class="nwp">ご記入ください。</span>表書きは<span class="nwp">ご用途に</span><span class="nwp">合わせて</span>当店でお入れいたします。</p>
-        <p>掛け方は内のしも外のしも<span class="nwp">承ります。</span><span class="nwp">内のしは</span>箱に直接<span class="nwp"><span class="nw">のし紙</span>を</span>掛け、<span class="nwp">その上から</span><span class="nwp">包装紙で</span><span class="nwp">包むので、</span>配送の<span class="nwp">途中で<span class="nw">のし紙</span>が</span><span class="nwp">汚れたり</span><span class="nwp">破れたりしに</span><span class="nwp">くくなります。</span>配送で<span class="nwp">お贈りになる場合は、</span><span class="nwp">内のしを</span><span class="nwp">おすすめしております。</span><span class="nwp">外のしは</span><span class="nwp">箱を</span><span class="nwp">包装紙で</span><span class="nwp">包んだ</span><span class="nwp">上から<span class="nw">のし紙</span></span>を<span class="nwp">掛けるので、</span><span class="nwp"><span class="nw">表書き</span>が</span><span class="nwp">外から</span><span class="nwp">見えます。</span><span class="nw">お手渡しの場合は、</span>外のしが<span class="nwp">一般的です。</span><span class="nw">お迷いの際は、</span><span class="nwp">ご注文<span class="nw">フォーム</span>で</span><span class="nw">「当店におまかせ」を</span>お選びください。</p>
-        <p>ご法要やお盆・お彼岸のお供え、<span class="nw">そのお返しには、</span><span class="nwp">弔事用の</span><span class="nwp">掛け紙を</span><span class="nwp">ご用意しております。</span><span class="nwp">水引は</span>黒白・黄白の<span class="nw">結び切り</span>で、表書きには「御供」「志」<span class="nw">「粗供養」などを</span><span class="nwp">お入れいたします。</span><span class="nwp">水引の</span><span class="nwp">色は</span><span class="nw">地域により</span><span class="nwp">異なる場合が</span><span class="nwp">ございますので、</span><span class="nwp">お電話での</span><span class="nwp">ご相談を</span>承っております。</p>
-        <p>「法要のお返しに<span class="nwp">選びました。</span><span class="nwp">掛け紙の</span>表書きをお店に<span class="nw">相談したところ、</span><span class="nwp">うちの</span>地域のしきたりまで教えていただきました」<cite><span class="nw">2025年3月</span>・50代のお客様</cite></p>
-      </div>
-      <div class="image-with-text__media-item ani-block">
-        <h3>箱の大きさ（縦×横×高さ）</h3>
-        <ul>
-          <li><b>季</b><span><span class="nw">6個入（18×12×6cm）</span></span></li>
-          <li><b>初霜</b><span><span class="nw">2棹入（26×12×6cm）</span>・<span class="nw">4棹入（26×26×6cm）</span></span></li>
-          <li><b>川霧</b><span><span class="nw">8個入（18×14×6cm）</span>・<span class="nw">16個入（27×18×6cm）</span></span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="about">
-  <div class="page-width">
-    <div class="title-wrapper ani-block"><h2 class="title">玉水のこだわり</h2><span class="sub-title">ABOUT</span></div>
-    <div class="grid grid--3-col-desktop">
-      <article class="grid__item ani-block">
-        <div class="img-wrapper"><img src="img/hands.jpg" alt="職人の手と練り切り" loading="lazy"><span class="num">茶の湯の町の菓子屋</span></div>
-        <p>江戸時代、<span class="nwp">松江藩七代藩主の</span><span class="nwp">松平治郷</span><span class="nw">（不昧公）が</span>広めた茶の湯は、いまも松江の<span class="nwp">町に</span><span class="nwp">受け継がれています。</span>玉水は<span class="nwp">明治三十</span>二年に白潟で店を開き、代々この町の茶席の<span class="nwp">上生菓子を</span><span class="nw">作ってまいりました。</span><span class="nw">その上生菓子を、</span><span class="nw">月替わりの</span><span class="nwp"><a href="#toki">詰合せ「季」</a>で</span><span class="nwp">お届けしています。</span></p>
-      </article>
-      <article class="grid__item ani-block">
-        <div class="img-wrapper"><img src="img/anko.jpg" alt="両手ですくった小豆" loading="lazy"><span class="num">毎朝五時に炊く餡</span></div>
-        <p>餡は毎朝5時から、北海道十勝産の小豆と、白餡に使う手亡豆を銅鍋で炊いて作っております。砂糖は菓子に合わせて使い分けております。羊羹の<span class="nw"><a href="#hatsushimo">「初霜」</a>には</span>粒の大きい白双糖（ざらめ糖）を、半生菓子の<span class="nw"><a href="#kawagiri">「川霧」</a>には</span>白双糖と、徳島や香川の和三盆糖を使っております。</p>
-      </article>
-      <article class="grid__item ani-block">
-        <div class="img-wrapper"><img src="img/tsumeawase.jpg" alt="黒塗りの盆にのせた上生菓子三つ（紫陽花・白い花・青葉にてんとう虫）" loading="lazy"><span class="num">お届けに合わせて作る</span></div>
-        <p>お稽古やご法要の<span class="nwp">菓子は</span><span class="nwp">当日の</span>朝に<span class="nwp">仕上げ、</span><span class="nwp">松江市内の</span>お稽古場や<span class="nwp">お寺まで</span><span class="nwp">お届けいたします。</span><span class="nwp">通販で</span><span class="nwp">お送りする</span><span class="nw">「季」は、</span><span class="nwp">お届けの</span>前日か<span class="nwp">前々日に</span><span class="nwp">お作りし、</span><span class="nw">その日のうちに</span><span class="nwp">発送いたします。</span><span class="nwp">市内への</span><span class="nw">お届けについては、</span><span class="nwp">個数や</span><span class="nwp">時間を</span><span class="nwp">お電話で</span>ご相談ください。</p>
-      </article>
-    </div>
-    <div class="history ani-block">
-      <h3>玉水のあゆみ</h3>
-      <ol>
-        <li><b>明治三十二年</b><span>初代が松江・白潟に店を開き、茶席の菓子を作り始める</span></li>
-        <li><b>昭和二十七年</b><span>砂糖の統制が解け、戦中から<span class="nwp">休んでいた</span><span class="nwp">店を</span>二代目が再開する</span></li>
-        <li><b>昭和四十八年</b><span>三代目が継ぎ、上生菓子を月替わりにする</span></li>
-        <li><b>平成二十年</b><span>四代目（当代）が継ぐ。遠方へ<span class="nwp">移られた</span><span class="nwp">お客様の</span><span class="nwp">「同じものを送ってほしい」という</span>お声を受け、通販を始める</span></li>
-        <li><b>平成二十九年</b><span>第二十七回全国菓子大博覧会<span class="nwp">（三重）にて</span><span class="nw">「初霜」の</span>本練りが名誉総裁賞<a class="link" href="#note">※</a>を受賞</span></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="section color-scheme-3" id="shipping">
-  <div class="page-width">
-    <div class="title-wrapper ani-block"><h2 class="title">送料と保存方法</h2><span class="sub-title">SHIPPING</span></div>
-    <div class="shipFee ani-block">
-      <table>
-        <caption>お届け先ごとの送料（税込）</caption>
-        <thead><tr><th scope="col">お届け先</th><th scope="col">常温便</th><th scope="col"><span class="nw">クール便</span><span class="nw">（冷蔵）</span></th></tr></thead>
-        <tbody>
-          <tr><th scope="row">中国・四国・近畿・九州</th><td><span class="nw">990円</span></td><td><span class="nw">1,320円</span></td></tr>
-          <tr><th scope="row">関東・信越・北陸・中部<br><small>（三重県を含む）</small></th><td><span class="nw">1,210円</span></td><td><span class="nw">1,540円</span></td></tr>
-          <tr><th scope="row">東北</th><td><span class="nw">1,430円</span></td><td><span class="nw">1,760円</span></td></tr>
-          <tr><th scope="row">北海道・沖縄</th><td><span class="nw">1,980円</span></td><td><span class="nw">2,310円</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul class="smaller ani-block">
-      <li>「初霜」「川霧」は<span class="nwp">お届け先<span class="nw">1件</span>につき、</span><span class="nwp">代金の</span><span class="nwp">合計が</span><span class="nwp">税込8,640円以上で</span><span class="nwp">送料が</span>無料に<span class="nwp">なります。</span><span class="nwp">この合計に</span><span class="nwp">「季」の</span>代金は含みません。</li>
-      <li>「季」は<span class="nw">クール</span>便でお送りし、<span class="nwp">「初霜」</span><span class="nw">「川霧」とは</span>別便になるため、<span class="nwp">送料も</span>別に<span class="nwp">かかります。</span><span class="nwp">送料無料の</span><span class="nwp">対象には</span>なりません。</li>
-      <li>代金引換手数料は一律<span class="nw">330円</span>です。</li>
-      <li>7〜9月は「初霜」「川霧」も<span class="nw">クール</span>便で<span class="nwp">お送りします。</span>送料は常温便と同じです。</li>
-      <li><span class="nw">ヤマト</span>運輸でお届けし、発送後に<span class="nwp"><span class="nw">お問い合わせ番号</span>を</span>ご案内いたします。</li>
-    </ul>
-    <div class="f_guide ani-block">
-      <div>
-        <h3>「季」の保存方法</h3>
-        <p>冷蔵庫での保存を<span class="nwp">お願いいたします。</span><span class="nwp">お召し上がりの</span><span class="nw">30分</span>ほど前に<span class="nwp">冷蔵庫から</span><span class="nwp">出していただくと、</span><span class="nwp">餡の</span><span class="nwp">やわらかさが戻ります。</span></p>
-      </div>
-      <div>
-        <h3>「初霜」と「川霧」の保存方法</h3>
-        <p>直射日光、高温多湿の場所を避け、<span class="nwp">常温での</span>保存を<span class="nwp">お願いいたします。</span><span class="nw">7〜9月に</span><span class="nwp"><span class="nw">クール</span>便で</span><span class="nwp">お届けした</span><span class="nwp">商品も、</span><span class="nwp">冷蔵庫に</span>入れると<span class="nw">固くなる場合が</span><span class="nwp">ございますので、</span><span class="nwp">そのまま</span><span class="nwp">常温で</span><span class="nwp">保存してください。</span><span class="nwp">開封後は</span><span class="nwp">お早めに</span><span class="nwp"><span class="nw">お召し上がり</span>ください。</span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="faq">
-  <div class="page-width">
-    <div class="title-wrapper ani-block"><h2 class="title">よくあるご質問</h2><span class="sub-title">FAQ</span></div>
-    <div class="sysContent">
-      <div class="txtBlock ani-block"><h3 class="pattern01">1．お届け日と<span class="nwp">時間帯を</span><span class="nwp">指定できますか？</span></h3><p>はい、お届け日と時間帯は、<span class="nwp"><a href="#order">ご注文フォーム</a>で</span><span class="nwp">ご指定いただけます。</span>お届け日は、<span class="nwp">ご注文日の</span><span class="nwp"><span class="nw">5日</span>後から</span><span class="nwp">お選びいただけます。</span>なお、<span class="nwp">「季」を</span><span class="nwp">関東・山梨・静岡・長野・九州</span><span class="nw">（福岡を除く）などへ</span><span class="nwp">お届けする場合は、</span><span class="nwp">14時以降の</span>時間帯を<span class="nwp">お選びください。</span><span class="nwp"><span class="nw">長野県のうち</span>長野市などへは、</span><span class="nwp">18時以降の</span><span class="nwp">時間帯を</span>お選びください。</p></div>
-      <div class="txtBlock ani-block"><h3 class="pattern01">2．上生菓子詰合せ「季」の<span class="nwp">中身を</span><span class="nw">変えることは</span>できますか？</h3><p>「季」はその月の上生菓子3種類を<span class="nwp"><span class="nw">2個</span>ずつ</span><span class="nwp">詰め合わせた</span>品のため、<span class="nwp">中身の</span><span class="nwp">ご変更は</span><span class="nwp">承っておりません。</span><span class="nw">召し上がれない</span><span class="nwp">食材が</span><span class="nwp">ございましたら、</span><span class="nwp">ご注文の</span><span class="nwp">前に</span><span class="nwp">お電話で</span><span class="nwp">ご相談ください。</span></p></div>
-      <div class="txtBlock ani-block"><h3 class="pattern01">3．領収書は発行できますか？</h3><p>領収書がご入用の場合は、<span class="nwp">ご注文<span class="nw">フォーム</span>の</span><span class="nwp">備考欄に</span>宛名と<span class="nw">但し書き</span>を<span class="nwp">ご記入ください。</span><span class="nwp">ご注文者様の</span><span class="nwp">ご住所へ</span><span class="nwp">お届けする場合は</span><span class="nwp">商品に</span><span class="nwp">同封し、</span>別のお届け先へ<span class="nw">お送りする場合は、</span><span class="nwp">ご注文者様宛に</span><span class="nwp">別途郵送いたします。</span><span class="nwp">領収書には</span><span class="nwp">適格請求書発行事業者登録番号を</span>記載いたします。</p></div>
-      <div class="txtBlock ani-block"><h3 class="pattern01">4．複数のお届け先に送れますか？</h3><p>はい、承っております。ご注文<span class="nw">フォーム</span>に<span class="nwp">入力できる</span>お届け先は<span class="nwp"><span class="nw">1回</span>につき<span class="nw">1件</span>ですので、</span><span class="nwp">お手数ですが</span>お届け先ごとにご注文ください。送料もお届け先ごとに<span class="nwp">かかります。</span><span class="nwp">お電話でも</span>ご相談いただけます。</p></div>
-      <div class="txtBlock ani-block"><h3 class="pattern01">5．手提げ袋は付けてもらえますか？</h3><p>箱の数だけ無料でお付けいたします。<span class="nwp">追加を</span><span class="nw">ご希望の場合は、</span><span class="nwp">ご注文<span class="nw">フォーム</span>の</span><span class="nwp">備考欄に</span>袋の枚数を<span class="nwp">ご記入ください。</span></p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section color-scheme-3" id="order">
-  <div class="page-width">
-    <div class="title-wrapper ani-block"><h2 class="title">ご注文</h2><span class="sub-title">ORDER</span></div>
-    <div class="grid grid--2-col-tablet">
-      <div class="side_navi ani-block">
-        <ol class="steps">
-          <li><b>一</b><span>詰合せと数量、ご希望のお届け日をお選びください。</span></li>
-          <li><b>二</b><span>ご注文者様・お届け先の情報をご入力ください。<span class="nw">のし紙・掛け紙</span>をご希望の方は、掛け方をお選びのうえ、ご用途と名入れもご記入ください。</span></li>
-          <li><b>三</b><span>お支払い方法をご指定ください。ご注文内容をご確認のうえ、ご注文を確定してください。</span></li>
-        </ol>
-        <div class="tel">
-          <p>お電話でのご注文・お問い合わせ</p>
-          <b><a href="tel:0852000000">0852-00-0000</a></b>
-          <p>受付<span class="nw">9:00〜18:00</span></p>
-          <p>水曜定休</p>
-        </div>
-      </div>
-      <form class="product-form ani-block" id="order-form">
-        <p class="instructions"><span class="noshi-required">必須</span>項目をご記入のうえ、<span class="nwp">確認画面へ</span>お進みください。</p>
-        <fieldset>
-          <legend>詰合せと数量<span class="noshi-required">必須</span></legend>
-          <div class="product-form__item product-form__quantity-selector"><label class="product-form__quantity-label" for="q-toki">上生菓子詰合せ「季」6個入　4,320円</label><input class="product-form__quantity-input" type="number" id="q-toki" name="quantity" value="0" min="0" max="9" pattern="[0-9]*" data-price="4320" data-cool="1"></div>
-          <div class="product-form__item product-form__quantity-selector"><label class="product-form__quantity-label" for="q-hatsushimo2">羊羹詰合せ「初霜」2棹入　2,916円</label><input class="product-form__quantity-input" type="number" id="q-hatsushimo2" name="quantity" value="0" min="0" max="9" pattern="[0-9]*" data-price="2916"></div>
-          <div class="product-form__item product-form__quantity-selector"><label class="product-form__quantity-label" for="q-hatsushimo4">羊羹詰合せ「初霜」4棹入　5,400円</label><input class="product-form__quantity-input" type="number" id="q-hatsushimo4" name="quantity" value="0" min="0" max="9" pattern="[0-9]*" data-price="5400"></div>
-          <div class="product-form__item product-form__quantity-selector"><label class="product-form__quantity-label" for="q-kawagiri8">半生菓子詰合せ「川霧」8個入　3,780円</label><input class="product-form__quantity-input" type="number" id="q-kawagiri8" name="quantity" value="0" min="0" max="9" pattern="[0-9]*" data-price="3780"></div>
-          <div class="product-form__item product-form__quantity-selector"><label class="product-form__quantity-label" for="q-kawagiri16">半生菓子詰合せ「川霧」16個入　7,020円</label><input class="product-form__quantity-input" type="number" id="q-kawagiri16" name="quantity" value="0" min="0" max="9" pattern="[0-9]*" data-price="7020"></div>
-        </fieldset>
-        <p class="instructions"><span class="nw">1種類</span>につき<span class="nw">10箱</span>以上の<span class="nwp">ご注文は、</span><span class="nwp">お電話にて承ります。</span></p>
-        <div class="grid grid--2-col">
-          <div class="cart-top-date"><label for="date">お届け日<span class="noshi-required">必須</span></label><input id="date" type="text" name="attributes[配送希望日]" value="" placeholder="日付をお選びください" readonly required></div>
-          <div class="cart-top-time"><p class="cart-attribute__field"><label for="o-time">時間帯<span class="light">任意</span></label><select id="o-time" name="attributes[配送時間帯]"><option value="指定なし">指定なし</option><option value="0812">午前中</option><option value="1416">14〜16時</option><option value="1618">16〜18時</option><option value="1820">18〜20時</option><option value="1921">19〜21時</option></select></p></div>
-        </div>
-        <p class="instructions">「季」を<span class="nwp">関東・山梨・静岡・長野・九州</span><span class="nw">（福岡を除く）などへ</span><span class="nwp">お届けする場合は、</span><span class="nwp">14時以降の</span>時間帯を<span class="nwp">お選びください。</span><span class="nwp"><span class="nw">長野県のうち</span>長野市などへは、</span><span class="nwp">18時以降の</span><span class="nwp">時間帯を</span>お選びください。</p>
-        <fieldset>
-          <legend>ご注文者様</legend>
-          <label for="o-name">お名前<span class="noshi-required">必須</span></label>
-          <input id="o-name" name="o-name" type="text" autocomplete="name" required>
-          <div class="grid grid--2-col">
-            <div><label for="o-tel">お電話番号<span class="noshi-required">必須</span></label><input id="o-tel" name="o-tel" type="tel" autocomplete="tel" required></div>
-            <div><label for="o-mail">メールアドレス<span class="noshi-required">必須</span></label><input id="o-mail" name="o-mail" type="email" autocomplete="email" required></div>
-          </div>
-          <div class="grid grid--2-col">
-            <div><label for="o-zip">郵便番号<span class="noshi-required">必須</span></label><input id="o-zip" name="o-zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="例）690-0000" required></div>
-            <div><label for="o-pref">都道府県<span class="noshi-required">必須</span></label><select id="o-pref" name="o-pref" autocomplete="address-level1" required><option value="">お選びください</option><option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option><option>秋田県</option><option>山形県</option><option>福島県</option><option>茨城県</option><option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option><option>東京都</option><option>神奈川県</option><option>新潟県</option><option>富山県</option><option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option><option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option><option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option><option>奈良県</option><option>和歌山県</option><option>鳥取県</option><option>島根県</option><option>岡山県</option><option>広島県</option><option>山口県</option><option>徳島県</option><option>香川県</option><option>愛媛県</option><option>高知県</option><option>福岡県</option><option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option><option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option></select></div>
-          </div>
-          <label for="o-addr">市区町村・番地・建物名<span class="noshi-required">必須</span></label>
-          <input id="o-addr" name="o-addr" type="text" autocomplete="address-line1" required>
-        </fieldset>
-        <fieldset>
-          <legend>お届け先</legend>
-          <div class="product-form__input">
-            <label><input type="radio" name="o-dest" value="self" checked>ご注文者様と同じ</label>
-            <label><input type="radio" name="o-dest" value="other">別の住所</label>
-          </div>
-          <div id="o-other" hidden>
-            <label for="o-name2">お届け先のお名前<span class="noshi-required">必須</span></label>
-            <input id="o-name2" name="o-name2" type="text">
-            <div class="grid grid--2-col">
-              <div><label for="o-tel2">お電話番号<span class="noshi-required">必須</span></label><input id="o-tel2" name="o-tel2" type="tel"></div>
-              <div><label for="o-zip2">郵便番号<span class="noshi-required">必須</span></label><input id="o-zip2" name="o-zip2" type="text" inputmode="numeric"></div>
-            </div>
-            <label for="o-pref2">都道府県<span class="noshi-required">必須</span></label><select id="o-pref2" name="o-pref2" autocomplete="address-level1"><option value="">お選びください</option><option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option><option>秋田県</option><option>山形県</option><option>福島県</option><option>茨城県</option><option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option><option>東京都</option><option>神奈川県</option><option>新潟県</option><option>富山県</option><option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option><option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option><option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option><option>奈良県</option><option>和歌山県</option><option>鳥取県</option><option>島根県</option><option>岡山県</option><option>広島県</option><option>山口県</option><option>徳島県</option><option>香川県</option><option>愛媛県</option><option>高知県</option><option>福岡県</option><option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option><option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option></select>
-            <label for="o-addr2">市区町村・番地・建物名<span class="noshi-required">必須</span></label>
-            <input id="o-addr2" name="o-addr2" type="text">
-          </div>
-        </fieldset>
-        <div class="line-item-property__field noshi-area">
-          <label class="noshi-title" for="noshi-select">のし紙・掛け紙の掛け方</label>
-          <select id="noshi-select" name="properties[のし紙・掛け紙の掛け方]">
-            <option value="" selected>掛けない</option>
-            <option value="おまかせ">当店におまかせ</option>
-            <option value="内のし">内のし</option>
-            <option value="外のし">外のし</option>
-          </select>
-        </div>
-        <div class="noshi-details">
-          <div class="line-item-property__field noshi-area">
-            <label class="noshi-title" for="noshi-type">のし紙・掛け紙のご用途<span class="noshi-required">必須</span></label>
-            <input id="noshi-type" type="text" name="properties[のし紙・掛け紙のご用途]" placeholder="例）お中元、内祝い、法要">
-          </div>
-        </div>
-        <div class="noshi-area noshi-name-area">
-          <p class="line-item-property__field">
-            <label class="noshi-title" for="noshi-name">のし紙・掛け紙の名入れ<span class="light">任意</span></label>
-            <input id="noshi-name" type="text" name="properties[のし紙・掛け紙の名入れ]" placeholder="例）山田 太郎、山田家">
-          </p>
-          <p class="instructions">連名は「・」で区切ってご記入ください。</p>
-        </div>
-        <fieldset>
-          <legend>お支払い方法</legend>
-          <div class="product-form__input">
-            <label><input type="radio" name="o-pay" value="クレジットカード" checked>クレジットカード</label>
-            <label><input type="radio" name="o-pay" value="銀行振込">銀行振込</label>
-            <label><input type="radio" name="o-pay" value="代金引換">代金引換（手数料330円）</label>
-          </div>
-        </fieldset>
-        <label for="o-note">備考（ご質問・領収書の宛名など）<span class="light">任意</span></label>
-        <textarea id="o-note" name="o-note"></textarea>
-        <button class="button" type="submit">ご注文内容の確認へ</button>
-        <p class="instructions">お預かりした個人情報は、ご注文の確認、商品の発送、<span class="nwp">お届けに関する</span><span class="nw">ご連絡にのみ</span><span class="nwp">利用いたします。</span><span class="nwp">詳しくは</span><span class="nwp"><a class="nw" href="#privacy">個人情報の取り扱い</a>を</span><span class="nwp">ご覧ください。</span><span class="nw">このフォームは</span><span class="nwp">見本のため、</span><span class="nwp">送信しても</span>ご注文は届きません。</p>
-      </form>
-      <div class="drawer__inner" id="order-confirm" hidden></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="shop">
-  <div class="page-width">
-    <div class="title-wrapper ani-block"><h2 class="title">店舗のご案内</h2><span class="sub-title">SHOP</span></div>
-    <div class="shop">
-      <img src="img/shop.jpg" alt="生成りの暖簾を掛けた格子戸の店構え" loading="lazy" class="ani-block">
-      <div class="ani-block">
-      <dl>
-        <div><dt>店名</dt><dd>御菓子司 玉水</dd></div>
-        <div><dt>所在地</dt><dd>島根県松江市白潟本町0-0（<span class="nw">架空の住所です</span>）</dd></div>
-        <div><dt>営業時間</dt><dd><span class="nw">9:00〜18:00</span></dd></div>
-        <div><dt>定休日</dt><dd>水曜（<span class="nw">1月1日</span>・<span class="nw">2日</span>は休業）</dd></div>
-        <div><dt>電話</dt><dd><span class="nw">0852-00-0000</span></dd></div>
-        <div><dt>交通</dt><dd>松江駅から徒歩<span class="nw">12分</span>。店舗前に<span class="nwp"><span class="nw">2台</span>分の</span><span class="nwp">駐車場が</span>ございます。</dd></div>
-        <div><dt>店頭販売</dt><dd>上生菓子と、店頭限定の琥珀糖<span class="nwp">「初雁」を</span><span class="nwp">ご用意しております。</span>お取り置きを<span class="nw">ご希望の場合は、</span><span class="nwp"><span class="nw">お受け取り</span>の</span><span class="nwp"><span class="nw">3日</span>前までに</span><span class="nwp">お電話で</span><span class="nwp">お申しつけください。</span></dd></div>
-      </dl>
-      <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E6%B1%9F%E5%B8%82%E7%99%BD%E6%BD%9F%E6%9C%AC%E7%94%BA" target="_blank" rel="noopener">地図を見る</a>
-      </div>
-    </div>
-  </div>
-</section>
+  <ul class="annai">
+    <li><a href="koyomi/index.html"><span class="mei">今月の菓子</span><span class="soe">十二か月の上生菓子</span></a></li>
+    <li><a href="okashi/index.html"><span class="mei">お菓子</span><span class="soe">季、初霜、川霧</span></a></li>
+    <li><a href="about/index.html"><span class="mei">玉水について</span><span class="soe">明治三十二年、白潟にて</span></a></li>
+    <li><a href="shop/index.html"><span class="mei">店舗案内</span><span class="soe">松江市白潟本町</span></a></li>
+    <li><a href="guide/index.html"><span class="mei">ご注文</span><span class="soe">お届けと贈り物</span></a></li>
+  </ul>
 </main>
 
-<footer class="footer">
-  <div class="footer__blocks-wrapper">
-    <ul>
-      <li><a href="#news">お知らせ</a></li>
-      <li><a href="#season">季節の和菓子</a></li>
-      <li><a href="#products">お品書き</a></li>
-      <li><a href="#gift">贈り物とのし</a></li>
-      <li><a href="#about">玉水のこだわり</a></li>
-    </ul>
-    <ul>
-      <li><a href="#shipping">送料と保存方法</a></li>
-      <li><a href="#faq">よくあるご質問</a></li>
-      <li><a href="#order">ご注文</a></li>
-      <li><a href="#shop">店舗のご案内</a></li>
-    </ul>
-    <div class="tel">
-      <p>お電話でのご注文</p>
-      <b><a href="tel:0852000000">0852-00-0000</a></b>
-      <p>受付<span class="nw">9:00〜18:00</span></p>
-      <p>水曜定休</p>
+<footer class="site-footer">
+  <div class="waku">
+    <div class="foot-yago">
+      <p class="yago">
+        <a href="index.html" aria-label="御菓子司 玉水">
+          <svg viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><use href="#mon"/></svg>
+          <span class="kata">御菓子司</span>
+          <span class="na">玉水</span>
+        </a>
+      </p>
+      <p class="soe">松江・明治三十二年創業</p>
+    </div>
+
+    <div class="foot-ue">
+      <ul class="foot-mise">
+        <li>島根県松江市白潟本町0-0</li>
+        <li><span>電話</span>0852-00-0000</li>
+        <li><span>営業時間</span>9:00〜18:00</li>
+        <li><span>定休日</span>水曜（1月1日・2日は休業）</li>
+      </ul>
+      <nav id="footer-nav" class="foot-nav" aria-label="サイト内のページ">
+        <ul>
+          <li><a href="koyomi/index.html">今月の菓子</a></li>
+          <li><a href="okashi/index.html">お菓子の一覧</a></li>
+          <li><a href="okashi/toki/index.html">季</a></li>
+          <li><a href="okashi/hatsushimo/index.html">初霜</a></li>
+          <li><a href="okashi/kawagiri/index.html">川霧</a></li>
+        </ul>
+        <ul>
+          <li><a href="about/index.html">玉水について</a></li>
+          <li><a href="shop/index.html">店舗案内</a></li>
+          <li><a href="news/index.html">お知らせ</a></li>
+        </ul>
+        <ul>
+          <li><a href="guide/index.html">ご注文とお届け</a></li>
+          <li><a href="gift/index.html">贈り物とのし</a></li>
+          <li><a href="faq/index.html">よくあるご質問</a></li>
+          <li><a href="order/index.html">ご注文フォーム</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="foot-shita">
+      <p id="note" class="note soe">御菓子司 玉水は架空の店で、このサイトはホームページ制作の見本です。所在地・電話番号・メールアドレス・会社と人の名前・営業許可の番号・沿革・お知らせは、いずれも架空のものを載せています。全国菓子大博覧会は実在の催しですが、※印の受賞は架空の設定です。掲載している画像は見本用に制作したもので、実在の商品ではありません。ご注文フォームに入力した内容は送信されません。サイトの制作は常夜燈です。</p>
+      <div class="foot-gyo">
+        <ul>
+          <li><a href="law/index.html">特定商取引法に基づく表記</a></li>
+          <li><a href="law/index.html#privacy">個人情報の取り扱い</a></li>
+        </ul>
+        <a class="sentou" href="#top">ページの先頭へ</a>
+      </div>
+      <p class="chosaku">© TAMAMIZU All Rights Reserved.</p>
     </div>
   </div>
-  <p class="logo-footer"><small>松江・明治三十二年創業</small>御菓子司 玉水</p>
-  <details class="legal" id="law" open>
-    <summary>特定商取引法に基づく表記</summary>
-    <dl>
-      <div><dt>販売業者</dt><dd>有限会社玉水（屋号：御菓子司 玉水・<span class="nw">架空の会社です</span>）</dd></div>
-      <div><dt>運営責任者</dt><dd>代表取締役 玉水 慎一</dd></div>
-      <div><dt>所在地</dt><dd>島根県松江市白潟本町0-0（<span class="nw">架空の住所です</span>）</dd></div>
-      <div><dt>電話・<span class="nw">メール</span></dt><dd><span class="nw">0852-00-0000</span>（<span class="nw">9:00〜18:00</span>・水曜定休）／order@example.jp</dd></div>
-      <div><dt>販売価格</dt><dd>季　<span class="nw">6個</span>入4,320円、初霜　<span class="nw">2棹</span>入2,916円・<span class="nw">4棹</span>入<span class="nw">5,400円</span>、川霧　<span class="nw">8個</span>入<span class="nw">3,780円</span>・<span class="nw">16個</span>入<span class="nw">7,020円</span>（いずれも税込）</dd></div>
-      <div><dt>商品代金以外の費用</dt><dd>送料（<a href="#shipping">「送料と保存方法」の表</a>のとおり）、<span class="nwp">代金引換手数<span class="nw">料330円、</span></span>銀行振込の振込手数料</dd></div>
-      <div><dt>販売数量の制限</dt><dd>ご注文<span class="nw">フォーム</span>では<span class="nwp"><span class="nw">1種類</span>につき<span class="nw">9箱</span>まで</span><span class="nwp">お選びいただけます。</span><span class="nwp"><span class="nw">10箱</span>以上の</span><span class="nwp">ご注文は、</span><span class="nwp">お電話にて承ります。</span></dd></div>
-      <div><dt>お申し込みの有効期限</dt><dd>銀行振込の場合、ご注文から<span class="nw">3日</span>以内に<span class="nwp">ご入金が</span><span class="nw">ないときは、</span><span class="nwp">ご注文を</span><span class="nwp"><span class="nw">キャンセル</span>させていただきます。</span></dd></div>
-      <div><dt>お支払いの時期と方法</dt><dd><span class="nw">クレジットカード</span>はご注文時、銀行振込は<span class="nwp">ご注文から</span><span class="nw">3日</span>以内、代金引換はお受け取り時</dd></div>
-      <div><dt>お届けの時期</dt><dd>お届け日はいずれの商品もご注文日の<span class="nwp"><span class="nw">5日</span>後から</span><span class="nwp">ご指定いただけます。</span>「季」は<span class="nwp">お届けの</span><span class="nwp">前日</span><span class="nwp">（東北・新潟・北海道・沖縄は</span>前々日）に<span class="nwp">お作りし、</span><span class="nw">その日のうちに</span><span class="nwp">発送いたします。</span>「<span class="nw">初霜</span>」<span class="nwp">「<span class="nw">川霧</span>」は</span><span class="nwp">ご指定の</span><span class="nwp">お届け日に</span>合わせて<span class="nwp">発送いたします。</span><span class="nwp">発送の</span><span class="nwp">前に、</span><span class="nw">クレジットカードの場合は</span>決済を、<span class="nw">銀行振込の場合は</span><span class="nwp">ご入金を、</span><span class="nw">代金引換の場合は</span><span class="nwp">ご注文の</span>内容を<span class="nwp">確認いたします。</span><span class="nwp">銀行振込で</span>ご入金の確認が<span class="nwp">遅れた場合は、</span><span class="nwp">ご指定の</span><span class="nwp">日に</span><span class="nw">お届けできないことが</span>ございます。</dd></div>
-      <div><dt>ご注文のキャンセル</dt><dd>「季」はお届け日の<span class="nw">2日</span>前<span class="nwp">（東北・新潟・北海道・沖縄は</span><span class="nwp"><span class="nw">3日</span>前）まで、</span><span class="nwp">「初霜」</span><span class="nwp">「川霧」は</span>発送の<span class="nwp">前日まで、</span>お電話で承ります。</dd></div>
-      <div><dt>返品について</dt><dd>食品のため、お客様のご都合による<span class="nwp">返品は</span><span class="nwp">お受けできません。</span>万一、<span class="nwp">傷み・破損が</span><span class="nw">あった場合は、</span>お届けから<span class="nw">2日</span>以内に<span class="nwp">ご連絡ください。</span>代わりの商品を<span class="nwp">お送りし、</span><span class="nwp">送料は</span>当店が<span class="nwp">負担いたします。</span></dd></div>
-    </dl>
-  </details>
-  <details class="legal" id="privacy">
-    <summary>個人情報の取り扱い</summary>
-    <dl>
-      <div><dt>利用の目的</dt><dd>ご注文の確認、商品の発送、<span class="nwp">お届けに関する</span>ご連絡に<span class="nwp">利用いたします。</span><span class="nwp">上記以外の</span><span class="nwp">目的には</span>利用いたしません。</dd></div>
-      <div><dt>第三者への提供</dt><dd>お届け先のお名前・ご住所・お電話番号を、<span class="nw">配送のために</span>配送業者へ提供いたします。<span class="nw">法令に基づく場合を</span>除き、<span class="nwp">ご本人の</span><span class="nwp">同意なく</span>第三者へ<span class="nw">提供することは</span>ございません。</dd></div>
-      <div><dt>管理</dt><dd>お預かりした個人情報は、<span class="nwp">管理責任者を</span><span class="nwp">定め、</span>適切に管理しております。</dd></div>
-      <div><dt>開示・訂正・削除</dt><dd>ご本人からのご依頼はお電話（<span class="nw">0852-00-0000</span>・<span class="nw">9:00〜18:00</span>・水曜定休）で承ります。</dd></div>
-    </dl>
-  </details>
-  <p class="caption">食品衛生法に基づく<span class="nwp">営業許可 菓子製造業</span>（<span class="nw">松江保健所</span> <span class="nw">第00-000号・架空</span>）</p>
-  <p class="caption" id="note">御菓子司 玉水は架空の店で、<span class="nwp">この<span class="nw">ページ</span>は</span><span class="nw">通販ページ制作の</span><span class="nw">見本です。</span>電話番号・<span class="nw">メールアドレス</span>・お客様の<span class="nw">声も</span><span class="nw">架空です。</span><span class="nw">全国菓子大博覧会</span>は実在の<span class="nw">催しですが、</span><span class="nw">※印の</span><span class="nw">受賞は</span><span class="nw">架空の</span><span class="nw">設定です。</span>写真は<span class="nw">素材サイトと</span><span class="nw">ウィキメディア・コモンズ</span>の<span class="nw">もので、</span><span class="nw">写っている</span><span class="nwp">菓子は</span><span class="nw">玉水の</span><span class="nw">商品ではありません。</span><span class="nwp">詳しくは</span><span class="nwp"><a href="img/credits.html">出典の一覧</a>を</span><span class="nw">ご覧ください。</span><span class="nw">ページの</span>制作は常夜燈です。<br>次の写真は作者名と<span class="nw">ライセンス</span>を表示する条件で<span class="nw">使っています。</span>職人の手と<span class="nwp">練り切り＝Mcyjerry氏</span>「<a href="https://commons.wikimedia.org/wiki/File:Sankakubou_Wagashi.jpg">Sankakubou Wagashi</a>」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>・<span class="nw">切り出し</span>）、<span class="nw">月見＝7'o'7氏</span>「<a href="https://commons.wikimedia.org/wiki/File:Jyouyo_manjyu.jpg">Jyouyo manjyu</a>」（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a>・<span class="nw">切り出し／</span>切り出した画像も同じ<span class="nwp">条件で</span><span class="nw">公開）、</span><span class="nw">季＝Rachelle Haun氏</span>「<a href="https://commons.wikimedia.org/wiki/File:Japan-35_(49164328596).jpg">Japan-35</a>」（<a href="https://creativecommons.org/licenses/by/2.0/deed.ja">CC BY 2.0</a>・<span class="nw">切り出し</span>）、<span class="nw">蝶結びののし紙</span>＝James Gochenouer氏「<a href="https://commons.wikimedia.org/wiki/File:%E3%82%AE%E3%83%95%E3%83%88_(17950768822).jpg">ギフト</a>」（<a href="https://creativecommons.org/licenses/by/2.0/deed.ja">CC BY 2.0</a>・<span class="nw">縮小のみ</span>）</p>
-  <p class="footer__copyright">© TAMAMIZU All Rights Reserved.</p>
 </footer>
 
-<div class="sp-show"><a href="#order">ご注文</a><a href="tel:0852000000">お電話でのご注文</a></div>
-
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/jquery-ui-dist@1.13.2/jquery-ui.min.js" integrity="sha384-4D3G3GikQs6hLlLZGdz5wLFzuqE9v4yVGAcOH86y23JqBDPzj9viv0EqyfIa6YUL" crossorigin="anonymous"></script>
-<script>
-// 読み込み先から jQuery が届かない時に、現れる部品が透明のまま残らないようにする
-if(!window.jQuery)document.querySelectorAll('.ani-block').forEach(function(e){e.classList.add('fade-in')});
-window.jQuery&&jQuery(function($){
-  // メニューを先に閉じる。開いたまま着地を測ると、閉じた分だけ行き過ぎる
-  $('.hamburger').click(function() {
-    const open = $('.bottom-ul').toggleClass('active').hasClass('active');
-    $(this).attr('aria-expanded', open).text(open ? '閉じる' : 'MENU');
-  });
-  $('.list-menu__item').click(function() {
-    $('.bottom-ul').removeClass('active');
-    $('.hamburger').attr('aria-expanded', 'false').text('MENU');
-  });
-
-  // 現れる前の部品は 16px 下にずらしてあり、見えている位置で測るとその分ヘッダーの裏へ隠れるので、組まれた位置で測る
-  function smoothScrollTo(targetSelector) {
-    let target = $(targetSelector.length ? targetSelector : '[name=' + targetSelector.slice(1) + ']');
-    if (target.length) {
-      let top = -$('.header').outerHeight() - (parseFloat(target.css('scroll-margin-top')) || 0);
-      for (let e = target[0]; e; e = e.offsetParent) top += e.offsetTop;
-      const speed = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1000;
-      $('html, body').animate({
-        scrollTop: top
-      }, speed);
-    }
-  }
-  $('a[href*="#"]:not([href="#"])').click(function() {
-    if (location.pathname.replace(/^\//, '') === this.pathname.replace(/^\//, '') && location.hostname === this.hostname) {
-      smoothScrollTo(this.hash);
-      return false;
-    }
-  });
-
-  // 最初の画面に入っている部品も、送る前に出す
-  $(window).scroll(function(){
-    const wHeight=$(window).height(),wScroll=$(window).scrollTop();
-    $('.ani-block').each(function(){
-      const bPosition=$(this).offset().top;
-      wScroll>bPosition-wHeight+200&&$(this).addClass('fade-in');
-    });
-  }).trigger('scroll');
-});
-</script>
-<script>
-// 日付の欄は jQuery UI の datepicker で選ぶ
-function initDatepicker() {
-  if (window.jQuery && window.jQuery.datepicker) {
-    let $ = window.jQuery;
-    $("#date").datepicker({
-      dateFormat: 'yy/mm/dd',
-      minDate: 5
-    });
-
-    $.datepicker.setDefaults({
-      closeText: "閉じる",
-      prevText: "前",
-      nextText: "次",
-      currentText: "今日",
-      monthNames: [ "1月","2月","3月","4月","5月","6月",
-      "7月","8月","9月","10月","11月","12月" ],
-      monthNamesShort: [ "1月","2月","3月","4月","5月","6月",
-      "7月","8月","9月","10月","11月","12月" ],
-      dayNames: [ "日曜日","月曜日","火曜日","水曜日","木曜日","金曜日","土曜日" ],
-      dayNamesShort: [ "日","月","火","水","木","金","土" ],
-      dayNamesMin: [ "日","月","火","水","木","金","土"],
-      weekHeader: "週",
-      firstDay: 0,
-      isRTL: false,
-      showMonthAfterYear: true,
-      yearSuffix: "年"
-    });
-  } else {
-    // 読み込み先から jQuery UI が届かない時は、ブラウザの日付の欄に戻す
-    var date = document.getElementById('date'), d = new Date();
-    d.setDate(d.getDate() + 5);
-    date.type = 'date';
-    date.readOnly = false;
-    date.min = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-  }
-}
-initDatepicker();
-
-document.addEventListener('DOMContentLoaded', function () {
-  var productForms = document.querySelectorAll('.product-form');
-  if (!productForms.length) return;
-  function toggleNoshiFields(form) {
-    var noshiSelect = form.querySelector('#noshi-select'),
-      noshiType = form.querySelector('#noshi-type'),
-      noshiName = form.querySelector('#noshi-name'),
-      detailsArea = form.querySelector('.noshi-details'),
-      nameArea = form.querySelector('.noshi-name-area');
-    if (!noshiSelect || !detailsArea || !nameArea) return;
-    var hasNoshi = noshiSelect.value !== '';
-    detailsArea.style.display = hasNoshi ? 'block' : 'none';
-    nameArea.style.display = hasNoshi ? 'block' : 'none';
-    if (!hasNoshi) {
-      noshiType.value = '';
-      noshiName.value = '';
-    }
-    noshiType.disabled = noshiName.disabled = !hasNoshi;
-    noshiType.required = hasNoshi;
-  }
-  productForms.forEach(function (form) {
-    var noshiSelect = form.querySelector('#noshi-select');
-    if (!noshiSelect) return;
-    toggleNoshiFields(form);
-    noshiSelect.addEventListener('change', function () { toggleNoshiFields(form); });
-  });
-});
-
-(function(){
-  document.querySelectorAll('a[href="#privacy"]').forEach(function(a){
-    a.addEventListener('click',function(){document.getElementById('privacy').open=true});
-  });
-  var bar=document.querySelector('.sp-show');
-  if('IntersectionObserver' in window)new IntersectionObserver(function(e){
-    bar.classList.toggle('in-order',e[0].isIntersecting);
-  }).observe(document.getElementById('order'));
-  // 確定の前に、通信販売の最終確認で示す項目（分量・代金・支払の時期と方法・引渡しの時期・キャンセル）を並べる
-  var form=document.getElementById('order-form'),box=document.getElementById('order-confirm');
-  var FAR={'北海道':3,'沖縄県':3,'青森県':2,'岩手県':2,'宮城県':2,'秋田県':2,'山形県':2,'福島県':2};
-  var WEST=/^(滋賀|京都|大阪|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島)/;
-  var FEE={normal:[990,1210,1430,1980],cool:[1320,1540,1760,2310]};
-  var PAY={'クレジットカード':'ご注文の確定時にお支払い','銀行振込':'ご注文から3日以内にお振り込み、ご入金の確認後に発送','代金引換':'お受け取り時にお支払い'};
-  var yen=function(n){return n.toLocaleString('ja-JP')+'円'};
-  var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-  var nw=function(t){return t.split('・').map(function(x){return '<span class="nw">'+x+'</span>'}).join('・')};
-  var date=document.getElementById('date'),time=document.getElementById('o-time');
-  var noshi=document.getElementById('noshi-select'),noshiType=document.getElementById('noshi-type'),noshiName=document.getElementById('noshi-name');
-  form.querySelectorAll('[name="o-dest"]').forEach(function(r){
-    r.addEventListener('change',function(){
-      var other=form['o-dest'].value==='other';
-      document.getElementById('o-other').hidden=!other;
-      ['o-name2','o-tel2','o-zip2','o-pref2','o-addr2'].forEach(function(n){form[n].required=other});
-    });
-  });
-  // 数量はどれも0から始まるので、1つも選ばないまま確認の画面へ進ませない
-  var items=form.querySelectorAll('.product-form__quantity-input');
-  var pick=function(){
-    var n=0;items.forEach(function(s){n+=+s.value});
-    items[0].setCustomValidity(n?'':'詰合せの数量をお選びください。');
-  };
-  items.forEach(function(s){s.addEventListener('input',pick)});
-  pick();
-  // readonly の欄は required が効かないので、お届け日が空のまま送ろうとした時だけ外して検証に掛ける
-  form.querySelector('[type="submit"]').addEventListener('click',function(){
-    if(date.readOnly&&!date.value){date.readOnly=false;setTimeout(function(){date.readOnly=true});}
-  });
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var lines=[],cool=0,normal=0,names=[];
-    items.forEach(function(s){
-      var n=+s.value;if(!n)return;
-      var label=document.querySelector('label[for="'+s.id+'"]').textContent;
-      lines.push([label.replace(/　[\d,]+円$/,''),n]);
-      if(s.dataset.cool)cool+=s.dataset.price*n;
-      else{
-        normal+=s.dataset.price*n;
-        var mei=(label.match(/「.+?」/)||[''])[0];
-        if(names.indexOf(mei)<0)names.push(mei);
-      }
-    });
-    var sub=cool+normal;
-    var k=form['o-dest'].value==='other'?'2':'';
-    var pref=form['o-pref'+k].value,zone=pref in FAR?FAR[pref]:WEST.test(pref)?0:1;
-    // 季と常温の詰合せは別の梱包で送る。常温の送料無料は、常温の詰合せの代金だけで数える
-    var shipCool=cool?FEE.cool[zone]:0,shipNormal=normal&&normal<8640?FEE.normal[zone]:0;
-    // 7〜9月は常温の詰合せもクール便で送るが、送料は常温便と同じ
-    var summer=/^\d+[-\/]0[789][-\/]/.test(date.value);
-    var fee=[];
-    if(cool)fee.push((normal?'「季」':'')+yen(shipCool)+'（クール便）');
-    if(normal)fee.push((cool?names.join(''):'')+(shipNormal?yen(shipNormal):'無料')+(summer?'（クール便）':'（常温便）'));
-    var pay=form['o-pay'].value,cod=pay==='代金引換'?330:0;
-    var to=nw(esc(form['o-name'+k].value)+' 様')+'／'+nw('〒'+esc(form['o-zip'+k].value))+' '+esc(pref+form['o-addr'+k].value);
-    box.innerHTML='<h3>ご注文内容の確認</h3><dl>'+
-      '<dt>ご注文の商品</dt><dd>'+lines.map(function(l){return esc(l[0])+' × '+l[1]}).join('<br>')+'</dd>'+
-      '<dt>商品代金</dt><dd>'+yen(sub)+'</dd>'+
-      '<dt>送料</dt><dd>'+fee.join('<br>')+'</dd>'+
-      (cod?'<dt>代金引換手数料</dt><dd>330円</dd>':'')+
-      '<dt>お支払いの合計</dt><dd class="totals__total-value">'+yen(sub+shipCool+shipNormal+cod)+'（税込）</dd>'+
-      '<dt>お支払い方法</dt><dd>'+pay+'（'+PAY[pay]+'）</dd>'+
-      '<dt>お届け日</dt><dd>'+date.value.replace(/^(\d+)[-\/]0?(\d+)[-\/]0?(\d+)$/,'$1年$2月$3日')+'　'+esc(time.options[time.selectedIndex].text)+'</dd>'+
-      '<dt>お届け先</dt><dd>'+to+'</dd>'+
-      '<dt>のし紙・掛け紙</dt><dd>'+(noshi.value
-        ?'ご用途：'+nw(esc(noshiType.value))+'／名入れ：'+(noshiName.value?nw(esc(noshiName.value)):'なし')+'／掛け方：'+nw(noshi.value)
-        :'なし')+'</dd>'+
-      '<dt>キャンセル</dt><dd>「季」はお届け日の<span class="nw">2日前</span>（東北・新潟・北海道・沖縄は<span class="nw">3日前</span>）まで、「初霜」<span class="nw">「川霧」は</span>発送の前日まで、お電話で承ります。食品のため、お客様のご都合による返品はお受けできません。傷み・破損があった場合は、代わりの商品をお送りいたします。</dd>'+
-      '</dl><div class="cart__ctas"><button class="button drawer__close" type="button" data-back>入力に戻る</button><button class="button" type="button" data-done>ご注文を確定する</button></div>';
-    form.hidden=true;box.hidden=false;box.scrollIntoView({block:'start'});
-  });
-  box.addEventListener('click',function(e){
-    if(e.target.matches('[data-back]')){box.hidden=true;form.hidden=false;form.scrollIntoView({block:'start'})}
-    if(e.target.matches('[data-done]'))box.innerHTML='<p>（見本のため送信されていません）実際のページでは、ご注文の<span class="nw">確認メールを</span>お送りいたします。</p>';
-  });
-})();
-window.addEventListener('load',function(){
-  /* 印刷は、画面に出していない写真の読み込みを待たない。表示を終えたあとで残りも読み込んでおく */
-  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading='eager';});
-});
-</script>
 </body>
 </html>
