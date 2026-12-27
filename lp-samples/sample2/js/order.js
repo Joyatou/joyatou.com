@@ -18,6 +18,13 @@
   const SAITAN_NISSU = 5;
   const SHOGATSU_YASUMI = /-01-0[1-3]$/;
 
+  // 「季」は作った日に送るので、発送を休む水曜と正月は、届くまでの日数の分だけお届け日に響く。
+  const TOKI_YOKUJITSU = { yasumi: SHOGATSU_YASUMI, youbi: 4, naze: "" };
+  const TOKI_YOKUYOKUJITSU = { yasumi: /-01-0[1-4]$/, youbi: 5, naze: "-tooi" };
+  const YOKUYOKUJITSU_KEN = "青森県 岩手県 宮城県 秋田県 山形県 福島県 新潟県 北海道 沖縄県".split(" ");
+  const GOZEN_FUKA_KEN =
+    "茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 山梨県 静岡県 長野県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県".split(" ");
+
   const byId = (id) => document.getElementById(id);
   const form = byId("chumon");
   const annai = byId("nyuryoku-annai");
@@ -25,8 +32,11 @@
   const kakutei = byId("kakutei");
   const matome = byId("matome").firstElementChild;
   const suuryo = [...form.querySelectorAll(".suuryo select")];
-  const fields = [...form.querySelectorAll("[required]")];
+  const fields = [...form.querySelectorAll("[required], #jikan")];
   const chosen = (name) => form.elements[name].value;
+  const sakiRan = () => (chosen("todoke") === "betsu" ? "todoke-" : "");
+  const sakiKen = () => byId(`${sakiRan()}ken`).value;
+  const hasToki = () => suuryo.some(({ dataset, value }) => dataset.bin === "cool" && Number(value));
 
   // 全角の数字、長音記号、空白やかっこの区切り、〒の付いた番号も、打ち直しを求めずに受け取る。
   const hankaku = (value) =>
@@ -52,12 +62,32 @@
     hi: (value) => value >= saitanBi(),
   };
 
+  const youbi = (value) => {
+    const [year, month, day] = value.split("-").map(Number);
+    return new Date(year, month - 1, day).getDay();
+  };
+
+  const hiAyamari = (value) => {
+    const ken = sakiKen();
+    // 都道府県が決まるまでは、木曜と金曜のどちらが届けられない日か分からない。
+    if (hasToki() && ken) {
+      const { yasumi, youbi: fuka, naze } = YOKUYOKUJITSU_KEN.includes(ken) ? TOKI_YOKUYOKUJITSU : TOKI_YOKUJITSU;
+      if (yasumi.test(value)) return `yasumi${naze}`;
+      if (youbi(value) === fuka) return `suiyo${naze}`;
+    }
+    return SHOGATSU_YASUMI.test(value) ? "yasumi" : "";
+  };
+
+  const jikanAyamari = (value) =>
+    value === "午前中" && hasToki() && GOZEN_FUKA_KEN.includes(sakiKen()) ? "gozen" : "";
+
   const ayamari = (field) => {
     const value = field.value.trim();
     if (!value) return "kara";
     const kata = KATA[field.dataset.kata];
     if (kata && !kata(value)) return "katachi";
-    return field.id === "hi" && SHOGATSU_YASUMI.test(value) ? "yasumi" : "";
+    if (field.id === "hi") return hiAyamari(value);
+    return field.id === "jikan" ? jikanAyamari(value) : "";
   };
 
   const showAyamari = (controls, naze) => {
@@ -87,13 +117,19 @@
 
   const hizuke = (value) => {
     const [year, month, day] = value.split("-").map(Number);
-    const youbi = "日月火水木金土"[new Date(year, month - 1, day).getDay()];
-    return `${year}年${month}月${day}日（${youbi}）`;
+    return `${year}年${month}月${day}日（${"日月火水木金土"[youbi(value)]}）`;
   };
 
   const putGyo = (cell, shown, text) => {
     cell.closest("tr").hidden = !shown;
     cell.textContent = shown ? text : "";
+  };
+
+  const putHito = (gyo, ran) => {
+    byId(`${gyo}namae`).textContent = byId(`${ran}namae`).value.trim();
+    byId(`${gyo}yubin`).textContent = sujiDake(byId(`${ran}yubin`).value).replace(/^(\d{3})/, "$1-");
+    byId(`${gyo}jusho`).textContent = byId(`${ran}ken`).value + byId(`${ran}jusho`).value.trim();
+    byId(`${gyo}denwa`).textContent = hankaku(byId(`${ran}denwa`).value);
   };
 
   const fillKakunin = () => {
@@ -112,8 +148,7 @@
     const cool = shina.filter(({ bin }) => bin === "cool");
     const hoka = shina.filter(({ bin }) => bin === "jouon");
 
-    const saki = chosen("todoke") === "betsu" ? "todoke-" : "";
-    const ken = byId(`${saki}ken`).value;
+    const ken = sakiKen();
     const chiiki = OKURIRYO.find((row) => row.ken.split(" ").includes(ken));
     const hi = byId("hi").value;
     const natsu = ["07", "08", "09"].includes(hi.slice(5, 7));
@@ -152,10 +187,11 @@
     byId("k-hi").textContent = hizuke(hi);
     byId("k-jikan").textContent = byId("jikan").value;
 
-    byId("k-namae").textContent = byId(`${saki}namae`).value.trim();
-    byId("k-yubin").textContent = sujiDake(byId(`${saki}yubin`).value).replace(/^(\d{3})/, "$1-");
-    byId("k-jusho").textContent = ken + byId(`${saki}jusho`).value.trim();
-    byId("k-denwa").textContent = hankaku(byId(`${saki}denwa`).value);
+    byId("k-nagano").hidden = !(cool.length && ken === "長野県");
+
+    putHito("k-chumon-", "");
+    byId("k-chumon-mail").textContent = byId("mail").value.trim();
+    putHito("k-todoke-", sakiRan());
 
     const noshi = form.querySelector("[name=kakekata]:checked");
     const naire = byId("naire").value.trim();
@@ -165,6 +201,11 @@
     byId("k-naire").textContent = naire;
     byId("k-naire-nashi").hidden = naire !== "";
     byId("k-kakekata").textContent = noshi.labels[0].textContent;
+
+    const biko = byId("biko").value.trim();
+    byId("k-biko").textContent = biko;
+    byId("k-biko").hidden = biko === "";
+    byId("k-biko-nashi").hidden = biko !== "";
   };
 
   const showGamen = (gamen, atama) => {
@@ -183,14 +224,18 @@
 
   // 打ち終わる前にエラーを出さないよう、確かめ直すのは一度エラーを出した欄だけにする。
   // 欄を閉じると、その中のエラーも要らなくなる。
+  // お届け日と時間帯は、商品や都道府県を替えただけで選べなくなるので、一度確認へ進もうとしたあとは毎回確かめる。
+  let kakuninZumi = false;
+  const renDou = (field, target) => kakuninZumi && field !== target && ["hi", "jikan"].includes(field.id);
   form.addEventListener("input", ({ target }) => {
     if (target.type === "radio") syncRan();
     if (suuryo[0].matches("[aria-invalid]")) checkSuuryo();
-    fields.filter((field) => field.matches("[aria-invalid]")).forEach(check);
+    fields.filter((field) => field.matches("[aria-invalid]") || renDou(field, target)).forEach(check);
     matome.hidden = !form.querySelector("[aria-invalid]");
   });
 
   byId("kakunin-he").addEventListener("click", () => {
+    kakuninZumi = true;
     checkSuuryo();
     fields.forEach(check);
     const first = form.querySelector("[aria-invalid]");
@@ -213,6 +258,7 @@
 
   byId("kakutei-suru").addEventListener("click", () => {
     form.reset();
+    kakuninZumi = false;
     syncRan();
     showGamen(kakutei, kakutei.querySelector(".kakutei-atama"));
     window.scrollTo(0, 0);

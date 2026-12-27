@@ -1610,7 +1610,7 @@ legend + .bun > .erabi:first-child {
   margin: 0;
   appearance: none;
   border: 1px solid var(--waku);
-  border-radius: 0;
+  border-radius: 50%;
 }
 
 .erabi input:checked::before {
@@ -1618,6 +1618,7 @@ legend + .bun > .erabi:first-child {
   width: 10px;
   height: 10px;
   background: var(--sumi);
+  border-radius: 50%;
 }
 
 /* 詰合せと数量 */
@@ -1716,6 +1717,10 @@ legend + .bun > .erabi:first-child {
 
 .kugiri-gyo .kazu {
   margin-left: 1em;
+}
+
+#k-biko {
+  white-space: pre-wrap;
 }
 
 .kakunin-botan {

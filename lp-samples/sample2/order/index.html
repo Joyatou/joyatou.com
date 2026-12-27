@@ -7,9 +7,6 @@
 <meta name="format-detection" content="telephone=no">
 <title>ご注文フォーム｜御菓子司 玉水</title>
 <meta name="description" content="上生菓子詰合せ「季」、羊羹「初霜」、半生菓子「川霧」のご注文フォームです。">
-<meta name="design-option" content="B 暦">
-<meta name="page-kind" content="page">
-<meta name="priority-1" content="ご注文フォーム">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400&amp;display=swap">
@@ -134,15 +131,21 @@
           <div id="hi-ayamari" class="ayamari">
             <p data-naze="kara" hidden>お届け日をお選びください。</p>
             <p data-naze="katachi" hidden>お届け日はご注文日の5日後からお選びいただけます。</p>
-            <p data-naze="yasumi" hidden>1月1日〜3日のお届けは承っておりません。1月4日以降の日をお選びください。</p>
+            <p data-naze="yasumi" hidden><span class="kazu">1月1日〜3日</span>のお届けは承っておりません。<span class="kazu">1月4日</span>以降の日をお選びください。</p>
+            <p data-naze="yasumi-tooi" hidden>東北・新潟・北海道・沖縄への「季」は、新年のお届けが<span class="kazu">1月5日</span>からとなります。<span class="kazu">1月5日</span>以降の日をお選び<span class="kazu">ください。</span></p>
+            <p data-naze="suiyo" hidden>水曜は発送をお休みしておりますので、「季」は木曜にはお届けできません。ほかの日をお選び<span class="kazu">ください。</span></p>
+            <p data-naze="suiyo-tooi" hidden>水曜は発送をお休みしておりますので、東北・新潟・北海道・沖縄への「季」は、金曜にはお届けできません。ほかの日をお選び<span class="kazu">ください。</span></p>
           </div>
-          <p id="hi-chuki" class="soe">ご注文日の5日後からお選びいただけます。1月1日〜3日のお届けは承っておりません。</p>
+          <p id="hi-chuki" class="soe">ご注文日の5日後からお選びいただけます。<span class="kazu">1月1日〜3日</span>のお届けは承っておりません。「季」は、木曜（東北・新潟・北海道・沖縄は金曜）のお届けを承っておりません。</p>
         </div>
         <div class="shosetsu dan ran">
           <label for="jikan"><span class="rabe">時間帯</span><span class="shirushi-ji nini">任意</span></label>
           <div class="bun">
-            <select id="jikan" class="h-jikan" aria-describedby="jikan-chuki"><option>指定なし</option><option>午前中</option><option>14〜16時</option><option>16〜18時</option><option>18〜20時</option><option>19〜21時</option></select>
-            <p id="jikan-chuki" class="soe">「季」は、お届けの地域によりお選びいただける時間帯が異なります。関東・山梨・静岡・長野・九州（福岡を除く）などへは<span class="kazu">14時</span>以降、長野市など長野県の一部の地域へは<span class="kazu">18時</span>以降の時間帯をお選びください。詳しくはお電話にて<span class="kazu">お問い合わせください。</span></p>
+            <select id="jikan" class="h-jikan" aria-describedby="jikan-chuki jikan-ayamari"><option>指定なし</option><option>午前中</option><option>14〜16時</option><option>16〜18時</option><option>18〜20時</option><option>19〜21時</option></select>
+            <div id="jikan-ayamari" class="ayamari">
+              <p data-naze="gozen" hidden>関東・山梨・静岡・長野・九州（福岡を除く）への「季」は、午前中にはお届けできません。<span class="kazu">14時</span>以降の時間帯をお選び<span class="kazu">ください。</span></p>
+            </div>
+            <p id="jikan-chuki" class="soe">「季」は、お届けの地域によりお選びいただける時間帯が異なります。関東・山梨・静岡・長野・九州（福岡を除く）へは<span class="kazu">14時</span>以降の時間帯をお選びください。ただし、長野市など長野県の一部の地域へは<span class="kazu">18時</span>以降となります。詳しくはお電話にて<span class="kazu">お問い合わせください。</span></p>
           </div>
         </div>
       </div>
@@ -387,13 +390,15 @@
               <p data-shiharai="furikomi">銀行振込<span class="soe">ご注文から3日以内にお振り込み、ご入金の確認後に発送</span></p>
               <p data-shiharai="daibiki">代金引換<span class="soe">お受け取り時にお支払い</span></p>
             </td></tr>
-            <tr><th scope="row">お届け日と時間帯</th><td><span id="k-hi" class="kugiri"></span><span id="k-jikan" class="kazu"></span></td></tr>
-            <tr><th scope="row">お届け先</th><td class="uchikomi"><p id="k-namae"></p><p><span id="k-yubin" class="kugiri"></span><span id="k-jusho"></span></p><p id="k-denwa"></p></td></tr>
+            <tr><th scope="row">お届け日と時間帯</th><td><span id="k-hi" class="kugiri"></span><span id="k-jikan" class="kazu"></span><span id="k-nagano" class="soe">お届けの地域により18時以降となる場合は、お電話にてご連絡いたします。</span></td></tr>
+            <tr><th scope="row">ご注文者様</th><td class="uchikomi"><p id="k-chumon-namae"></p><p><span id="k-chumon-yubin" class="kugiri"></span><span id="k-chumon-jusho"></span></p><p id="k-chumon-denwa"></p><p id="k-chumon-mail"></p></td></tr>
+            <tr><th scope="row">お届け先</th><td class="uchikomi"><p id="k-todoke-namae"></p><p><span id="k-todoke-yubin" class="kugiri"></span><span id="k-todoke-jusho"></span></p><p id="k-todoke-denwa"></p></td></tr>
             <tr><th scope="row">のし紙・掛け紙</th><td><p id="k-noshi-nashi">なし</p><div id="k-noshi">
               <p>ご用途：<span id="k-yoto" class="uchikomi"></span></p>
               <p>名入れ：<span id="k-naire" class="uchikomi"></span><span id="k-naire-nashi">なし</span></p>
               <p>掛け方：<span id="k-kakekata"></span></p>
             </div></td></tr>
+            <tr><th scope="row">備考</th><td><p id="k-biko" class="uchikomi"></p><p id="k-biko-nashi">なし</p></td></tr>
             <tr><th scope="row">キャンセル</th><td>「季」はお届け日の2日前（東北・新潟・北海道・沖縄は3日前）まで、「初霜」「川霧」は発送の前日まで、お電話にて承ります。食品のため、お客様のご都合による返品はお受けできません。万一、商品に傷みや破損がございましたら、お届けから2日以内にご連絡ください。代わりの商品をお送りし、送料は当店が負担いたします。</td></tr>
           </tbody>
         </table>
@@ -457,7 +462,7 @@
     </div>
 
     <div class="foot-shita">
-      <p id="note" class="note soe">御菓子司 玉水は架空の店で、このサイトはホームページ制作の見本です。所在地・電話番号・メールアドレス・会社と人の名前・営業許可の番号・沿革・お知らせは、いずれも架空のものを載せています。全国菓子大博覧会は実在の催しですが、※印の受賞は架空の設定です。掲載している画像は見本用に制作したもので、実在の商品ではありません。ご注文フォームに入力した内容は送信されません。サイトの制作は常夜燈です。</p>
+      <p id="note" class="note soe">御菓子司 玉水は架空の店で、このサイトはホームページ制作の見本です。所在地・電話番号・メールアドレス・会社と人の名前・営業許可の番号・沿革・お知らせは、いずれも架空のものです。全国菓子大博覧会は実在の催しですが、※印の受賞は架空の設定です。掲載している画像は見本用に制作したもので、写っている商品は実在しません。ご注文フォームに入力した内容は送信されません。サイトの制作は常夜燈です。</p>
       <div class="foot-gyo">
         <ul>
           <li><a href="../law/index.html">特定商取引法に基づく表記</a></li>
