@@ -152,7 +152,7 @@ main { padding-top: var(--bar); }
   .lp { grid-template-rows: auto 1fr; row-gap: calc(56 * var(--u)); padding: 0 var(--edge) calc(136 * var(--u)); }
   .lp h2 { grid-area: 1 / 1 / 2 / 5; padding-top: calc(40 * var(--u)); }
   .inn { grid-area: 1 / 5 / 3 / 13; grid-template-columns: 1fr calc(340 * var(--u)); column-gap: calc(32 * var(--u)); margin: 0 calc(-1 * var(--edge)) 0 0; padding: calc(40 * var(--u)) var(--edge); }
-  .inn-pc { --y: 104; --w: 1440; --h: 688; margin: 0; }
+  .inn-pc { --w: 1440; --h: 688; margin: 0; }
   .inn-sp { grid-area: 2 / 2; width: 100%; margin: calc(-197 * var(--u)) 0 calc(-140 * var(--u)); }
   .inn .text { display: block; grid-area: 2 / 1; margin-top: calc(60 * var(--u)); }
   .inn .fiction + p { margin-top: calc(16 * var(--u)); }

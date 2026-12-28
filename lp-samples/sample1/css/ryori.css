@@ -1,0 +1,63 @@
+.r-shun h3 { margin-bottom: 2px; }
+
+/* ================ 幅768px以上 ================ */
+@media print, (min-width: 768px) {
+  .r-atama .hon { margin-top: 12px; }
+  .r-yu .r-zoe { margin-top: 16px; }
+  .r-asa { row-gap: 24px; margin-top: 96px; }
+  .r-asa .r-atama { grid-column: 1 / 6; }
+  .r-zen { grid-column: 1 / 6; aspect-ratio: 3 / 2; }
+  .r-gohan { grid-column: 6 / 9; }
+  .r-gohan .hon { margin-top: 16px; }
+  .r-ohitsu { aspect-ratio: 4 / 3; object-position: 50% 38%; }
+
+  .kondate { margin-top: 28px; }
+  .kondate .yokokei { --na-haba: 88px; margin-top: 8px; }
+  .kondate .yokokei > div { padding-block: 11px; }
+  .r-futatsu { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--aki); margin-top: 28px; }
+  .r-shun img { aspect-ratio: 1; margin-bottom: 16px; }
+
+  .r-jisui .chizu { margin-top: 20px; }
+}
+
+@media print, (min-width: 1200px) {
+  /* 囲炉裏は、左の文の下から膳の下端までを埋める */
+  .r-yu { grid-template-rows: auto 1fr auto; }
+  .r-yu .r-atama { grid-area: 1 / 1 / 2 / 4; }
+  .r-yu .r-zen { grid-area: 1 / 4 / 3 / 9; }
+  .r-yu .r-hi { grid-area: 2 / 1 / 3 / 4; height: 0; min-height: calc(100% - 24px); margin-top: 24px; }
+  .r-yu .r-zoe { grid-area: 3 / 4 / 4 / 9; }
+
+  /* 土鍋の取っ手とつゆの器まで入れる */
+  .r-yudofu img { aspect-ratio: 3 / 4; }
+}
+
+/* 膳の隣に3列分を残すと、文が11字ずつ折れる */
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+  .r-yu .r-atama { grid-area: 1 / 1 / 2 / 5; }
+  .r-yu .r-hi { grid-area: 1 / 5 / 2 / 9; aspect-ratio: 3 / 2; }
+  .r-yu .r-zen { grid-area: 2 / 1 / 3 / 9; margin-top: 24px; }
+  .r-yu .r-zoe { grid-column: 1 / -1; }
+  .r-asa :is(.r-atama, .r-zen, .r-gohan) { grid-column: 1 / -1; }
+  .r-gohan { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--aki); }
+  .r-gohan .hon { margin-top: 0; }
+  .r-shun > :is(.kondate, .r-futatsu) { grid-column: 1 / -1; }
+  .r-futatsu { margin-top: 48px; }
+}
+
+/* ================ 幅767px以下 ================ */
+@media screen and (max-width: 767px) {
+  .r-asa { margin-top: 72px; }
+  .r-atama .hon { margin-top: 8px; }
+  .r-shoku img { margin: 20px 0 12px; }
+  .r-zen { aspect-ratio: 3 / 2; }
+  .r-shoku .r-hi { aspect-ratio: 2; margin-bottom: 0; object-position: 50% 70%; }
+  .r-ohitsu { aspect-ratio: 16 / 9; object-position: 50% 38%; }
+
+  .kondate { margin-top: 16px; }
+  .kondate .yokokei { margin-top: 6px; }
+  .r-futatsu section { margin-top: 48px; }
+  .r-shun img { aspect-ratio: 1; margin-bottom: 14px; }
+
+  .r-jisui .chizu { margin: 16px 0 24px; }
+}

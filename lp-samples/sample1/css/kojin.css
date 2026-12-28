@@ -1,0 +1,17 @@
+.kojin h2 { font-size: 20px; }
+.kojin section + section { margin-top: 56px; }
+.kojin h2 + * { margin-top: 10px; }
+.kojin .madoguchi { margin-top: 16px; }
+.madoguchi p + p { margin-top: 0; }
+
+/* ================ 幅768px以上 ================ */
+@media print, (min-width: 768px) {
+  /* 読み上げでは最後に来る制定日を、見た目では1つ目の節の左に置く */
+  .seitei { grid-row: 1; }
+}
+
+/* ================ 幅767px以下 ================ */
+@media screen and (max-width: 767px) {
+  .kojin h2 { font-size: 18px; }
+  .seitei { margin-top: 40px; }
+}
