@@ -1,0 +1,127 @@
+/* 線の形が近い月は、色でしか分けられない。田の絵だけに使う4色 */
+.ta {
+  --ao: #b9cfa6;
+  --ho: #e3cf8d;
+  --tsuchi: #c2ae97;
+  --kari: #ddd3b4;
+  overflow: visible;
+  fill: none;
+  stroke: var(--sen);
+  stroke-linejoin: round;
+}
+/* 田は<use>で繰り返す。写しの中には祖先の選択子が届かないので、1つずつの名前に当てる */
+.men, .aze, .dote.yuki { fill: var(--kami); }
+.dote { fill: var(--kage); }
+.men.tsuchi { fill: var(--tsuchi); }
+.men.kari { fill: var(--kari); }
+.men.mizu { fill: var(--mizu); }
+.men.ao { fill: var(--ao); }
+.men.ho, .ine-taba { fill: var(--ho); }
+.dote, .aze, .ine-taba { stroke-width: .8; }
+.ine, .wara { stroke-width: .6; opacity: .6; }
+.tsubu, .nae, .kabu { stroke-linecap: round; }
+.tsubu { stroke-width: 1.6; stroke-dasharray: .1 9; opacity: .4; }
+.nae { stroke-dasharray: .1 5; opacity: .55; }
+.kabu { stroke-width: 1.4; stroke-dasharray: .1 6; opacity: .6; }
+
+.s-moto { position: absolute; }
+.s-atama { position: relative; max-width: 1360px; margin-inline: var(--han); }
+.s-atama img { aspect-ratio: 3 / 2; }
+.s-atama figcaption { margin-top: 6px; font: var(--midashi-futosa) 15px/1.6 var(--midashi); }
+/* 2枚のsvgは枠が重なるので、押せる所を田の形だけにする */
+.s-obi svg { width: 100%; pointer-events: none; }
+.s-obi a { pointer-events: auto; outline: none; }
+.s-obi text { font: var(--midashi-futosa) 14px/1 var(--midashi); fill: var(--sen); stroke: none; text-anchor: middle; }
+.s-obi a:is(:hover, :focus-visible) use { stroke-width: 2; }
+.s-obi a:is(:hover, :focus-visible) text { text-decoration: underline; text-underline-offset: 4px; }
+.s-obi a:focus-visible text { outline: 2px solid var(--sen); outline-offset: 3px; }
+
+.s-tsuki th { text-align: left; }
+.s-tsuki thead th { font-size: 13px; font-weight: 400; line-height: 1.8; color: var(--usu); }
+.s-tsuki tbody tr { border-top: 1px solid var(--usui-sen); }
+.s-tsuki tbody tr:last-child { border-bottom: 1px solid var(--usui-sen); }
+.s-tsuki tbody th { font: var(--midashi-futosa) 20px/1.5 var(--midashi); white-space: nowrap; }
+.s-tsuki tr:target { background: var(--kami); }
+
+.s-denwa { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ================ 幅768px以上 ================ */
+@media print, (min-width: 768px) {
+  /* 帯は左下の1月から右上の12月へ上がる。空く左上に1月の雪、右下に10月の田を置く */
+  .s-atama { aspect-ratio: 1088 / 603; }
+  .s-atama > figure, .s-obi svg { position: absolute; }
+  .s-obi svg { width: 53.31%; left: 3.68%; top: 39.47%; }
+  .s-obi svg + svg { left: 46.69%; top: 13.6%; }
+  .s-atama > figure { width: 36.12%; }
+  .s-yuki { left: 0; top: 0; }
+  /* 写真の下端は図の下端のまま、月の名前だけを枠の外へ出す */
+  .s-aki { right: 0; bottom: -30px; }
+
+  .s-tsuki { margin-top: 112px; }
+  .s-tsuki > h2 + table { margin-top: 24px; table-layout: fixed; }
+  .s-tsuki th:first-child { width: 12.75%; }
+  .s-tsuki th:nth-child(2) { width: 51.1%; }
+  .s-tsuki thead th { padding-bottom: 8px; }
+  .s-tsuki tbody :is(th, td) { padding: 14px 24px 14px 0; vertical-align: baseline; }
+  .s-chu { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-top: 12px; }
+
+  .s-meyasu > img { aspect-ratio: 3 / 2; }
+  .s-meyasu .yokokei { --na-haba: 96px; margin-top: 12px; }
+  .s-meyasu .yokokei > div { padding-block: 8px; }
+
+  .s-fuku h3 + p { margin-top: 8px; }
+  .s-kannai { margin-top: 40px; }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+  .s-obi text { font-size: 24px; }
+  /* 写真の角が「5月」の字に触れる */
+  .s-yuki { width: 30.5%; }
+  .s-tsuki th:first-child { width: 15%; }
+  .s-tsuki th:nth-child(2) { width: 49%; }
+  .s-tsuki tbody th { padding-right: 0; font-size: 18px; }
+  .s-meyasu > img { grid-column: 1 / -1; aspect-ratio: 9 / 4; object-position: 50% 60%; }
+  .s-meyasu > section { grid-column: 1 / -1; margin-top: 28px; }
+  .s-chu { display: block; }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  /* 3列では景色も食卓も数字ずつ折れるので、景色の下に食卓の例を置く */
+  .s-tsuki table, .s-tsuki tbody { display: block; }
+  .s-tsuki thead { position: absolute; clip-path: inset(50%); }
+  .s-tsuki tbody tr { display: grid; grid-template-columns: 104px minmax(0, 1fr); padding: 14px 0; }
+  .s-tsuki tbody :is(th, td) { width: auto; padding: 0; }
+  .s-tsuki tbody th { grid-row: 1 / 3; }
+  .s-fuku > h2 { grid-column: 1 / -1; margin-bottom: 16px; }
+  .s-fuku > .c35 { grid-column: 1 / 5; }
+  .s-fuku > .c68 { grid-column: 5 / 9; }
+  .s-kannai { grid-column: 1 / -1; }
+}
+
+@media screen and (max-width: 1023px) {
+  .s-tsuki tbody td:last-child { position: relative; padding-left: 68px; }
+  .s-tsuki tbody td:last-child::before { content: "食卓の例"; position: absolute; left: 0; font-size: 13px; color: var(--usu); }
+}
+
+@media print {
+  .ta { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* ================ 幅767px以下 ================ */
+@media screen and (max-width: 767px) {
+  .s-obi text { font-size: 23px; }
+  .s-obi { margin: 28px 0 24px; }
+  .s-obi svg + svg { margin-top: 12px; }
+  .s-tsuki { margin-top: 56px; }
+  .s-tsuki table, .s-tsuki tbody { display: block; margin-top: 16px; }
+  .s-tsuki thead { position: absolute; clip-path: inset(50%); }
+  .s-tsuki tbody :is(tr, th, td) { display: block; }
+  .s-tsuki tbody tr { padding: 16px 0; }
+  .s-tsuki tbody th { margin-bottom: 4px; }
+  .s-chu { margin-top: 12px; }
+  .s-meyasu .yokokei { margin-top: 10px; }
+  .s-meyasu > img { aspect-ratio: 3 / 2; margin-bottom: 28px; }
+  .s-fuku section { margin-top: 32px; }
+  .s-fuku h2 + section { margin-top: 16px; }
+  .s-fuku h3 { margin-bottom: 4px; }
+}

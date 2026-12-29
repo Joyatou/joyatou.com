@@ -1,0 +1,85 @@
+/* 黒い罫の表は、料金表とご予約の記入欄だけに使う */
+.ryokin-hyo :is(th, td) { padding: 14px 24px; border: 1px solid var(--sen); background: var(--kami); text-align: left; vertical-align: middle; line-height: 1.8; }
+.ryokin-hyo th { background: var(--kage); }
+.ryokin-hyo caption { padding-bottom: 8px; text-align: left; line-height: 1.8; }
+.ryokin-hyo .kane { text-align: right; font-size: 20px; letter-spacing: .02em; white-space: nowrap; }
+.hitori { display: block; font-size: 13px; line-height: 1.6; letter-spacing: 0; }
+
+.puran { border-block: 1px solid var(--usui-sen); }
+.puran h3 { margin-bottom: 4px; }
+
+.kei-san > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid var(--usui-sen); }
+.kei-san dd { font-size: 20px; line-height: 1.6; white-space: nowrap; }
+.kei-san .goukei { border-top-color: var(--sen); font-weight: 600; }
+.kei-san .goukei dd { font-size: 26px; line-height: 1.4; }
+
+.ryokin-hyo thead th:not(:first-child) { text-align: right; }
+
+/* ================ 幅768px以上 ================ */
+@media print, (min-width: 768px) {
+  .puran { display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; }
+  .puran > * { padding: 24px 32px 24px 0; }
+  .puran > * + * { padding-left: 32px; border-left: 1px solid var(--usui-sen); }
+  .ryokin-hyo { margin-top: 12px; table-layout: fixed; }
+  .ryokin-hyo tr > :first-child { width: 254px; }
+  /* 1名様あたりの行がある列と無い列で、金額の行をそろえる */
+  .ryokin-hyo tbody :is(th, td) { padding-block: 12px; vertical-align: baseline; }
+  .r-chu, .keisan-rei { margin-top: 28px; }
+  .keisan-dai { margin: 0 0 8px; }
+  .kasan, .kyan { table-layout: fixed; }
+  .kasan tr > :first-child { width: 45%; }
+  .kyan tr > :first-child { width: 254px; }
+  .kasan { margin-top: 16px; }
+  .shimekiri { margin-top: 12px; }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+  /* 表と文を横に並べると、年末年始の日付が列に収まらない */
+  .g:has(.kasan) > :is(.c14, .c58) { grid-column: 1 / -1; }
+  .g:has(.kasan) > .c58 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--aki); margin-top: 48px; }
+  .g:has(.kasan) .tsuzuki { margin-top: 0; }
+  .ryokin-hyo :is(th, td) { padding-inline: 14px; }
+  .r-chu, .keisan-rei { grid-column: 1 / -1; }
+  .r-chu + .keisan-rei { margin-top: 40px; }
+  .kasan tr > :first-child { width: 254px; }
+  /* 3列分の幅では、日付が2行ずつに折れる */
+  .g:has(.kyan) > * { grid-column: 1 / -1; }
+  .g:has(.kyan) > h2 { margin-bottom: 12px; }
+}
+
+/* 2つ並べると、12字ずつで折れる */
+@media screen and (min-width: 768px) and (max-width: 899px) {
+  .puran { grid-template-columns: 1fr; }
+  .puran > * { padding: 20px 0; }
+  .puran > * + * { padding-left: 0; border-left: 0; border-top: 1px solid var(--usui-sen); }
+  /* 1名様あたりの金額と、宿泊税の計算の式を1行に収める */
+  .ryokin-hyo tr > :first-child { width: 112px; }
+  /* 締切の日時を1行に収める */
+  .g:has(.shimekiri) > * { grid-column: 1 / -1; }
+  .g:has(.shimekiri) > * + * { margin-top: 48px; }
+}
+
+/* ================ 幅767px以下 ================ */
+@media screen and (max-width: 767px) {
+  .puran { margin-top: 12px; }
+  .puran > * { padding: 18px 0; }
+  .puran > * + * { border-top: 1px solid var(--usui-sen); }
+  .ryokin-hyo { margin-top: 8px; }
+  .ryokin-hyo .kane { font-size: 18px; }
+  .ryokin-hyo :is(th, td) { padding: 12px clamp(8px, 3.6vw, 14px); }
+  .ryokin-hyo tr > :first-child { white-space: nowrap; }
+  .keisan-rei { margin-top: 40px; }
+  .r-chu { margin-top: 16px; }
+  .keisan-dai { margin: 2px 0 8px; }
+  .kasan { margin-top: 12px; }
+  .shimekiri { margin-top: 10px; }
+  .kasan :is(th, td) { padding-right: 12px; letter-spacing: 0; }
+  .kasan :is(th, td):last-child { padding-right: 0; }
+  .kasan tr > :first-child { width: 46%; }
+  .kyan tr > :last-child { width: 43%; padding-right: 0; }
+  .g > section + :is(div, section) { margin-top: 56px; }
+}
+
+@media screen and (max-width: 359px) {
+  .kasan .nw, .hitori { white-space: normal; }
+}

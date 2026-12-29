@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 7 986 576" width="962" height="562">
+<!-- 部屋ごとに図を分けると、間取りを直す時に10枚を直すことになる。1枚にして、アドレスの#で塗る部屋を選ぶ -->
+<style>
+path { fill: none; stroke: #26302b; }
+.yuka { fill: #f7f8f4; stroke: none; }
+.heya path { stroke: none; }
+.heya path:target { fill: #f0b790; }
+.me { stroke: #c5ccc2; stroke-width: 3; }
+.mono { fill: #f7f8f4; stroke-width: 3; }
+.hi { fill: #d9683a; }
+.kabe { stroke-width: 4; }
+.soto { stroke-width: 7; }
+.kuchi { stroke: #f7f8f4; stroke-width: 9; }
+.to { stroke-width: 6; }
+.naka { stroke: #f7f8f4; stroke-width: 3; }
+.kamachi { stroke-width: 3; }
+@media (max-width: 160px) {
+  .me, .mono, .kuchi, .to, .naka, .kamachi { display: none; }
+  .kabe { stroke-width: 7; }
+  .soto { stroke-width: 14; }
+  .hi { r: 17px; }
+}
+</style>
+<path class="yuka" d="M20 170H370V20H970V570H20Z"/>
+<g class="heya">
+<path id="engawa" d="M20 520h650v50H20z"/>
+<path id="tsuginoma" d="M20 320h150v200H20z"/>
+<path id="zashiki" d="M170 320h200v200H170z"/>
+<path id="okunoma" d="M170 170h200v150H170z"/>
+<path id="irori" d="M370 220h300v300H370z"/>
+<path id="furo" d="M370 20h150v150H370z"/>
+<path id="senmen" d="M520 20h150v150H520z"/>
+<path id="doma" d="M670 220h300v350H670z"/>
+<path id="daidokoro" d="M670 20h300v200H670z"/>
+<path id="zashiki-tsuginoma" d="M20 320h350v200H20z"/>
+</g>
+<path class="me" d="M170 470h100v50h-100zM270 470h100v50h-100zM170 370h50v100h-50zM220 420h100v50h-100zM220 370h100v50h-100zM320 370h50v100h-50zM170 320h100v50h-100zM270 320h100v50h-100zM20 470h100v50h-100zM120 420h50v100h-50zM20 370h50v100h-50zM70 370h50v100h-50zM120 320h50v100h-50zM20 320h100v50h-100zM170 220h50v100h-50zM170 170h100v50h-100zM220 270h100v50h-100zM220 220h100v50h-100zM270 170h100v50h-100zM320 220h50v100h-50z"/>
+<path class="mono" d="M480 335h80v70h-80zM915 400h50v100h-50zM880 255h45v40h-45zM380 30h75v85h-75zM760 20h170v35h-170z"/>
+<circle class="hi" cx="520" cy="370" r="11"/>
+<path class="kabe" d="M170 170V520M370 170V520M670 20V570M20 320H370M370 220H970M20 520H670M370 170H670M520 20V170M620 20V170"/>
+<path class="soto" d="M20 170H370V20H970V570H20Z"/>
+<path class="kuchi" d="M20 570L670 570M20 520L370 520M370 520L670 520M170 520L170 320M170 320L370 320M370 520L370 320M370 220L370 170M520 220L570 220M540 170L590 170M520 140L520 90M630 170L670 170M670 520L670 220M770 570L870 570M720 220L820 220M380 20L510 20M760 20L930 20M220 170L320 170M970 380L970 310"/>
+<path class="to" d="M20 570L670 570M20 520L370 520M370 520L670 520M170 520L170 320M170 320L370 320M370 520L370 320M370 220L370 170M520 220L570 220M540 170L590 170M520 140L520 90M630 170L670 170M770 570L870 570M720 220L820 220M380 20L510 20M760 20L930 20M220 170L320 170M970 380L970 310"/>
+<path class="naka" d="M20 570L670 570M20 520L370 520M370 520L670 520M170 520L170 320M170 320L370 320M370 520L370 320M370 220L370 170M520 220L570 220M540 170L590 170M520 140L520 90M630 170L670 170M770 570L870 570M720 220L820 220M380 20L510 20M760 20L930 20M220 170L320 170M970 380L970 310"/>
+<path class="kamachi" d="M670 520L670 220"/>
+</svg>

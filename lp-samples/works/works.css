@@ -40,7 +40,8 @@ h1{font-size:30px;line-height:1.4;letter-spacing:.04em}
 .works-more{position:absolute;left:50%;bottom:16px;z-index:1;transform:translateX(-50%);padding:6px 16px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--sub);white-space:nowrap}
 .works-sec figcaption{padding:8px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
 .works-phones{display:grid;grid-template-columns:repeat(2,minmax(0,280px));justify-content:center;gap:24px;margin-top:24px}
-.works-admin{display:grid;gap:24px}
+.works-admin,.works-screens{display:grid;gap:24px}
+.works-screens{margin-top:24px}
 .works-sec .works-link{margin-top:16px}
 .works-demo{margin-top:56px;padding:32px 24px;background:var(--card);border:1px solid var(--line);text-align:center}
 .works-demo a{display:inline-flex;align-items:center;justify-content:center;min-width:260px;min-height:52px;padding:0 28px;background:var(--accent);border:2px solid var(--accent);color:#fff;font-size:16px;letter-spacing:.06em;text-decoration:none;transition:background .3s,color .3s}

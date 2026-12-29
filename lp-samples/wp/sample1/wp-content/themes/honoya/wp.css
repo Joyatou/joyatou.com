@@ -1,0 +1,25 @@
+/* 管理画面で足したページ、一覧の送り、フォームのプラグインが出す部品 */
+
+.jiyu > * + * { margin-top: 1.2em; }
+.jiyu > :is(h2, h3) { margin-top: 2em; }
+.jiyu :is(ul, ol) { padding-left: 1.4em; }
+.jiyu ul { list-style: disc; }
+.jiyu ol { list-style: decimal; }
+.jiyu a:not(.tsugi) { text-decoration: underline 1px; text-underline-offset: 6px; }
+
+.pagination { max-width: 1360px; margin: 40px var(--han) 0; }
+.pagination .screen-reader-text,
+.wpcf7 .screen-reader-response { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.page-numbers { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--sen); background: var(--kami); }
+.page-numbers.current { background: var(--nuri); }
+.page-numbers.dots { border: 0; background: none; }
+@media (hover: hover) {
+  a.page-numbers:hover { background: var(--kage); }
+}
+
+/* 送信の結果と入力の不備は、予約ページの部品（kekka と shirase）で出す */
+.wpcf7 .hidden-fields-container,
+.wpcf7-response-output,
+.wpcf7-not-valid-tip,
+.wpcf7-spinner { display: none; }

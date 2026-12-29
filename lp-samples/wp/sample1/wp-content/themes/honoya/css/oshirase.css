@@ -1,0 +1,73 @@
+.o-ichiran { border-block: 1px solid var(--sen); }
+.o-ichiran li + li { border-top: 1px solid var(--usui-sen); }
+.o-ichiran a { display: grid; align-items: center; position: relative; }
+.o-ichiran time { font-size: 13px; color: var(--usu); }
+.o-ichiran .na { font-size: 20px; font-weight: 600; line-height: 1.6; letter-spacing: .04em; word-break: auto-phrase; }
+.o-ichiran a::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: calc(50% - 4px);
+  width: 16px;
+  height: 9px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Cpath d='M0 4.5H15M11 .7l4 3.8-4 3.8' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat;
+  transition: transform .2s;
+}
+.o-ichiran a:hover::after { transform: translateX(5px); }
+
+.o-kiji .tsugi { display: flex; width: fit-content; }
+.o-kiji .o-modoru { align-items: center; padding-inline: 0; }
+.o-kiji .o-modoru::after { order: -1; margin: 0 10px 0 0; transform: scaleX(-1); }
+.o-kiji .o-modoru:hover::after { transform: scaleX(-1) translateX(5px); }
+.o-kiji .hon .tsugi { margin-top: 24px; }
+.o-kiji .hon .tsugi + .tsugi { margin-top: 4px; }
+
+.o-zengo a { padding: 16px 24px 18px; border: 1px solid var(--sen); background: var(--kami); line-height: 1.8; transition: background .2s; }
+.o-zengo a > span { display: block; word-break: auto-phrase; }
+@media (hover: hover) {
+  .o-ichiran a:hover { background: var(--kami); }
+  .o-zengo a:hover { background: var(--kage); }
+}
+
+/* ================ 幅768px以上 ================ */
+@media print, (min-width: 768px) {
+  .o-ichiran a { grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--aki); min-height: 88px; }
+  .o-ichiran time { grid-column: 1 / 3; }
+  .o-ichiran .na { grid-column: 3 / 8; }
+
+  .o-kiji { grid-template-rows: auto auto 1fr; }
+  .o-kiji .o-modoru { grid-column: 1 / 3; align-self: start; margin-top: -4px; }
+  .o-kiji > header { grid-column: 3 / 9; margin-bottom: 40px; }
+  .o-kiji > .hon { grid-column: 3 / 7; }
+  .o-kiji > .semai { grid-column: 3 / 6; grid-row: 2; }
+  .o-yoko { grid-column: 3 / 8; aspect-ratio: 3 / 2; margin-bottom: 32px; }
+  .o-tate { grid-column: 6 / 8; grid-row: 2; aspect-ratio: 3 / 4; }
+
+  .o-zengo { margin-top: 72px; }
+  .o-zengo > div { display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); }
+  .o-zengo a:only-child { grid-column: 1 / -1; }
+  .o-zengo .mae + .tsugi-no { border-left: 0; }
+}
+
+/* ================ 幅768〜1199px ================ */
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+  .o-kiji { grid-template-rows: auto auto auto 1fr; }
+  .o-kiji .o-modoru { grid-column: 1 / -1; margin: -8px 0 28px; }
+  .o-kiji > .semai, .o-tate { grid-row: 3; }
+}
+
+/* ================ 幅767px以下 ================ */
+@media screen and (max-width: 767px) {
+  .o-ichiran a { min-height: 88px; padding: 14px 40px 14px 0; align-content: center; }
+  .o-ichiran .na { font-size: 17px; }
+
+  .o-modoru { margin: -16px 0 20px; }
+  .o-kiji > header { margin-bottom: 24px; }
+  .o-yoko { aspect-ratio: 3 / 2; margin-bottom: 24px; }
+  .o-tate { aspect-ratio: 1; margin-bottom: 24px; }
+
+  .o-zengo { margin-top: 56px; }
+  .o-zengo a { display: block; padding: 14px 20px 16px; }
+  .o-zengo a + a { margin-top: -1px; }
+}
