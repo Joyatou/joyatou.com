@@ -1,0 +1,23 @@
+/* 管理画面で書いた本文、一覧の送り、フォームのプラグインが出す部品 */
+
+.jiyu > * + * { margin-top: 1.2em; }
+.jiyu > :first-child { margin-top: 0; }
+:is(.jiyu, .kiji .hosoi) > :is(ul, ol):not(.ten) { margin-top: 1.2em; padding-left: 1.4em; }
+:is(.jiyu, .kiji .hosoi) > ul:not(.ten) { list-style: disc; }
+:is(.jiyu, .kiji .hosoi) > ol { list-style: decimal; }
+:is(.jiyu, .kiji .hosoi) > :is(figure, .wp-block-image) { margin: 32px 0; }
+:is(.jiyu, .kiji .hosoi) img { max-width: 100%; height: auto; }
+
+.pagination { max-width: 1440px; margin: 0 auto 64px; padding-inline: var(--yoko); }
+.pagination .screen-reader-text,
+.wpcf7 .screen-reader-response { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.page-numbers { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid currentColor; text-decoration: none; }
+.page-numbers.current { font-weight: 500; border-width: 2px; }
+.page-numbers.dots { border: 0; }
+
+/* 送信の結果と入力の不備は、予約ページの部品（matome と kanryo）で出す */
+.wpcf7 { display: contents; }
+.wpcf7 .hidden-fields-container,
+.wpcf7-response-output,
+.wpcf7-spinner { display: none; }

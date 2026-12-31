@@ -1,0 +1,1007 @@
+:root {
+  --shiro: #fff;
+  --sumi: #1b1b19;
+  --hai: #5b5a55;
+  --sen: #d8d5cf;
+  /* 模型の背景紙から拾った灰。図の地を同じ色にして、画像と図を同じ紙に見せる */
+  --daishi: #bbb6ad;
+  /* 咬合紙の青。押すボタンと、選んだ印だけに使う */
+  --iro: #20508f;
+  --sekko: #f4f2ec;
+  /* 入力の誤りだけに使う */
+  --shu: #a52a1c;
+  /* 1200〜1440の幅でも、トップの見出しを1行に収める */
+  --dai: clamp(40px, 3.33vw, 48px);
+  --setsu: 28px;
+  --gaku: 28px;
+  --yoko: 48px;
+  --aki: 120px;
+  --fun: 15;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+
+html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--shiro);
+  color: var(--sumi);
+  font: 400 16px/1.9 "Zen Kaku Gothic Antique", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  letter-spacing: .03em;
+  overflow-wrap: anywhere;
+  line-break: strict;
+  /* 文節で折ると行の長さが大きく変わるので、短い見出し・表・ボタンだけに効かせる。本文は字で折り、語の途中だけを止める */
+  word-break: normal;
+  text-wrap: pretty;
+  text-spacing-trim: trim-start;
+}
+h1, h2, h3, h4, th, td, .btn, label, summary, figcaption, .hoshin { word-break: auto-phrase; }
+/* 総額が主役のページだけ、金額と見出しを大きくする */
+.omo-peji { --setsu: 32px; --gaku: 40px; }
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, table { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3, h4, th, b { font-weight: 500; }
+h1 { font-size: var(--dai); line-height: 1.4; letter-spacing: .02em; }
+h2 { font-size: var(--setsu); line-height: 1.45; letter-spacing: .02em; }
+h3, .chu { font-size: 20px; line-height: 1.6; letter-spacing: .02em; }
+h4 { font-size: 16px; line-height: 1.6; }
+h1, h2, h3, h4 { text-wrap: balance; }
+img, svg { display: block; width: 100%; height: auto; }
+address { font-style: normal; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; }
+p + p { margin-top: 16px; }
+
+a { color: inherit; text-decoration: none; }
+p a, .moji, .ashi nav a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+p a:hover, .moji:hover, .ashi nav a:hover { text-decoration-thickness: 2px; }
+p a:active, .moji:active { background: var(--daishi); }
+:focus-visible { outline: 2px solid var(--sumi); outline-offset: 3px; }
+
+.w { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--yoko); }
+.nw { white-space: nowrap; }
+@media screen and (max-width: 767px) {
+  .nwk { white-space: nowrap; }
+  /* pretty は最後の行を長くするために手前の行を短くするので、段落の右の端がそろわない */
+  main :is(p, dd) { text-wrap: wrap; }
+  /* 文節で折り返す指定が無いSafari用 */
+  @supports not (word-break:auto-phrase){.nwp{white-space:nowrap}}
+}
+@media print, (min-width: 768px) {
+  .nwh { white-space: nowrap; }
+  main :is(p, dd) { word-break: normal; text-wrap: wrap; }
+}
+.yomi, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { position: fixed; z-index: 20; top: 12px; left: 12px; padding: 8px 16px; background: var(--shiro); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding-inline: 32px;
+  border: 1px solid var(--iro);
+  background: var(--iro);
+  color: var(--shiro);
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--shiro); color: var(--iro); }
+.btn:active { background: var(--daishi); color: var(--sumi); }
+
+/* ヘッダー */
+.atama { background: var(--shiro); border-bottom: 1px solid var(--sen); }
+.atama .w { display: flex; align-items: center; height: 72px; }
+.yago { display: flex; gap: 10px; align-items: center; font-size: 18px; font-weight: 500; line-height: 1.6; letter-spacing: .08em; white-space: nowrap; }
+.shirushi { flex: none; width: 24px; height: 24px; }
+.kyushin-obi { display: none; }
+.menu ul { display: flex; gap: 28px; margin-left: 44px; }
+.menu a { display: flex; align-items: center; height: 72px; font-size: 14px; font-weight: 500; letter-spacing: .04em; white-space: nowrap; }
+.menu a:hover { box-shadow: inset 0 -1px var(--sumi); }
+.menu a[aria-current] { box-shadow: inset 0 -2px var(--sumi); }
+.atama .denwa { display: flex; flex-direction: column; margin-left: auto; font-size: 14px; line-height: 1.5; letter-spacing: .02em; white-space: nowrap; }
+.atama .denwa a { font-size: 18px; font-weight: 500; line-height: 1.4; text-decoration: none; }
+.atama .btn { height: 44px; margin-left: 24px; padding-inline: 20px; }
+.hiraku, .tojiru { font: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.hiraku { display: none; align-items: center; height: 72px; margin-left: 24px; white-space: nowrap; }
+
+.zenmen { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0 var(--yoko) 40px; border: 0; background: var(--shiro); color: var(--sumi); }
+.zenmen-ue { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.tojiru { height: 56px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.zenmen .omo { border-top: 1px solid var(--sumi); }
+.zenmen .omo li { border-bottom: 1px solid var(--sen); }
+.zenmen .omo a { display: block; line-height: 56px; font-size: 18px; font-weight: 500; }
+.zenmen .hoka { display: grid; grid-template-columns: 1fr 1fr; margin-top: 24px; }
+.zenmen .hoka a { display: block; line-height: 44px; font-size: 14px; }
+.zenmen-shita { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--sumi); }
+.zenmen-shita .btn { margin-top: 24px; }
+.jikan-ko { margin-top: 12px; line-height: 1.8; }
+.jikan-ko > div { display: grid; grid-template-columns: 116px 1fr; gap: 8px; }
+.jikan-ko dt { letter-spacing: 0; white-space: nowrap; }
+.jikan-ko > div + div { margin-top: 4px; }
+.obi { display: none; }
+
+/* 節 */
+main > section { padding-top: var(--aki); }
+main > .hajime { padding-top: 0; }
+main > .atama-setsu { padding-top: 64px; }
+section h2 { margin-bottom: 28px; }
+h3 { margin-bottom: 12px; }
+h1 + p { margin-top: 20px; }
+p + h3, ul + h3 { margin-top: 40px; }
+.oo { margin-top: 64px; }
+.oo + * { margin-top: 0; }
+.mae, .hosoi { max-width: 880px; }
+p + .hyo { margin-top: 24px; }
+.mae + .hyo { margin-top: 40px; }
+.hyo + p, .hyo + .hosoi { margin-top: 20px; }
+.hyo + .koumoku { margin-top: 56px; }
+.chuki, figcaption { margin-top: 12px; font-size: 14px; line-height: 1.7; }
+.nidan { margin-top: 72px; }
+.tsugi { margin-top: 32px; }
+.ko-tsugi { margin-top: 12px; }
+.tsugi-retsu { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 32px; }
+
+/* 1つの節だけ、画面の端まで塗る */
+.nuri { margin-top: var(--aki); background: var(--daishi); }
+main > .nuri { padding-block: 88px; }
+main:has(> .nuri:last-child) + .ashi { margin-top: 0; }
+main:has(> .nuri:last-child) + .ashi > .w:first-child { border-top: 0; }
+.ko { font-size: 14px; font-weight: 500; letter-spacing: .04em; }
+.koshi > * { min-width: 0; }
+.koshi > * + * { margin-top: 32px; }
+.koshi > * + :has(> h2:first-child) { margin-top: 72px; }
+.koshi > * + :has(> h3:first-child) { margin-top: 48px; }
+
+/* 図版 */
+.zuhan img, .shuyaku img { background: var(--daishi); }
+/* 図の地は石膏の白。灰は画像の背景紙と予約の案内だけに使う */
+.daishi-zu { background: var(--sekko); }
+.zuhan + .zuhan { margin-top: 32px; }
+.zu text { fill: var(--sumi); font-size: 16px; letter-spacing: .02em; }
+.zu .f { font-weight: 500; }
+.zu .heya-na { font-size: 15px; }
+.zu .ban { fill: var(--shiro); font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.zu .tate { writing-mode: vertical-rl; letter-spacing: .12em; }
+.shiretsu { width: 96px; height: 72px; flex: none; }
+.daishi-zu > .shiretsu { width: min(100%, 640px); height: auto; margin-inline: auto; padding: 32px; }
+
+/* 表 */
+.hyo { border-top: 1px solid var(--sumi); }
+.hyo thead th { height: 48px; padding: 0 24px 0 0; font-size: 14px; line-height: 1.5; letter-spacing: .04em; }
+.hyo tr { border-bottom: 1px solid var(--sen); }
+.hyo tbody th, .hyo td { padding: 20px 24px 20px 0; line-height: 1.7; vertical-align: top; }
+.hyo th:last-child, .hyo td:last-child { padding-right: 0; }
+.suji { white-space: nowrap; }
+.atamanashi thead { display: none; }
+.gaku { font-size: var(--gaku); font-weight: 500; line-height: 1.4; letter-spacing: 0; white-space: nowrap; }
+.gaku small { margin-left: 2px; font-size: 16px; }
+.kakko { display: inline-block; }
+/* 下線はinline-blockの中へ引き継がれない */
+.moji .kakko { text-decoration: inherit; }
+.futatsu tbody th { width: 46%; }
+.atamanashi tbody th { width: 62%; }
+.mittsu tbody th { width: 25%; }
+.hiroi { max-width: 880px; }
+.ninzu tbody th { width: 31%; }
+.ninzu :is(th, td) { padding-right: 8px; letter-spacing: 0; }
+.yottsu tbody th > div { display: flex; gap: 20px; align-items: center; }
+.hyo.yottsu tbody :is(th, td) { padding-block: 8px; }
+.yottsu tbody td { font-size: 18px; font-weight: 500; vertical-align: middle; }
+/* 総額は最初の画面に大きく出ているので、ここでは内訳と期間を目立たせる */
+.yottsu .gaku { font-size: 16px; font-weight: 400; }
+.yottsu-ko :is(th, td) { height: 56px; padding-block: 10px; vertical-align: middle; }
+.yottsu-ko .gaku { font-size: 20px; }
+.yottsu-ko .gaku small { font-size: 14px; }
+/* 起こることと4つの治療の表。当てはまる所に点を打つ */
+.maru-hyo { table-layout: fixed; }
+.maru-hyo thead th { height: auto; padding: 12px 12px 12px 0; font-size: 16px; text-align: center; vertical-align: bottom; }
+.maru-hyo i { font-style: normal; }
+.maru-hyo thead th:first-child { width: 30%; }
+.maru-hyo tbody th { padding-block: 10px; }
+.maru-hyo thead tr { border-bottom: 0; }
+.maru-hyo .kumi { border-color: var(--sumi); }
+.maru-hyo .kumi th { padding-top: 24px; font-size: 18px; }
+.maru-hyo td { height: 48px; padding: 8px 12px 8px 0; font-size: 14px; line-height: 1.5; text-align: center; vertical-align: middle; }
+.risuku-bun { columns: 2; column-gap: 48px; margin-top: 40px; }
+.risuku-bun > div { break-inside: avoid; }
+.risuku-bun > div + div { margin-top: 24px; }
+.risuku-bun dt { font-weight: 500; }
+.jikan { table-layout: fixed; }
+.jikan th, .jikan td, .jikan thead th { padding-inline: 0; }
+.jikan thead th:first-child { width: 17%; }
+.hyo:is(.jikan, .maru-hyo) thead th:first-child { text-align: left; }
+.jikan th, .jikan td { text-align: center; }
+.jikan tbody th { text-align: left; letter-spacing: 0; white-space: nowrap; }
+.jikan .yasumi, .jikan-tate .yasumi { background: var(--sekko); }
+.maru { font-size: 14px; }
+.hyoshita { margin-top: 40px; }
+.hyoshita > * + * { margin-top: 24px; }
+
+.kv { border-top: 1px solid var(--sumi); }
+.kv > div { display: grid; grid-template-columns: 136px 1fr; gap: 16px; align-items: baseline; padding-block: 15px; border-bottom: 1px solid var(--sen); }
+.kv dt { font-size: 14px; font-weight: 500; line-height: 1.7; letter-spacing: .04em; }
+.kv dd { line-height: 1.7; }
+.atai > div { grid-template-columns: 88px 1fr; }
+.atai dd { font-size: 18px; font-weight: 500; line-height: 1.6; letter-spacing: .01em; }
+
+/* 横に並べた項目 */
+.koumoku { display: grid; gap: 40px 24px; }
+.mishonin-setsu .koumoku { padding: 48px; background: var(--sekko); }
+.koumoku > div { padding-top: 20px; border-top: 1px solid var(--sumi); }
+.mishonin-setsu .koumoku > div { padding: 0; border: 0; }
+.koumoku h3, .koumoku h4 { margin-bottom: 8px; font-size: 18px; line-height: 1.6; }
+
+/* 最初の画面 */
+.shuyaku img { width: 100%; height: clamp(360px, 100vh - 460px, 49.9vw); object-fit: cover; object-position: 50% 12%; }
+.dai { padding-top: 24px; }
+.dai h1 > span { display: inline-block; white-space: nowrap; }
+.shoshin { margin-top: 16px; font-size: 20px; line-height: 1.6; }
+.setsumei { padding-top: 14px; }
+.setsumei p + p { margin-top: 8px; }
+
+/* 装置を選ぶ */
+.tab label { display: block; position: relative; border-bottom: 1px solid var(--sen); cursor: pointer; }
+.tab input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tab label > span { display: block; padding: 16px; font-weight: 500; line-height: 24px; letter-spacing: 0; }
+.tab { border-top: 1px solid var(--sumi); }
+.tab label:hover > span { background: var(--sekko); }
+.tab input:checked + span, .tab label:hover input:checked + span { background: var(--iro); color: var(--shiro); }
+.tab input:focus-visible + span { box-shadow: inset 0 0 0 2px var(--sumi); }
+.tab input:checked:focus-visible + span { box-shadow: inset 0 0 0 2px var(--sumi), inset 0 0 0 4px var(--shiro); }
+.sochi + .sochi { margin-top: 56px; }
+.sochi .naka { margin-top: 24px; }
+.sochi .kv { margin-top: 20px; }
+.sochi .zuhan { position: relative; }
+.hikidashi { display: none; }
+.ato { display: grid; gap: 16px 48px; margin-top: 32px; }
+
+/* 4つの治療を1つずつの欄で見せる */
+.hayami { display: grid; gap: 0 24px; margin-top: 40px; border-top: 1px solid var(--sumi); }
+.hayami li { display: grid; grid-template-columns: 152px 1fr; gap: 32px; align-items: start; padding-block: 32px; border-bottom: 1px solid var(--sen); }
+.hayami .shiretsu { width: 100%; height: auto; margin-top: 4px; }
+.sougaku-gyo > span:first-child { display: block; font-size: 14px; font-weight: 500; line-height: 1.6; }
+.sougaku-gyo .gaku { display: block; }
+.ko-kv { margin-top: 12px; line-height: 1.7; }
+.ko-kv > div { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: baseline; }
+.ko-kv dt { font-size: 14px; font-weight: 500; }
+
+/* 主なリスクと副作用 */
+.risuku-owari { margin-top: 32px; }
+.risuku-owari .tsugi { margin-top: 8px; }
+.mishonin { margin-top: 72px; padding: 48px; background: var(--sekko); }
+.mishonin h3 { margin-bottom: 20px; font-size: 24px; }
+.mishonin > div { columns: 2; column-gap: 48px; }
+.zenhaba img { width: 100%; height: 420px; object-fit: cover; }
+.zenhaba + .w { margin-top: 64px; }
+.gai { margin-top: 12px; }
+
+/* 初診相談の時間割。箱の幅が時間の長さで、狭い画面では高さに置き換える */
+.jikanwari { display: grid; gap: 2px; }
+.jikanwari li { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: center; min-height: calc(var(--fun) * 4px + 8px); padding: 4px 16px; background: var(--sekko); line-height: 1.5; }
+.jikanwari + p { margin-top: 28px; }
+.jikanwari b { font-size: 40px; line-height: 1.3; letter-spacing: 0; }
+.jikanwari small { margin-left: 2px; font-size: 16px; }
+
+.soudan { position: relative; }
+.hashi img { width: 100%; object-position: 70% 80%; }
+.hashi figcaption { margin: 0; padding: 12px 24px; }
+.denwa-ran { margin-top: 32px; }
+.akusesu .daishi-zu + p { margin-top: 20px; }
+.akusesu .michi text { font-size: 22px; }
+
+.chuban { margin-top: 4px; font-size: 24px; font-weight: 500; line-height: 1.5; }
+.chuban a, .oban a { text-decoration: none; }
+.chuban + p { margin-top: 0; }
+
+/* 院長 */
+.hoshin { margin-bottom: 20px; font-size: 28px; font-weight: 500; line-height: 1.6; }
+/* 経歴の線は、縦の長さが年の長さ。字の行の高さは --y（広い画面）と --k（携帯）で受け取る */
+.nenpu { position: relative; height: var(--y); }
+.nenpu svg { position: absolute; top: 0; left: 0; width: 48px; }
+.nenpu li { position: absolute; top: var(--y); left: 64px; display: grid; grid-template-columns: 104px 1fr; line-height: 24px; translate: 0 -50%; white-space: nowrap; }
+
+.news ul { border-top: 1px solid var(--sumi); }
+.news li { padding-block: 20px; border-bottom: 1px solid var(--sen); }
+.hizuke { display: flex; gap: 16px; color: var(--hai); font-size: 14px; line-height: 2.1; letter-spacing: .04em; }
+.news li p + p { margin-top: 0; }
+
+/* 予約の案内 */
+.oban { margin-top: 4px; font-size: 32px; font-weight: 500; line-height: 1.45; letter-spacing: .02em; }
+.yoyaku .btn + .ko { margin-top: 32px; }
+.oban + p { margin-top: 8px; }
+.yoyaku h3 { margin-top: 32px; }
+
+/* フッター */
+.ashi { margin-top: var(--aki); }
+.ashi > .w:first-child { padding-top: 72px; border-top: 2px solid var(--sumi); }
+.ashi p + p, .ashi address { margin-top: 8px; }
+.ashi .yago { margin-bottom: 16px; }
+.ashi .denwa { margin-top: 20px; }
+.ashi .denwa > span:first-child { display: block; font-size: 14px; font-weight: 500; }
+.ashi .denwa a { font-size: 18px; font-weight: 500; text-decoration: none; }
+.ashi nav ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.ashi nav li { line-height: 2.2; }
+.chuigaki { margin-top: 56px; padding-bottom: 48px; font-size: 14px; line-height: 1.8; letter-spacing: .04em; }
+.chuigaki::before { content: ""; display: block; margin-bottom: 24px; border-top: 1px solid var(--sen); }
+.chuigaki .copy { margin-top: 16px; color: var(--hai); }
+
+/* 治療のページ */
+h2.chu, h2.oo { margin-bottom: 12px; font-size: 20px; line-height: 1.6; }
+.gou { margin-block: 24px; border-top: 1px solid var(--sumi); }
+.gou > div { padding-block: 12px; border-bottom: 1px solid var(--sen); }
+.gou dt, .oogaku dt { font-size: 14px; font-weight: 500; line-height: 1.7; }
+.gou dd, .oogaku dd { font-size: 20px; font-weight: 500; line-height: 1.6; letter-spacing: 0; }
+.oogaku { display: grid; gap: 0 24px; border-top: 1px solid var(--sumi); }
+.oogaku > div { padding-block: 16px; border-bottom: 1px solid var(--sen); }
+.sougaku .koshi { margin-top: 56px; }
+.futazu { margin-top: 48px; }
+.danmen { max-width: 720px; margin-inline: auto; }
+.gawa { font-size: .82em; }
+.risuku .jiki + .jiki { margin-top: 72px; }
+.risuku .jiki > h3 { font-size: 24px; }
+.risuku .jiki > p { max-width: 880px; }
+.susumi { display: grid; gap: 40px 24px; }
+.susumi li { padding-top: 20px; border-top: 1px solid var(--sumi); }
+.susumi h3 { margin-bottom: 8px; font-size: 18px; }
+.susumi .tsugi { margin-top: 12px; }
+.obi-ga { margin-top: 56px; }
+.obi-ga img { max-height: 480px; object-fit: cover; }
+/* 治療の進み方。横の長さは期間の長さ */
+main > .kikan-setsu { margin-top: var(--aki); padding-block: 96px; background: var(--sekko); }
+main > .kikan-setsu + * { padding-top: var(--aki); }
+.kikan { display: flex; gap: 24px; margin-bottom: 40px; }
+.kikan > div { flex: 1 1 0; }
+.kikan b { margin-right: 16px; }
+.ten-sen { position: relative; height: 40px; margin-top: 8px; background: var(--shiro); }
+.ten-sen::before { content: ""; position: absolute; inset: 50% 0 auto; height: 1px; background: var(--sumi); }
+.ten-sen i { position: absolute; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: var(--sumi); translate: -50% -3px; }
+.kikan-bun { display: grid; gap: 32px 24px; }
+.kikan-bun h3 { margin-bottom: 8px; font-size: 18px; }
+.kikan-bun .tsugi { margin-top: 12px; }
+.buhin-gumi { display: grid; gap: 24px; margin-bottom: 24px; }
+.buhin-gumi .zuhan img { width: 100%; height: 100%; object-fit: cover; }
+.buhin-gumi .hikidasu { display: none; }
+.buhin { display: grid; gap: 24px; }
+.buhin dt { font-size: 18px; font-weight: 500; line-height: 1.6; }
+.oo-ga { margin-top: 48px; }
+.ura-hajime { padding-bottom: 0; }
+.ura-hajime .koshi { padding-top: 48px; }
+.ten { margin-block: 20px; border-top: 1px solid var(--sumi); }
+.ten li { padding-block: 14px; border-bottom: 1px solid var(--sen); line-height: 1.8; }
+
+/* 4つの治療を比べる表 */
+.hikaku { table-layout: fixed; }
+.hikaku thead th { height: auto; padding-block: 24px 16px; font-size: 16px; vertical-align: top; }
+.hikaku thead th:first-child { width: 13%; font-size: 14px; vertical-align: bottom; }
+.hikaku thead .shiretsu { margin-bottom: 12px; }
+.hikaku tbody th { font-size: 14px; }
+.hikaku tbody td { padding-block: 16px; }
+.hikaku .gaku { font-size: 20px; white-space: normal; }
+.hikaku .gaku small { font-size: 14px; }
+.hikaku-tate li + li { margin-top: 56px; }
+.hikaku-tate h3 { display: flex; gap: 16px; align-items: center; }
+.hikaku-tate .kv > div { grid-template-columns: 88px 1fr; }
+.hitotsu { display: grid; gap: 24px; }
+.hitotsu + .hitotsu { margin-top: 72px; }
+.zen .zuhan img { width: 100%; max-height: 440px; object-fit: cover; }
+.hitotsu .tsugi { margin-top: 16px; }
+.sorezore .chuki { margin-top: 32px; }
+
+
+/* リスクと副作用のページ */
+.risuku-gyo { border-top: 1px solid var(--sumi); }
+.risuku-gyo { margin-top: 24px; }
+.risuku-gyo li { display: grid; gap: 12px 24px; min-height: 96px; padding-block: 24px; border-bottom: 1px solid var(--sen); }
+.risuku-gyo :is(h3, h4) { margin: 0; font-size: 20px; letter-spacing: .02em; }
+.risuku-gyo p + p { margin-top: 8px; }
+.risuku-gyo dt { font-size: 14px; font-weight: 500; line-height: 1.9; }
+.risuku-gyo dl > div + div { margin-top: 12px; }
+.sou-shirushi { display: flex; gap: 12px; margin-bottom: 4px; }
+.sou-shirushi .shiretsu { width: 58px; height: 44px; }
+.ko-bun { display: block; font-size: 14px; }
+.sou-shirushi .hazure { opacity: .22; }
+
+/* よくある質問 */
+.shitsumon { margin-top: 56px; }
+.shitsumon h2 { margin-bottom: 16px; font-size: 24px; }
+.shitsumon details + h2 { margin-top: 72px; }
+.shitsumon details { border-bottom: 1px solid var(--sen); }
+.shitsumon h2 + details { border-top: 1px solid var(--sumi); }
+.shitsumon summary { position: relative; padding: 20px 48px 20px 0; font-size: 18px; font-weight: 500; line-height: 1.7; list-style: none; cursor: pointer; }
+.shitsumon summary::-webkit-details-marker { display: none; }
+.shitsumon summary::before, .shitsumon summary::after { content: ""; position: absolute; top: 35px; right: 8px; width: 16px; height: 1px; background: var(--sumi); }
+.shitsumon summary::after { rotate: 90deg; }
+.shitsumon [open] > summary::after { display: none; }
+.shitsumon summary:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.shitsumon details > div { padding: 0 48px 28px 0; }
+.shitsumon details p + p { margin-top: 8px; }
+.shitsumon details .tsugi { margin-top: 16px; }
+.shitsumon nav ul { border-top: 1px solid var(--sumi); }
+.shitsumon nav li { padding-block: 10px; border-bottom: 1px solid var(--sen); font-size: 14px; }
+.moto { font-size: 14px; text-wrap: pretty; }
+
+/* お知らせの1件・個人情報・見つからないページ */
+.kiji, .kiyaku { padding-top: 64px; }
+.kiji h1 { margin: 8px 0 32px; font-size: var(--setsu); line-height: 1.5; }
+.zengo { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--sen); }
+.kiyaku section { margin-top: 64px; }
+.kiyaku h2 { font-size: 24px; }
+.kiyaku .hosoi { margin-top: 32px; }
+.kiyaku h3 { margin: 32px 0 0; font-size: 18px; }
+.kiyaku h3 + p { margin-top: 8px; }
+.kiyaku .hyo { margin-block: 20px; }
+.kiyaku .hyo tbody th { width: 28%; }
+.seitei { margin-top: 32px; }
+.seitei + .seitei { margin-top: 0; }
+.nai .ten { margin-top: 0; }
+
+/* 予約フォーム */
+.uketsuke-setsu { scroll-margin-top: 0; }
+.ran-retsu { margin-top: 40px; border-top: 1px solid var(--sumi); }
+.ran { display: grid; gap: 12px 24px; min-width: 0; margin: 0; padding: 28px 0; border: 0; border-bottom: 1px solid var(--sen); }
+.ran[hidden], .kanryo[hidden], form[hidden], .matome[hidden] { display: none; }
+.ran-na { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; align-content: start; padding: 0; font-weight: 500; line-height: 1.7; }
+.ran-na small { font-size: 14px; font-weight: 400; color: var(--hai); }
+.ran-na .hissu { padding-inline: 8px; border: 1px solid var(--sumi); color: var(--sumi); line-height: 1.5; }
+/* legendは枠線の上に載る描き方をされるので、浮かせて格子の1ますに戻す */
+.ran legend { float: left; width: 100%; }
+.ran > div { min-width: 0; }
+.ran :is([type="text"], [type="email"], [type="tel"], [type="date"], textarea) { display: block; width: 100%; height: 56px; margin: 0; padding: 0 16px; border: 1px solid var(--sumi); border-radius: 0; background: var(--shiro); color: var(--sumi); font: inherit; letter-spacing: .02em; appearance: none; }
+.ran [type="date"] { max-width: 240px; }
+.ran textarea:not([type]) { height: auto; padding-block: 14px; line-height: 1.8; resize: vertical; }
+.ran ::placeholder { color: var(--hai); opacity: 1; }
+.dochira { margin: 0; padding: 20px 0 0; font-size: 14px; }
+.dochira + .ran { padding-top: 8px; }
+.yoyaku-denwa .oban { margin-bottom: 4px; }
+.yoyaku-denwa .hyo { margin-top: 32px; }
+.masu { display: grid; gap: 8px; }
+.masu label { position: relative; display: block; cursor: pointer; }
+.masu input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.masu span:not(.kakko, .nw, .nwk, .nwh, .nwp) { display: flex; flex-wrap: wrap; align-items: center; height: 100%; min-height: 72px; padding: 8px 16px; border: 1px solid var(--sumi); line-height: 1.5; }
+.masu label:hover > span { background: var(--sekko); }
+.masu input:checked + span { background: var(--iro); color: var(--shiro); }
+.masu input:focus-visible + span { outline: 2px solid var(--sumi); outline-offset: 3px; }
+.hosoku { margin-top: 8px; }
+.ayamari { position: relative; margin-top: 12px; padding-left: 28px; color: var(--shu); font-weight: 500; }
+.ayamari::before { content: "!"; position: absolute; top: 5px; left: 0; width: 20px; height: 20px; background: var(--shu); color: var(--shiro); font-size: 14px; line-height: 20px; text-align: center; letter-spacing: 0; }
+.chigai :is([type="text"], [type="email"], [type="tel"], [type="date"], textarea), .chigai .masu span:not(.kakko, .nw, .nwk, .nwh, .nwp) { border: 2px solid var(--shu); }
+.matome { margin-top: 24px; padding: 20px 24px; border: 2px solid var(--shu); color: var(--shu); font-weight: 500; }
+.doui { display: flex; gap: 12px; align-items: center; min-height: 48px; margin-top: 16px; font-weight: 500; cursor: pointer; }
+.doui input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--sumi); }
+.osu { margin-top: 40px; }
+.osu .btn { min-width: 280px; margin-top: 24px; }
+button.btn { font: inherit; font-weight: 500; }
+.btn:disabled { opacity: .45; cursor: default; }
+.kanryo { max-width: 880px; padding: 48px; background: var(--sekko); }
+
+/* 料金 */
+.mokuji { margin-top: 32px; padding-block: 8px; border-block: 1px solid var(--sen); }
+.mokuji ul { display: grid; gap: 0 24px; }
+.mokuji li { font-size: 14px; line-height: 32px; }
+.atama-setsu .yottsu-setsu { margin-top: 96px; }
+.tsugi-h2 { margin-top: 96px; }
+.shiki { margin-block: 24px; padding-block: 20px; border-block: 1px solid var(--sumi); font-size: 18px; font-weight: 500; line-height: 1.8; letter-spacing: .02em; }
+.shiki { word-break: keep-all; overflow-wrap: anywhere; }
+.shiki.tsuzuku { margin-bottom: 0; border-bottom: 0; }
+.uchiwake { margin-top: 72px; }
+.uchiwake h3 { margin-bottom: 16px; }
+/* 帯の長さが金額 */
+.obi-hyo { border-top: 1px solid var(--sumi); }
+.obi-hyo li { display: grid; grid-template-columns: 160px 1fr 112px; gap: 24px; align-items: center; height: 48px; border-bottom: 1px solid var(--sen); }
+.obi-hyo i { height: 16px; background: var(--sumi); }
+.obi-hyo b { text-align: right; letter-spacing: 0; }
+.obi-hyo + .shiki { margin-top: 0; border-top: 0; }
+.sou4 .ko { margin-bottom: 8px; }
+.sou4 li { display: flex; gap: 16px; align-items: center; justify-content: space-between; min-height: 72px; padding-block: 8px; border-bottom: 1px solid var(--sen); }
+.sou4 ul { border-top: 1px solid var(--sumi); }
+.sou4 .gaku { flex: none; font-size: 28px; }
+.sou4 li > span:first-child { word-break: auto-phrase; line-height: 1.6; }
+.kojo { table-layout: fixed; }
+.kojo th:first-child { width: 22%; }
+.kojo :is(th, td):last-child { padding-left: 24px; border-left: 1px solid var(--sumi); }
+.rei { margin-top: 24px; }
+.rei .shiki { margin-block: 8px 0; }
+.rei + p { margin-top: 24px; }
+.mihon-zu { margin-top: 40px; }
+.kami-dai { padding: 56px 96px; background: var(--sekko); }
+.kami { position: relative; max-width: 660px; padding: 48px; background: var(--shiro); }
+.soe { display: none; }
+.kami header { display: flex; align-items: start; justify-content: space-between; }
+.kami h3 { margin: 0; font-size: 24px; line-height: 1.5; letter-spacing: .16em; }
+.mihon { padding: 2px 16px; border: 1px solid var(--sumi); line-height: 1.7; }
+.ate { display: flex; justify-content: space-between; margin-block: 32px 24px; }
+.ate p + p, .hakko p + p { margin-top: 0; }
+.kami h4 { margin: 36px 0 12px; font-size: 18px; }
+.kami .kv > div { padding-block: 11px; }
+.hakko { display: flex; justify-content: space-between; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--sumi); }
+.shutten { margin-top: 40px; font-size: 14px; }
+
+/* 治療の流れ */
+.dan-mokuji { margin-top: 40px; border-top: 1px solid var(--sumi); }
+.dan-mokuji ol { display: grid; }
+.dan-mokuji li { border-bottom: 1px solid var(--sen); }
+.dan-mokuji a { display: flex; gap: 12px; align-items: baseline; padding-block: 10px; line-height: 1.6; text-decoration: none; }
+.dan-mokuji a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.dan-mokuji b { min-width: 20px; }
+.dan-mokuji small { display: block; margin: -8px 0 10px 32px; font-size: 14px; line-height: 1.6; color: var(--hai); }
+.atama-setsu .dan-mokuji + h2.chu { margin-top: 64px; }
+.dankai .w > ol > li { padding-block: 64px; border-top: 1px solid var(--sumi); scroll-margin-top: 72px; }
+.dankai.men { padding-block: 32px; background: var(--sekko); }
+.dankai + .dankai { margin-top: 0; }
+.dankai .w > ol > li:first-child { border-top: 0; }
+.dankai h3 { display: flex; gap: 16px; align-items: baseline; margin: 0 0 24px; font-size: 24px; line-height: 1.5; }
+.dankai .no { min-width: 32px; }
+.dankai h4 { margin: 32px 0 8px; font-size: 18px; }
+.dankai .kv > div { grid-template-columns: 88px 1fr; }
+.dankai ol.jikanwari { margin-bottom: 28px; padding: 24px; background: var(--sekko); }
+.dankai ol.jikanwari li { padding-block: 4px; background: var(--shiro); }
+.kensa { display: grid; gap: 32px 24px; margin-block: 24px; }
+.dankai .kensa h4 { margin: 12px 0 4px; }
+.dankai .zuhan { margin-top: 32px; }
+.dankai .koshi > .koumoku { margin-top: 48px; }
+.dankai .koumoku h4 { margin-top: 0; }
+.hyodai { margin-top: 24px; font-weight: 500; }
+.hyodai + .hyo { margin-top: 12px; }
+
+/* 医院案内 */
+.heimen { margin-top: 40px; }
+.heya { display: grid; gap: 0 48px; border-top: 1px solid var(--sumi); }
+.heya li { display: grid; grid-template-columns: 24px 1fr; gap: 0 8px; align-content: start; padding-block: 20px; border-bottom: 1px solid var(--sen); }
+.heya li > div { grid-column: 2; }
+.heya h3 { margin: 0 0 4px; font-size: 18px; }
+.kyushin { margin-block: 20px; border-top: 1px solid var(--sumi); }
+.kyushin li { padding-block: 14px; border-bottom: 1px solid var(--sen); line-height: 1.8; }
+.kyushin li > span:not(.nw, .nwk, .nwh, .nwp) { display: block; }
+.mitsu-bun { display: grid; gap: 16px 24px; }
+.mitsu-bun p + p { margin-top: 0; }
+.jikan-tate { table-layout: fixed; }
+.jikan-tate thead th:first-child { width: 22%; }
+.jikan-tate :is(th, td) { padding-right: 0; text-align: center; }
+.jikan-tate + p { margin-top: 20px; }
+.yoyaku-denwa .jikan-tate :is(th, td) { height: 48px; padding-block: 8px; }
+
+@media print, (min-width: 768px) {
+  .keitai { display: none; }
+  .koumoku, .kensa, .oogaku, .susumi, .hyoshita, .ato, .kikan-bun { grid-template-columns: 1fr 1fr; }
+  .ate p:last-child { text-align: right; }
+  .jikanwari { grid-template-columns: 10fr 15fr 20fr 15fr; }
+  .jikanwari li { display: flex; flex-direction: column; justify-content: space-between; align-items: start; min-height: 120px; padding: 16px; }
+  .dankai .jikanwari li { min-height: 104px; padding: 12px; }
+  .dankai .jikanwari b { font-size: 24px; }
+  .hyoshita { display: grid; gap: 24px 48px; }
+  .hyoshita > * + * { margin-top: 0; }
+  .mokuji ul { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .dan-mokuji ol { grid-template-columns: repeat(5, 1fr); column-gap: 24px; }
+  .dan-mokuji li { border-bottom: 0; }
+  .buhin-gumi { grid-template-columns: 1fr 1fr; }
+  .buhin { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); }
+  .ran { grid-template-columns: 208px 1fr; }
+  .ran > div { max-width: 720px; }
+  .masu { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  /* 3つは2列に入れると1つだけ次の段に落ちる */
+  #ran-jikantai .masu { grid-template-columns: 1fr; }
+  .heya { grid-template-columns: 1fr 1fr; }
+  .susumi.gyo-narabi { grid-template-columns: 1fr; gap: 0; }
+  .gyo-narabi li { display: grid; grid-template-columns: 3fr 8fr; gap: 24px; padding-block: 24px; border-color: var(--sen); }
+  .gyo-narabi li:first-child { border-color: var(--sumi); }
+  .hitotsu:not(.zen) { grid-template-columns: 7fr 5fr; align-items: center; }
+  .zen > div { display: grid; grid-template-columns: 5fr 7fr; gap: 0 24px; }
+  .zen > div > * { grid-column: 2; }
+  .zen > div > h3 { grid-column: 1; grid-row: 1 / 4; }
+  .hitotsu:nth-of-type(even) > :first-child { order: 1; }
+  .hitotsu:nth-of-type(even) { grid-template-columns: 5fr 7fr; }
+  .hitotsu:not(.zen) > div:last-child { padding-left: 24px; }
+  .hitotsu:nth-of-type(even) > div:last-child { padding: 0 24px 0 0; }
+}
+
+@media (min-width: 1024px) {
+  .koshi { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .koshi > * + *, .koshi > * + :is(:has(> h2:first-child), :has(> h3:first-child)) { margin-top: 0; }
+  .koshi > .chuki { margin-top: 12px; }
+  .s1-4 { grid-column: 1 / 5; }
+  .s1-5 { grid-column: 1 / 6; }
+  .s1-6 { grid-column: 1 / 7; }
+  .s1-7 { grid-column: 1 / 8; }
+  .s1-8 { grid-column: 1 / 9; }
+  .s1-12 { grid-column: 1 / 13; }
+  .s5-8 { grid-column: 5 / 9; }
+  .s5-12 { grid-column: 5 / 13; }
+  .s6-12 { grid-column: 6 / 13; }
+  .s7-12 { grid-column: 7 / 13; }
+  .s8-12 { grid-column: 8 / 13; }
+  .s9-12 { grid-column: 9 / 13; }
+  .s10-12 { grid-column: 10 / 13; }
+  #ran-jikantai .masu { grid-template-columns: repeat(3, 1fr); }
+  #ran-jikantai .kakko { flex-basis: 100%; font-size: 14px; letter-spacing: 0; }
+  .shitsumon nav { position: sticky; top: 104px; align-self: start; }
+  .risuku-gyo li { grid-template-columns: 3fr 5fr 4fr; }
+  .risuku-gyo.futa li { grid-template-columns: 3fr 9fr; min-height: 0; }
+  .risuku-gyo li > :last-child:nth-child(2) { grid-column: 2 / -1; }
+  .kikan-bun { grid-template-columns: repeat(4, 1fr); }
+  .ryokin-atama { row-gap: 32px; grid-template-rows: auto 1fr; }
+  .ryokin-atama .sou4 { grid-row: 1 / 3; }
+  .chushi { row-gap: 64px; grid-template-rows: auto 1fr; }
+  .chushi > .s6-12 { grid-row: 1 / 3; }
+  .hashi { position: absolute; inset: 0 0 0 min(66.667%, 50% + 240px); display: flex; flex-direction: column; }
+  .hashi img { flex: 1; min-height: 0; object-fit: cover; }
+  .s1-6, .s1-7 { padding-right: 32px; }
+  .atama-setsu .yoko-bun { padding-top: 14px; }
+  .sougaku .yoko-bun { padding-top: 52px; }
+
+  .hayami { grid-template-columns: 1fr 1fr; }
+  .koumoku { grid-template-columns: repeat(3, 1fr); }
+  .koumoku.futa { grid-template-columns: 1fr 1fr; }
+  .koumoku:not(.futa) > :last-child:nth-child(3n + 1), .futa > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .koumoku > :last-child > p { max-width: 880px; }
+  .futazu .s1-5 { padding: 0; }
+  .futazu .zuhan, .futazu .zuhan img, .futazu .daishi-zu, .futazu .daishi-zu > svg { height: 100%; object-fit: cover; }
+  .oogaku { grid-template-columns: 4fr 3fr 3fr 2fr; }
+  .susumi.mittsu { grid-template-columns: repeat(3, 1fr); }
+  .mitsu-bun { grid-template-columns: repeat(3, 1fr); }
+  .soko { align-items: end; }
+  .news li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .hizuke { grid-column: 1 / 4; }
+  .hizuke + p { grid-column: 4 / 13; }
+}
+
+/* 紙の行の横に、説明を線でつなぐ */
+@media screen and (min-width: 1400px) {
+  .mitsumori-bun { display: none; }
+  .kami .kv > div, .hakko { position: relative; }
+  .soe { display: block; position: absolute; top: 0; left: calc(100% + 144px); width: 420px; padding-top: 11px; }
+  .soe::before { content: ""; position: absolute; top: 26px; right: calc(100% + 16px); width: 116px; border-top: 1px solid var(--sumi); }
+  .hakko .soe { padding-top: 20px; }
+  .hakko .soe::before { top: 35px; }
+}
+
+/* 列が細く、値が1行に入らない幅。治療の名前を値の上の行に出す */
+@media print, (min-width: 768px) and (max-width: 1199px) {
+  .yottsu, .yottsu tbody { display: block; }
+  .yottsu thead { display: none; }
+  .yottsu tr { display: grid; grid-template-columns: 96px 1fr 1.4fr 1.2fr; gap: 12px 24px; position: relative; padding-block: 20px; }
+  .yottsu tbody th { grid-column: 2 / 4; }
+  .yottsu th .shiretsu { position: absolute; top: 24px; left: 0; }
+  .hyo.yottsu tbody tr > * { padding: 0; }
+  .yottsu td:nth-child(3) { grid-column: 2; }
+  .yottsu td::before { content: attr(data-h); display: block; font-size: 14px; font-weight: 500; }
+  .hikaku tbody td, .hikaku tbody th, .hikaku thead th { padding-right: 12px; font-size: 14px; letter-spacing: 0; }
+  .hikaku .gaku { font-size: 18px; }
+  /* 1行に収めると隣の見出しに重なる幅 */
+  .maru-hyo thead .nwh { white-space: normal; }
+  .maru-hyo thead th { padding-right: 8px; font-size: 14px; letter-spacing: 0; text-wrap: wrap; }
+}
+
+/* 幅いっぱいの図を縮めると字が読めなくなるので、詰めて描いた図に替える */
+.nakahaba { display: none; }
+@media print, (min-width: 768px) and (max-width: 1199px) {
+  .daishi-zu .hiro:not(.michi) { display: none; }
+  .nakahaba { display: block; }
+  .heimen .ban { font-size: 18px; }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  :root { --dai: 40px; }
+  .omo-peji { --setsu: 28px; --gaku: 32px; }
+  .michi text { font-size: 20px; }
+  .zu .heya-na { font-size: 16px; }
+  .atama-setsu .s9-12 h1 { font-size: 36px; }
+  .dankai ol.jikanwari { padding: 16px; }
+  .dankai .jikanwari li { padding-inline: 6px; font-size: 14px; letter-spacing: 0; }
+  .mokuji ul { grid-template-columns: auto auto; }
+  .ashi nav a { letter-spacing: 0; white-space: nowrap; }
+  .ashi nav ul { grid-template-columns: auto auto; column-gap: 12px; }
+  .ninzu tbody th, .jikan td { font-size: 14px; }
+  .danmen text { font-size: 22px; }
+  .sou4 .gaku { font-size: 24px; }
+}
+
+/* 2列に並べた総額が、欄の右へはみ出す幅 */
+@media screen and (min-width: 1024px) and (max-width: 1279px) {
+  .hayami li { grid-template-columns: 112px 1fr; gap: 20px; }
+}
+
+@media screen and (min-width: 1024px) {
+  /* 最初の画面の下の端に、次の見出しをのぞかせる */
+  main > .erabu { padding-top: 64px; }
+  .js .erabu .w { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto; column-gap: 24px; }
+  .js .erabu h2, .js .erabu .tab, .js .erabu .naka { grid-column: 9 / 13; }
+  .js .erabu .zuhan { grid-column: 1 / 9; grid-row: 1 / 4; align-self: start; }
+  /* 注記は画像のすぐ下。右の欄の高さに引かれて離れないよう、画像と同じ区画に置いて画像の高さ（3/4）だけ下げる */
+  .js .erabu .chuki { grid-column: 1 / 9; grid-row: 1 / 4; margin: 0; padding-top: calc(75% + 12px); pointer-events: none; }
+  .js .erabu h2 { grid-row: 1; margin: -6px 0 16px; }
+  .js .erabu .tab { grid-row: 2; }
+  .js .erabu .naka { grid-row: 3; }
+  .js .erabu .ato { grid-column: 1 / -1; grid-row: 4; }
+  .js .erabu .tab label > span { padding-block: 12px; }
+}
+
+/* 切り替えが働かない時は、3つを横に並べる */
+@media screen and (min-width: 768px) {
+  :root:not(.js) .erabu .w { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 24px; }
+  :root:not(.js) .erabu .w > :not(.sochi) { grid-column: 1 / -1; }
+  :root:not(.js) .sochi + .sochi { margin-top: 0; }
+  :root:not(.js) .sochi .kv > div { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* 3つを同じ場所に重ねる。隠れている欄も高さを取り、替えた時に下が動かないようにする */
+@media screen {
+  .js .sochi { display: contents; }
+  .js .sochi:not(.mieru) :is(img, .hikidashi) { opacity: 0; }
+  .js .sochi:not(.mieru) .zuhan { pointer-events: none; }
+  .js .sochi:not(.mieru) .naka { visibility: hidden; }
+  .js .sochi .zuhan img { background: none; }
+  .js .sochi h3 { display: none; }
+  .js .sochi + .sochi { margin-top: 0; }
+  .js .sochi .naka { margin-top: 20px; }
+}
+
+@media screen and (max-width: 1023px) {
+  .js .erabu .w { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .js .erabu .zuhan { grid-area: 1 / 1; }
+  .js .erabu .chuki { grid-row: 2; }
+  .js .erabu h2 { grid-row: 3; margin: 32px 0 16px; }
+  .js .erabu .tab { grid-row: 4; }
+  .js .erabu .naka { grid-area: 5 / 1; }
+  .js .erabu .ato { grid-row: 6; }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  :root { --dai: 40px; --gaku: 24px; }
+  .omo-peji { --setsu: 28px; --gaku: 32px; }
+  .hashi { margin-top: 48px; }
+  .dankai .koumoku > :last-child { grid-column: 1 / -1; }
+  .hashi figcaption { padding-inline: var(--yoko); }
+  .hashi img { aspect-ratio: 3 / 2; object-fit: cover; }
+  .shuyaku img { height: auto; aspect-ratio: 16 / 9; }
+  .koshi .zuhan img, .erabu .zuhan img { aspect-ratio: 16 / 9; object-fit: cover; }
+  /* 16:9では下あご用の装置が下の端で切れる */
+  #dan-9 .zuhan img { aspect-ratio: 3 / 2; object-position: 50% 85%; }
+  .zu .heya-na { font-size: 21px; }
+  .danmen { max-width: 480px; }
+  .danmen text { font-size: 18px; }
+  .futazu .danmen text { font-size: 26px; }
+  .futazu { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .futazu:has(> .s1-5) { grid-template-columns: 7fr 10fr; }
+  .futazu .s1-5 text { font-size: 29px; }
+  .futazu > .chuki { grid-column: 1 / -1; margin-top: -8px; }
+  .futazu > * + * { margin-top: 0; }
+  .futazu .zuhan, .futazu .zuhan img, .futazu .daishi-zu { height: 100%; }
+  .futazu .daishi-zu > svg { height: 100%; }
+  .ran { grid-template-columns: 208px 1fr; }
+}
+
+@media screen and (min-width: 1400px) {
+  .buhin-gumi { grid-template-columns: 500px 548px 1fr; gap: 0; height: 520px; }
+  .buhin-gumi .zu.danmen { display: none; }
+  .buhin-gumi .zu.hikidasu { display: block; width: 100%; height: 520px; max-width: none; }
+  .buhin-gumi .zuhan { height: 520px; }
+  /* 図から出した線の高さに、ブラケットとワイヤーの説明を合わせる */
+  .buhin { grid-column: auto; grid-template-columns: 1fr; grid-template-rows: 104px 130px auto; gap: 0; padding: 51px 0 0 16px; background: var(--sekko); }
+}
+
+@media screen and (min-width: 1100px) {
+  .dan-atama { position: sticky; top: 104px; align-self: start; }
+  .atama { position: sticky; z-index: 10; top: 0; }
+}
+
+@media print, (max-width: 1099px) {
+  .menu { display: none; }
+  .hiraku { display: flex; }
+}
+
+@media print, (min-width: 768px) and (max-width: 1099px) {
+  :root { --yoko: 32px; --aki: 96px; }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1099px) {
+  .hyo:not(.yottsu) :is(th, td) { padding-right: 16px; letter-spacing: 0; }
+  .kaisu :is(th, td):not(:first-child) { width: 11%; padding-right: 8px; }
+  .hyo.yottsu-ko :is(th, td) { padding-right: 8px; font-size: 14px; }
+  .yottsu-ko .gaku { font-size: 18px; }
+}
+
+@media screen and (max-width: 767px) {
+  :root { --dai: 28px; --setsu: 24px; --gaku: 24px; --yoko: 24px; --aki: 80px; }
+  .omo-peji { --setsu: 24px; --gaku: 32px; }
+  body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); line-height: 1.8; }
+  section h2 { margin-bottom: 20px; }
+  .hiro { display: none; }
+  .oo { margin-top: 48px; }
+  .nidan, .uchiwake, .risuku .jiki + .jiki { margin-top: 56px; }
+
+  .atama .w { height: 56px; justify-content: space-between; }
+  .kyushin-obi { display: block; font-size: 13px; letter-spacing: 0; }
+  .atama .denwa, .atama .btn, .atama .hiraku { display: none; }
+  .zenmen-ue { height: 56px; }
+  .obi { display: grid; grid-template-columns: 60px 88px 1fr; position: fixed; z-index: 10; inset: auto 0 0; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--sumi); background: var(--shiro); }
+  .obi a { display: flex; align-items: center; justify-content: center; height: 60px; margin: 0; font-size: 16px; font-weight: 500; letter-spacing: 0; text-decoration: none; }
+  .obi .hiraku { border-inline: 1px solid var(--sumi); }
+  .obi-denwa { grid-template-columns: 1fr 1fr; }
+  .obi-denwa .hiraku { border-right: 0; }
+  .obi .kuro { background: var(--iro); color: var(--shiro); }
+  .obi a:active { background: var(--daishi); color: var(--sumi); }
+
+  .shuyaku img { height: min(82vw, 100svh - 430px); min-height: 260px; object-position: 50% 30%; }
+  .dai { padding-top: 16px; }
+  .dai > .setsumei { margin-top: 8px; padding-top: 0; }
+  main > .atama-setsu { padding-top: 40px; }
+  main > .nuri { padding-block: 64px; }
+
+  .btn { width: 100%; }
+  .kv > div { grid-template-columns: 112px 1fr; }
+  .kv dt { letter-spacing: 0; }
+  .atai > div { grid-template-columns: 72px 1fr; gap: 12px; }
+  .atai dd { font-size: 17px; letter-spacing: 0; }
+  .hikidashi { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .hikidashi text { font-size: 16px; }
+  .danmen text { font-size: 26px; }
+  .shitsumon details > div { padding-right: 0; }
+  .shitsumon nav { display: none; }
+  .kanryo { padding: 28px 24px; }
+
+
+  /* 比べる表は、行ごとのかたまりに組み替える */
+  .hyo:not(.jikan-tate, .futatsu, .uketsuke, .ninzu, .maru-hyo, .yottsu-ko, .hoso, .chigai) thead { display: none; }
+  .hyo:not(.jikan-tate, .futatsu, .uketsuke, .ninzu, .maru-hyo, .yottsu-ko, .hoso, .chigai) :is(tbody, tr, th) { display: block; }
+  .hyo:not(.jikan-tate, .futatsu, .uketsuke, .ninzu, .maru-hyo, .yottsu-ko, .hoso, .chigai) tbody tr { padding-block: 18px 14px; border-bottom: 1px solid var(--sumi); }
+  .hyo:not(.jikan-tate, .futatsu, .uketsuke, .ninzu, .maru-hyo, .yottsu-ko, .hoso, .chigai) tbody th { width: auto; padding: 0 0 6px; font-size: 18px; line-height: 1.6; letter-spacing: .02em; }
+  .hyo:not(.jikan-tate, .futatsu, .uketsuke, .ninzu, .maru-hyo, .yottsu-ko, .hoso, .chigai) td { display: grid; grid-template-columns: 128px 1fr; gap: 12px; align-items: baseline; padding: 6px 0; letter-spacing: 0; }
+  .hyo:not(.jikan-tate, .futatsu, .uketsuke, .ninzu, .maru-hyo, .yottsu-ko, .hoso, .chigai) td::before { content: attr(data-h); font-size: 14px; line-height: 1.6; font-weight: 500; }
+  /* 項目の名前か値が長い表では、名前を値の上に置く */
+  .hyo:is(.mittsu, .seisan) td { display: block; }
+  .hyo:is(.mittsu, .seisan) td::before { display: block; }
+  .hyo.yottsu tbody tr { padding-block: 14px 12px; }
+  .hyo.yottsu tbody td { grid-template-columns: 128px 1fr; padding-block: 0; font-size: 16px; line-height: 1.6; }
+  .yottsu .shiretsu { width: 64px; height: 48px; }
+  .hyo.yottsu tbody th { padding-block: 0 4px; }
+  .hyo tbody th, .hyo td { padding-block: 14px; padding-right: 12px; }
+  .futatsu tbody th { width: 46%; }
+  .hyo.futatsu thead th { padding-right: 0; letter-spacing: 0; }
+  .hyo.uchi tbody th { width: 38%; }
+  .futatsu .suji { letter-spacing: 0; }
+
+  .mokuji ul { grid-template-columns: 1fr 1fr; }
+  .mokuji li { display: flex; align-items: center; min-height: 44px; line-height: 1.5; }
+  .mokuji li.hiro { display: none; }
+  .dan-mokuji ol { grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  .dan-mokuji a { min-height: 44px; font-size: 14px; letter-spacing: 0; }
+  .ate, .hakko { flex-direction: column; gap: 4px; }
+  .kami-dai { margin-inline: calc(var(--yoko) * -1); padding: 24px 12px; }
+  .mishonin-setsu .koumoku { margin-inline: calc(var(--yoko) * -1); padding: 32px var(--yoko); }
+  .mishonin { margin-inline: calc(var(--yoko) * -1); margin-top: 56px; padding: 32px var(--yoko); }
+  .mishonin h3 { font-size: 20px; }
+  .mishonin > div, .risuku-bun { columns: 1; }
+  .zenhaba img { height: auto; }
+  .zenhaba + .w { margin-top: 40px; }
+  .hayami li { grid-template-columns: 72px 1fr; gap: 12px 16px; align-items: center; padding-block: 24px; }
+  .hayami li > div { display: contents; }
+  .hayami li > div > :not(h3) { grid-column: 1 / -1; margin-top: 0; }
+  .hayami .shiretsu { width: 72px; height: 54px; margin: 0; }
+  .hayami h3 { margin: 0; font-size: 18px; }
+  .maru-hyo thead th { padding: 8px 0; font-size: 12px; line-height: 1.4; letter-spacing: 0; }
+  .maru-hyo thead i { display: none; }
+  .maru-hyo thead th:not(:first-child) { width: 36px; }
+  .maru-hyo thead th:nth-child(4) { width: 86px; }
+  .maru-hyo thead th:first-child { width: auto; }
+  .maru-hyo tbody th { padding: 10px 8px 10px 0; font-size: 15px; line-height: 1.5; letter-spacing: 0; }
+  .maru-hyo td { height: 44px; padding: 0; }
+  .yottsu-ko, .yottsu-ko tbody, .yottsu-ko tr, .yottsu-ko th { display: block; }
+  .yottsu-ko thead { display: none; }
+  .yottsu-ko tr { padding-block: 16px; }
+  .yottsu-ko tr :is(th, td) { height: auto; padding: 0; }
+  .yottsu-ko td { display: inline-block; line-height: 1.7; }
+  .yottsu-ko td:nth-child(2) { display: block; }
+  .yottsu-ko td:nth-child(3) { margin-right: 16px; }
+  /* 数字を比べる表は、縦に積まずに細い列のまま見せる */
+  .hoso { table-layout: fixed; }
+  .hoso :is(th, td) { padding: 10px 8px 10px 0; font-size: 15px; line-height: 1.5; letter-spacing: 0; }
+  .hoso thead th { height: auto; font-size: 13px; vertical-align: bottom; }
+  .hoso :is(th, td):not(:first-child) { padding-right: 0; text-align: right; }
+  .hoso thead th:first-child { width: 38%; }
+  .hoso small { font-size: 13px; font-weight: 400; }
+  .chigai { table-layout: fixed; }
+  .hyo.chigai :is(th, td) { padding: 10px 8px 10px 0; font-size: 14px; line-height: 1.6; letter-spacing: 0; white-space: normal; }
+  .chigai thead th:first-child { width: 80px; }
+  .chigai .gaku { font-size: 14px; white-space: normal; }
+  .chigai .gaku small { margin: 0; font-size: inherit; }
+  .hyo.kojo :is(th, td):last-child { padding-left: 0; border-left: 0; }
+  .hyo.kojo td { display: block; }
+  .hyo.kojo td:empty { display: none; }
+  .hyo.kojo td::before { display: block; }
+  .kikan { flex-direction: column; gap: 16px; }
+  .kikan > div { width: calc(100% * var(--nagasa, 1)); }
+  .ten-sen { height: 28px; margin-top: 4px; }
+  .ten-sen i { width: 5px; height: 5px; translate: -50% -2px; }
+  main > .kikan-setsu { padding-block: 64px; }
+  .obi-hyo li { grid-template-columns: 1fr auto; gap: 0 16px; align-content: center; height: 64px; }
+  .obi-hyo i { grid-row: 2; grid-column: 1 / -1; height: 8px; margin-top: 4px; }
+  .hikaku-tate .gaku { font-size: 20px; }
+  .sou4 { margin-top: 32px; }
+  .sou4 li { flex-direction: column; gap: 0; align-items: flex-start; min-height: 0; padding-block: 12px; }
+  .hoshin { font-size: 20px; line-height: 1.7; }
+  .nenpu { height: var(--k); margin-top: 16px; }
+  .nenpu li { top: var(--k); left: 34px; grid-template-columns: 74px 1fr; font-size: 14px; letter-spacing: 0; }
+  main > .soudan { padding-bottom: 0; }
+  .hashi { margin-top: 40px; }
+  .hashi img { aspect-ratio: 3 / 2; object-fit: cover; }
+  .hashi figcaption { padding-inline: var(--yoko); }
+  .kami { padding: 28px 20px; }
+  .kami .kv > div { grid-template-columns: 1fr; gap: 2px; }
+  .dankai .w > ol > li { padding-block: 48px; }
+  .dankai .kv { border: 0; }
+  .dankai .kv > div { grid-template-columns: 64px 1fr; gap: 0 8px; padding: 3px 0; border: 0; }
+  .dan-mokuji small { margin: -8px 0 8px 32px; font-size: 13px; letter-spacing: 0; }
+  .kaisu-ko :is(th, td):not(:first-child) { text-align: center; }
+  .hyo.hoso.kaisu-ko td { padding-inline: 0; font-size: 14px; }
+  .kaisu-ko thead th:first-child { width: 28%; }
+  .kaisu-ko i { display: none; }
+  .kaisu-ko :is(th, td) { vertical-align: middle; }
+  .ninzu { table-layout: fixed; }
+  .hyo.ninzu :is(th, td) { padding: 10px 4px 10px 0; font-size: 14px; line-height: 1.5; letter-spacing: 0; }
+  .hyo.ninzu thead th { width: 12%; font-size: 12px; }
+  .ninzu .nwk { white-space: normal; }
+  .hyo.ninzu thead th:first-child { width: 40%; }
+  .hyo.ninzu thead th:nth-child(2) { width: 21%; }
+  .hyo.ninzu thead th:nth-child(3) { width: 16%; }
+  .maru-hyo .kumi th { padding-top: 20px; font-size: 17px; }
+  .maru-hyo small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; }
+  .risuku-gyo :is(h3, h4) { font-size: 18px; }
+  .risuku-gyo li { min-height: 0; }
+  .dankai h3 { font-size: 20px; gap: 8px; }
+  .dankai ol.jikanwari { padding: 16px; }
+  .ashi > .w:first-child { padding-top: 48px; }
+  .ashi nav ul { column-gap: 8px; }
+  .ashi nav a { display: inline-block; line-height: 44px; letter-spacing: 0; }
+}
+
+@media (max-width: 359px) {
+  .obi { grid-template-columns: 52px 76px 1fr; }
+  .obi a { font-size: 14px; }
+  .suji, .nw, .nwk, .gaku { white-space: normal; }
+  .dai h1 > span { font-size: 24px; }
+}
+
+@media print {
+  :root { --dai: 28px; --setsu: 21px; --gaku: 20px; }
+  /* 用紙の幅は画面の768pxより狭く、そのままでは2段の説明が細い列になるため、全体を縮めて列の幅を取る */
+  body { zoom: .84; }
+  .omo-peji { --setsu: 21px; --gaku: 22px; }
+  .hyo thead th, .hyo tbody th, .hyo td { font-size: 14px; letter-spacing: 0; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .obi, .hiraku, .zenmen, .skip, .tab, .btn, .mokuji, .dan-mokuji, .tsugi, .ko-tsugi, .tsugi-retsu, .ashi nav, .ashi .s5-8, .kyushin-obi { display: none; }
+  main > section { padding-top: 48px; }
+  main > .nuri { margin-top: 48px; padding-block: 32px; }
+  .shitsumon details::details-content { content-visibility: visible; block-size: auto; }
+  .shitsumon nav, .shitsumon summary::before, .shitsumon summary::after { display: none; }
+  .risuku-gyo li, .ran, .sochi, .zuhan, .koumoku > div, .hyo:not(.yottsu), .kv > div, .kami, .jikanwari, .rei, .shiki, .kensa li, .hayami li, .susumi li, .mishonin, .obi-hyo li, .risuku-bun > div, .kikan, .hitotsu, .nenpu, .kiyaku section, .koshi > div:has(> h2):has(> table), main > .nuri, .ashi, #dan-5, .jiki > p, section:has(.tsugi-retsu), section:not(:has(table, li, figure, h3)) { break-inside: avoid; }
+  h1, h2, h3, h4, .hyodai, .jiki > p { break-after: avoid; }
+  h3, .chu { font-size: 17px; }
+  .hyo tr { break-inside: avoid; }
+  .shuyaku img { height: 90mm; }
+  .zenhaba img { height: 50mm; }
+  .hashi img { width: auto; height: 45mm; }
+  .michi { height: 80mm; }
+  .daishi-zu:has(> .michi) { width: fit-content; }
+  .erabu .w { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 16px; }
+  .erabu .w > :not(.sochi) { grid-column: 1 / -1; }
+  .sochi + .sochi { margin-top: 0; }
+  .sochi .naka { margin-top: 12px; font-size: 13px; line-height: 1.6; }
+  .sochi .kv > div { grid-template-columns: 1fr; gap: 0; padding-block: 6px; }
+  .sochi .kv dd { font-size: 14px; }
+  .hikidashi { display: none; }
+  .ashi { margin-top: 32px; }
+  .ashi > .w:first-child { padding-top: 16px; }
+  .ashi .yago { margin-bottom: 0; }
+  .ashi .denwa > span:first-child { display: inline; }
+  .chuigaki { margin-top: 8px; padding-bottom: 0; font-size: 12px; }
+  .kami-dai { padding: 0; background: none; }
+  .kami { padding-block: 16px; font-size: 13px; line-height: 1.5; }
+  .kami .kv > div { padding-block: 2px; }
+  .kami h4 { margin: 8px 0 2px; }
+}

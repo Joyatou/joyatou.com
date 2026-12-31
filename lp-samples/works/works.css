@@ -55,8 +55,12 @@ p,li,dd,figcaption{line-break:strict;word-break:auto-phrase}
 h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
 .nw{white-space:nowrap}
 @supports not (word-break:auto-phrase){.nwp{white-space:nowrap}}
-@supports (word-break:auto-phrase){@media (max-width:767px){p,li,dd,figcaption{text-wrap:pretty}}}
-@media (max-width:767px){
+@supports (word-break:auto-phrase){@media screen and (max-width:767px){p,li,dd,figcaption{text-wrap:pretty}}}
+@media print{
+  h2,h3{break-after:avoid}
+  .works-point li,.works-sec figure:not(.works-fullfig){break-inside:avoid}
+}
+@media screen and (max-width:767px){
   main{padding:32px 16px 56px}
   h1{font-size:24px}
   .works-link{text-align:left}

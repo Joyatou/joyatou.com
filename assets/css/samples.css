@@ -52,7 +52,7 @@ main { padding-top: var(--bar); }
 
 .attendance .stage { padding: 0 calc(28 * var(--u)) calc(28 * var(--u)); }
 .orthodontics .stage { padding: calc(24 * var(--u)) calc(24 * var(--u)) 0; }
-.orthodontics .crop { --h: 322; }
+.orthodontics .crop { --y: 60; --h: 594; }
 .attendance .crop { --y: 56; --h: 384; }
 .wagashi .stage { padding: calc(28 * var(--u)) calc(50 * var(--u)) 0; }
 .wagashi .crop { --h: 592; }
