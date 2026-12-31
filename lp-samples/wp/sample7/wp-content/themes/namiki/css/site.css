@@ -939,7 +939,9 @@ button.btn { font: inherit; font-weight: 500; }
   .dan-mokuji small { margin: -8px 0 8px 32px; font-size: 13px; letter-spacing: 0; }
   .kaisu-ko :is(th, td):not(:first-child) { text-align: center; }
   .hyo.hoso.kaisu-ko td { padding-inline: 0; font-size: 14px; }
-  .kaisu-ko thead th:first-child { width: 28%; }
+  .hyo.hoso.kaisu-ko thead th { padding-inline: 0; font-size: 12px; line-height: 1.4; letter-spacing: 0; }
+  .kaisu-ko thead th:nth-child(4) { width: 86px; }
+  .kaisu-ko thead th:first-child { width: 24%; }
   .kaisu-ko i { display: none; }
   .kaisu-ko :is(th, td) { vertical-align: middle; }
   .ninzu { table-layout: fixed; }
