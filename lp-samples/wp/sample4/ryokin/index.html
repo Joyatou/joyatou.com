@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>料金｜ハカル勤怠</title>
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="dns-prefetch" href="//fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="https://fonts.gstatic.com/" crossorigin="" rel="preconnect">
+<meta name="description" content="基本料金は10名分を含めて月額3,300円（税込）。従業員数とオプションを選ぶと月額を計算できます。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../wp-content/themes/hakaru/img/icon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js")</script>
+
+<link rel="stylesheet" id="hakaru-fonts-css" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;display=swap" media="all">
+<link rel="stylesheet" id="hakaru-css" href="../wp-content/themes/hakaru/css/site.css?ver=2.0.0" media="all">
+<link rel="stylesheet" id="hakaru-wp-css" href="../wp-content/themes/hakaru/wp.css?ver=2.0.0" media="all">
+<script data-wp-strategy="defer" defer id="hakaru-js" src="../wp-content/themes/hakaru/js/site.js?ver=2.0.0"></script>
+<link rel="canonical" href="https://joyatou.com/lp-samples/wp/sample4/ryokin/">
+<style id="wp-block-paragraph-inline-css">
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:left;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em .1em 0 0;text-transform:uppercase}body.rtl .has-drop-cap:not(:focus):first-letter{float:none;margin-left:.1em}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=/wp-includes/blocks/paragraph/style.min.css */
+</style>
+
+</head>
+<body class="kasou">
+  <header class="atama">
+    <div class="waku">
+      <a class="na" href="../">ハカル勤怠</a>
+      <nav class="menu" aria-label="メニュー">
+          <a href="../kino/">機能</a>
+          <a href="./" aria-current="page">料金</a>
+          <a href="../jirei/">導入事例</a>
+          <a href="../nagare/">導入の流れ</a>
+          <a href="../shitsumon/">よくある質問</a>
+      </nav>
+      <a class="keika" href="../#kinmu" hidden><i></i><b>出勤中</b><span class="keika-na">勤務時間</span><span class="keika-ji" data-kiroku="jikan"></span></a>
+      <div class="atama-btn">
+        <a class="btn" href="../moushikomi/?kibou=shiryo">資料請求</a>
+        <a class="btn ki" href="../moushikomi/">無料で試してみる</a>
+      </div>
+      <a class="btn ki atama-ko" href="../moushikomi/">無料で試す</a>
+      <button class="hiraku" type="button" aria-haspopup="dialog">メニュー</button>
+      <noscript><a class="hiraku" href="#menu-shita">メニュー</a></noscript>
+    </div>
+  </header>
+  <dialog class="zenmen" aria-label="メニュー">
+    <div class="zenmen-atama">
+      <a class="na" href="../">ハカル勤怠</a>
+      <button class="tojiru" type="button">閉じる</button>
+    </div>
+    <nav aria-label="メニュー">
+        <a href="../kino/">機能</a>
+        <a href="./" aria-current="page">料金</a>
+        <a href="../jirei/">導入事例</a>
+        <a href="../nagare/">導入の流れ</a>
+        <a href="../shitsumon/">よくある質問</a>
+    </nav>
+    <a class="btn ki" href="../moushikomi/">無料で試してみる</a>
+    <a class="btn" href="../moushikomi/?kibou=shiryo">資料請求</a>
+    <div class="zenmen-ato">
+      <p class="sho">お電話でのお問い合わせ</p>
+      <p class="denwa"><a href="tel:0300000000">03-0000-0000</a></p>
+      <p class="sho">平日9:00〜18:00</p>
+      <p class="saki"><a class="tri" href="../kaisha/">会社概要</a></p>
+    </div>
+  </dialog>
+  <main>
+    <section class="kao">
+      <form class="waku masu keisan" data-tanka="{&quot;kihon&quot;:3300,&quot;juichi&quot;:330,&quot;option&quot;:110}" id="keisan">
+        <div class="hidari5 nyuryoku">
+          <div class="kao-bun">
+            <h1>料金</h1>
+            <p>月額は、従業員数と追加する<span class="nwp">オプションで</span>決まります。</p>
+            <p>契約は1か月単位です。<span class="nwp">表示している</span><span class="nwp">金額は</span><span class="nwp">すべて税込です。</span></p>
+          </div>
+          <h2>月額の計算</h2>
+          <label class="ko" for="ninzu">従業員数</label>
+          <p class="ninzu"><input id="ninzu" type="number" min="1" step="1" value="38" inputmode="numeric" autocomplete="off" aria-describedby="oosugi gokei"><span>名</span></p>
+          <p class="oosugi" id="oosugi" aria-live="polite"></p>
+          <div class="subu">
+            <input type="range" min="1" max="180" value="38" style="--ima:.2067" aria-label="従業員数" autocomplete="off">
+            <ul aria-hidden="true"><li style="--a:0">1名</li><li style="--a:.5531">100</li><li style="--a:.7765">300</li><li style="--a:1">500名</li></ul>
+          </div>
+          <fieldset>
+            <legend class="ko">オプション</legend>
+            <label><input type="checkbox" name="fuyo" autocomplete="off">有給休暇の自動付与</label>
+            <label><input type="checkbox" name="shift" autocomplete="off">シフト作成</label>
+          </fieldset>
+        </div>
+        <div class="migi6 shiki">
+          <dl>
+            <div data-gyo="kihon"><dt>基本料金（10名分）</dt><dd>3,300円</dd></div>
+            <div data-gyo="juichi"><dt>11名目以降<span>330円×<b class="nin">28</b>名</span></dt><dd>9,240円</dd></div>
+            <div data-gyo="fuyo" hidden><dt>有給休暇の自動付与<span>110円×<b class="nin">38</b>名</span></dt><dd>4,180円</dd></div>
+            <div data-gyo="shift" hidden><dt>シフト作成<span>110円×<b class="nin">38</b>名</span></dt><dd>4,180円</dd></div>
+          </dl>
+          <p class="gokei"><span>月額（税込）</span><output id="gokei" for="ninzu" aria-live="polite">12,540円</output></p>
+          <a class="btn ki" href="../moushikomi/" data-moushikomi>無料で試してみる</a>
+          <div data-toiawase hidden>
+            <a class="btn" href="../shitsumon/#toiawase">お問い合わせ</a>
+            <p class="denwa"><a href="tel:0300000000">03-0000-0000</a></p>
+            <p class="sho">平日9:00〜18:00</p>
+          </div>
+          <div class="chui">
+            <p class="joken">※その月に一度でも打刻した<span class="nwp">従業員の</span><span class="nwp">人数で</span>計算します。</p>
+            <p class="joken">※2台目以降の<span class="nwp">ICカードリーダーの</span><span class="nwp">料金は</span><span class="nwp">含まれていません。</span></p>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="setsu">
+      <div class="waku masu">
+        <div class="hidari6">
+          <h2>料金表</h2>
+          <table class="hyo kin">
+            <thead><tr><th scope="col">項目</th><th scope="col">料金（税込）</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">基本料金（10名分）</th><td>月額3,300円</td></tr>
+              <tr><th scope="row">11名目以降</th><td>1名につき月額330円</td></tr>
+              <tr><th scope="row"><span class="nwp">有給休暇の</span><span class="nwp">自動付与</span><span class="nwp">（オプション）</span></th><td>1名につき月額110円</td></tr>
+              <tr><th scope="row">シフト作成（オプション）</th><td>1名につき月額110円</td></tr>
+              <tr><th scope="row">給与計算ソフト用のCSV出力</th><td>無料</td></tr>
+              <tr><th scope="row">ICカード<span class="nwp">リーダー</span>（<span class="nwp">1拠点</span>に1台まで）</th><td>無料</td></tr>
+              <tr><th scope="row">ICカード<span class="nwp">リーダー</span><span class="nw">（同じ拠点の</span>2台目以降）</th><td>1台につき月額330円</td></tr>
+              <tr><th scope="row">初期設定の<span class="nwp">代行</span><span class="nwp">（労働時間</span><span class="nwp">制度</span>2種類まで）</th><td>無料</td></tr>
+              <tr><th scope="row">初期設定の<span class="nwp">代行</span><span class="nwp">（労働時間</span><span class="nwp">制度</span>3種類以上）</th><td>88,000円</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="migi6 hyo-migi">
+          <h3>従業員数ごとの月額</h3>
+          <table class="hyo kin yoretsu">
+            <thead><tr><th scope="col">従業員数</th><th scope="col">オプションなし</th><th scope="col">オプション1つ</th><th scope="col">オプション2つ</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">5名</th><td>3,300円</td><td>3,850円</td><td>4,400円</td></tr>
+              <tr><th scope="row">10名</th><td>3,300円</td><td>4,400円</td><td>5,500円</td></tr>
+              <tr><th scope="row">30名</th><td>9,900円</td><td>13,200円</td><td>16,500円</td></tr>
+              <tr><th scope="row">50名</th><td>16,500円</td><td>22,000円</td><td>27,500円</td></tr>
+              <tr><th scope="row">100名</th><td>33,000円</td><td>44,000円</td><td>55,000円</td></tr>
+              <tr><th scope="row">200名</th><td>66,000円</td><td>88,000円</td><td>110,000円</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="chui chui-retsu">
+            <p class="joken">※無料トライアル中の打刻は人数に<span class="nwp">含みません。</span></p>
+            <p class="joken">※月の途中で本契約を開始した場合、<span class="nwp">その月は</span><span class="nwp">開始後に</span><span class="nwp">打刻した</span>従業員の<span class="nwp">人数で</span>計算します。</p>
+            <p class="joken">※基本料金の日割りはありません。</p>
+            <p class="joken">※ICカードリーダーは、打刻用の<span class="nwp">パソコンに</span><span class="nwp">USBで</span>接続して使います。</p>
+            <p class="joken">※ICカードリーダーは貸し出しです。<span class="nwp">ご利用を</span><span class="nwp">終了する際は</span>当社へ<span class="nwp">ご返却ください。</span><span class="nwp">返送の</span><span class="nwp">送料は</span><span class="nwp">当社が</span><span class="nwp">負担します。</span></p>
+            <p class="joken">※ICカードリーダーが通常の使用で<span class="nwp">故障した場合は、</span><span class="nwp">無料で</span><span class="nwp">交換します。</span><span class="nwp">紛失した場合と、</span><span class="nwp">通常の</span><span class="nwp">使用以外で</span><span class="nwp"><span class="nw">破損した場合は</span></span>実費を<span class="nwp">ご負担いただきます。</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="setsu hai">
+      <div class="waku masu">
+        <h2 class="hidari4">初期設定の費用</h2>
+        <table class="migi8 hyo kazoe">
+          <caption>数え方の例</caption>
+          <thead><tr><th scope="col">会社の労働時間制度</th><th scope="col">種類</th><th scope="col"><span class="nw">初期設定の</span>費用</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">正社員も<span class="nwp">パートも</span>固定時間制</th><td>1種類</td><td>無料</td></tr>
+            <tr><th scope="row">事務所は<span class="nwp">固定時間制、</span>工場は<span class="nwp">1か月単位の</span><span class="nwp">変形労働時間</span>制</th><td>2種類</td><td>無料</td></tr>
+            <tr><th scope="row">上の2つに<span class="nwp">加えて、</span><span class="nwp">営業部が</span><span class="nwp">フレックス</span>タイム制</th><td>3種類</td><td>88,000円</td></tr>
+          </tbody>
+        </table>
+        <div class="migi8 kazoe-bun">
+          <p class="soroe">労働時間制度が3種類以上<span class="nwp">ある場合は、</span>初期設定の<span class="nwp">費用として</span><span class="nw">本契約の際に</span><span class="nwp">88,000円が</span>かかります。</p>
+          <p class="soroe">固定時間制、1か月単位の<span class="nwp">変形労働時間制、</span><span class="nwp">フレックスタイム制などを、</span><span class="nwp">それぞれ1種類と</span><span class="nwp">数えます。</span>正社員と<span class="nwp">パートのように</span><span class="nwp">雇用形態が</span><span class="nwp">違っても、</span>同じ制度で<span class="nwp">働いていれば</span>1種類です。</p>
+          <p class="soroe">ご契約後に就業規則が<span class="nwp">変わった場合も、</span><span class="nwp">導入担当が</span><span class="nwp">無料で</span>設定を<span class="nwp">変更します。</span><span class="nwp">制度を</span><span class="nwp">追加して、</span><span class="nwp">2種類以下から</span><span class="nwp">3種類以上に</span><span class="nw">なる場合は</span><span class="nw">88,000円が</span><span class="nwp">かかります。</span><span class="nwp">この費用の</span><span class="nwp">お支払いは</span><span class="nwp">1回だけで、</span><span class="nwp">4種類目からは</span><span class="nwp">追加の</span>費用が<span class="nwp">かかりません。</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="setsu shiharai">
+      <div class="waku">
+        <h2>お支払いと解約</h2>
+        <div class="masu">
+          <div>
+            <h3>お支払い方法</h3>
+            <p>お支払い方法は、<span class="nwp">クレジットカードと</span><span class="nwp">請求書払い</span><span class="nw">（銀行振込）から</span><span class="nwp">お選びいただけます。</span></p>
+            <p>請求書は適格請求書<span class="nwp">（インボイス）として、</span><span class="nwp">翌月の</span>初めに<span class="nwp">発行します。</span><span class="nwp">発行月の</span><span class="nwp">末日までに</span><span class="nwp">お振り込みください。</span><span class="nwp">振込手数料は</span><span class="nwp">お客様の</span><span class="nwp">ご負担となります。</span></p>
+          </div>
+          <div>
+            <h3>解約</h3>
+            <p>解約は管理画面から手続きできます。</p>
+            <p>お申し出のあった月の末日で<span class="nwp">契約が</span><span class="nwp">終了します。</span>月の途中で<span class="nwp">お申し出いただいた場合も、</span><span class="nwp">その月の</span><span class="nwp">料金は</span><span class="nwp">日割りにならず、</span><span class="nw">1か月分が</span>かかります。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="setsu tsuzuki">
+      <div class="waku masu">
+        <h2 class="hidari4"><span class="nwp">料金についての</span><span class="nw">よくある質問</span></h2>
+        <div class="shitsumon">
+                    <details>
+            <summary><h3>休職中で打刻のない<span class="nwp">従業員にも、</span><span class="nwp">料金は</span><span class="nwp">かかりますか？</span></h3><i></i></summary>
+            <div>
+<p class="wp-block-paragraph">いいえ、1か月を通して打刻が<span class="nwp">ない</span><span class="nwp">従業員は、</span>料金を計算する<span class="nwp">人数に</span>含みません。</p>
+
+
+
+<p class="wp-block-paragraph">オプションを利用しない場合、<span class="nwp">打刻した</span><span class="nwp">従業員が</span>10名以下の月は<span class="nwp">基本料金の</span><span class="nw">3,300円</span>です。</p>
+</div>
+          </details>
+	          <details>
+            <summary><h3>従業員が<span class="nwp">10名以下でも、</span><span class="nwp">オプションの</span><span class="nwp">料金は</span><span class="nwp">かかりますか？</span></h3><i></i></summary>
+            <div>
+<p class="wp-block-paragraph">はい、基本料金に含まれる<span class="nwp">10名分にも</span><span class="nwp">オプションの</span>料金がかかります。</p>
+
+
+
+<p class="wp-block-paragraph">10名でオプションを1つ<span class="nwp">追加した場合は</span><span class="nwp">月額<span class="nw">4,400円</span>です。</span></p>
+</div>
+          </details>
+	          <details>
+            <summary><h3>最低利用期間はありますか？</h3><i></i></summary>
+            <div>
+<p class="wp-block-paragraph">ありません。<span class="nw">1か月</span>ごとの<span class="nwp">契約なので、</span><span class="nwp"><span class="nw">1か月</span>だけの</span>利用もできます。</p>
+</div>
+          </details>
+	          <details>
+            <summary><h3>契約中に料金が<span class="nwp">変わることは</span><span class="nwp">ありますか？</span></h3><i></i></summary>
+            <div>
+<p class="wp-block-paragraph">料金を改定する場合は、3か<span class="nwp">月前までに</span><span class="nwp">メールで</span>お知らせします。</p>
+</div>
+          </details>
+	        </div>
+      </div>
+    </section>
+    <section class="annai annai-suji">
+      <div class="waku masu">
+        <div class="suji-bun">
+          <h2>従業員<b data-utsushi="nin">38</b>名の月額</h2>
+          <p class="kingaku"><b data-utsushi="kin">12,540円</b><small>（税込）</small></p>
+          <p data-utsushi="option">オプションなし</p>
+          <p class="saki"><a class="tri" href="#keisan">月額の計算へ戻る</a></p>
+        </div>
+        <div class="tameshi">
+          <h2>すべての機能を<span class="nwp">30日間無料で</span></h2>
+          <p>就業規則を<span class="nwp">送っていただければ、</span><span class="nwp">初期設定は</span>当社が行います。</p>
+          <p>お申し込みに<span class="nwp">クレジットカードの</span><span class="nwp">登録は</span><span class="nwp">必要ありません。</span></p>
+          <a class="btn ki" href="../moushikomi/">無料で試してみる</a>
+          <a class="btn" href="../moushikomi/?kibou=shiryo">資料請求</a>
+          <p class="sho">お電話でのお問い合わせ</p>
+          <p class="denwa"><a href="tel:0300000000">03-0000-0000</a></p>
+          <p class="sho">平日9:00〜18:00</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="ashi">
+    <div class="waku">
+      <div class="masu">
+        <div class="ashi-kaisha">
+          <p class="na">ハカル勤怠</p>
+          <p class="sho">ハカルワークス株式会社</p>
+          <p class="sho">東京都千代田区○○0-0-0</p>
+          <p class="sho">03-0000-0000（平日9:00〜18:00）</p>
+        </div>
+        <nav class="ashi-link" id="menu-shita" aria-label="フッター">
+          <ul>
+            <li><a href="../kino/">機能</a></li>
+            <li><a href="./">料金</a></li>
+            <li><a href="../jirei/">導入事例</a></li>
+            <li><a href="../nagare/">導入の流れ</a></li>
+            <li><a href="../shitsumon/">よくある質問</a></li>
+            <li><a href="../horei/">法令への対応</a></li>
+            <li><a href="../oshirase/">お知らせ</a></li>
+            <li><a href="../moushikomi/">資料請求・無料トライアル</a></li>
+            <li><a href="../kaisha/">会社概要</a></li>
+            <li><a href="../kiyaku/">利用規約</a></li>
+            <li><a href="../kojin/">個人情報の取扱い</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="ashi-chu sho">
+                <p>ハカル勤怠は架空のサービスです。<span class="nwp">会社名・人名・数字は</span>すべて架空で、<span class="nwp">このサイトは</span>制作の見本です。</p>
+                <p>サイト制作：常夜燈</p>
+        <p>© ハカルワークス株式会社</p>
+      </div>
+    </div>
+  </footer>
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/hakaru/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+</body>
+</html>

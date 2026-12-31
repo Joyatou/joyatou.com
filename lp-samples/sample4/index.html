@@ -1,889 +1,360 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>クラウド勤怠管理システム「ハカル勤怠」｜10名まで月3,300円</title>
-<meta name="description" content="中小企業向けのクラウド勤怠管理システム「ハカル勤怠」。打刻から申請・集計、給与ソフトへのCSV出力まで、これひとつで完結。10名まで月3,300円、労働時間制度2種類まで初期費用0円。30日間すべての機能を無料でお試しいただけます。">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="ハカル勤怠">
-<meta property="og:title" content="クラウド勤怠管理システム「ハカル勤怠」｜10名まで月3,300円">
-<meta property="og:description" content="打刻から申請・集計、給与ソフトへのCSV出力まで、これひとつで完結。10名まで月3,300円、30日間の無料トライアルつき。">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/svgs/solid/clock.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;700&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ハカル勤怠","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","offers":{"@type":"Offer","price":"3300","priceCurrency":"JPY"},"provider":{"@type":"Organization","name":"ハカルワークス株式会社"}}
-</script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" integrity="sha256-3h45mwconzsKjTUULjY+EoEkoRhXcOIU4l5YAw2tSOU=" crossorigin="anonymous">
-<style>
-:root{
-  --ink:#1e1e1e;--text:#333;--mute:#6b6b6b;--line:#e2e5e1;--bg:#fff;--gray:#f2f5ef;--pale:#f8faf0;
-  --main:#417703;--main-d:#365f01;--main-dd:#1f3300;
-  --sans:"IBM Plex Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;
-}
-*,::before,::after{box-sizing:border-box}
-html{scroll-padding-top:84px}
-body{margin:0;font-family:var(--sans);font-size:16px;font-weight:400;line-height:1.6;letter-spacing:.02em;color:var(--text);background:var(--bg);
-  font-feature-settings:"palt"}
-img{max-width:100%;height:auto;vertical-align:middle}
-a{color:inherit}
-h1,h2,h3,p,dl,dd,ul,figure{margin:0}
-ul{padding:0;list-style:none}
-.inner{max-width:1200px;margin:0 auto;padding:0 20px}
-:focus-visible{outline:2px solid var(--main);outline-offset:3px}
-
-.section .inner{padding-top:120px;padding-bottom:120px}
-.bg-gray{background:var(--gray)}
-.bg-green{background:var(--pale)}
-.h2_ttl{font-size:36px;font-weight:700;line-height:1.45;letter-spacing:.02em;color:var(--ink);text-align:center;margin-bottom:56px}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:50px;white-space:nowrap;
-  font-size:13px;font-weight:700;letter-spacing:.03em;text-decoration:none;transition:background .25s,color .25s}
-.btn:not(.btn-lg){line-height:1.4}
-.btn-lg{min-width:210px;min-height:52px;padding:0 30px;font-size:16px}
-.btn-primary{background:var(--main);color:#fff}
-.btn-primary.btn-lg{box-shadow:0 4px 0 var(--main-d)}
-.btn-primary:hover{background:var(--main-d)}
-.btn-default{background:#fff;color:var(--main);box-shadow:inset 0 0 0 2px var(--main)}
-.btn-default:hover{background:var(--pale)}
-
-.header{position:fixed;left:0;right:0;top:0;z-index:50;background:rgba(255,255,255,.96);box-shadow:0 1px 0 var(--line)}
-.header__inner{display:flex;align-items:center;gap:26px;max-width:1280px;height:72px;margin:0 auto;padding:0 20px}
-.header__logo{display:flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;flex:none}
-.header__logo .fa-solid{font-size:30px;color:var(--main)}
-.header__logo b{font-size:21px;font-weight:700;letter-spacing:.03em;color:var(--ink)}
-.header__logo small{display:block;font-size:12px;font-weight:400;color:var(--mute);letter-spacing:.02em;line-height:1.2}
-.header__lists{display:flex;gap:4px;margin-left:auto}
-.header__lists a{padding:8px 11px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
-.header__lists a:hover{color:var(--main)}
-.header__buttons{display:flex;gap:8px;flex:none}
-.header__hamburger{display:none}
-
-.main-visual{position:relative;padding:72px 0 0;background:linear-gradient(115deg,#f3f8e7 0%,#f3f8e7 58%,#edf5db 58.1%,#d7efbc 100%);overflow:hidden}
-.main-visual-stage{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:20px;max-width:1200px;margin:0 auto;padding:56px 20px 64px}
-.main-visual-title__label{display:inline-block;padding:3px 12px;background:var(--main-d);color:#fff;font-size:14px;font-weight:700;letter-spacing:.04em}
-.main-visual h1{font-size:46px;font-weight:700;line-height:1.35;letter-spacing:.02em;color:var(--ink);margin:16px 0 18px}
-.main-visual h1 small{display:block;font-size:26px;letter-spacing:.03em;color:var(--main-d);margin-bottom:6px}
-.description{font-size:16px;line-height:1.8}
-.cv-btn-band__ctn{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
-.app-mv-note{font-size:13px;color:var(--mute);margin-top:12px}
-.cmt{display:block;color:var(--text)}
-.product-main-visual-v8__img{position:relative}
-.product-main-visual-v8__img>img:first-child{width:100%;border-radius:8px;box-shadow:0 18px 40px rgba(20,60,40,.22);background:#fff}
-.product-main-visual-v8__img>img+img{position:absolute;right:-6px;bottom:-24px;width:26%;border-radius:14px;box-shadow:0 12px 26px rgba(20,60,40,.28);border:5px solid #1f2a26;background:#fff}
-.carousel{display:grid;grid-template-columns:1fr 1fr;padding:0 max(20px,calc((100% - 1160px)/2));border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
-.pickup-content{display:grid;grid-template-columns:1fr 120px;gap:18px;align-items:center;padding:22px 40px 22px 0}
-.pickup-content+.pickup-content{padding:22px 0 22px 40px;border-left:1px solid var(--line)}
-.pickup-content h2{font-size:17px;font-weight:700;margin:2px 0 4px}
-.pickup-content p{font-size:13px;color:var(--mute)}
-.pickup-content img{width:120px;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-
-.top2-logo-slider-v8__inner{padding:26px 0;overflow:hidden;background:#fff}
-.top2-logo-slider-v8__inner p{text-align:center;font-size:13px;color:var(--mute);margin-bottom:12px}
-.top2-logo-slider-v8__inner .logo-count{margin-bottom:2px}
-.logo-count b{font-size:20px;color:var(--ink)}
-.logo-count small{font-size:13px}
-.resultslogosautoplay{color:var(--mute)}
-.resultslogosautoplay:not(.slick-initialized){display:flex;gap:24px 56px;width:max-content;padding:0 16px}
-.resultslogosautoplay span{display:flex;align-items:center;gap:10px;height:30px;font-size:19px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
-.resultslogosautoplay.slick-initialized span{display:flex;margin-right:56px}
-.resultslogosautoplay .fa-solid{font-size:24px}
-/* 流すために並べた写しの6社は、止めて見せる時に隠す。slickは初期化の時に aria-hidden を書き換えるので、写しはクラスで選ぶ */
-.resultslogosautoplay:not(.slick-initialized) .logo-copy{display:none}
-
-.section:has(.worries_list) .inner{padding-bottom:60px}
-.worries_list{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:980px;margin:0 auto}
-.worries_list>li{display:flex;flex-direction:column;align-items:center;padding:36px 20px 26px;border-radius:50%;aspect-ratio:1;background:#f0f1ee;text-align:center;justify-content:center}
-.num{font-size:22px;font-weight:700;color:var(--ink)}
-.num small{font-size:13px;margin-right:4px}
-.worries_list>li p{width:100%;font-size:16px;font-weight:700;line-height:1.55;margin:8px 0 12px}
-.worries_list>li .fa-solid{font-size:46px;color:var(--mute)}
-.bg-brand{position:relative;background:var(--main);padding:116px 0 100px;color:#fff}
-.bg-brand::before{content:"";position:absolute;left:0;right:0;top:-1px;height:70px;background:#fff;border-radius:0 0 50% 50%/0 0 100% 100%}
-.wor2_item{position:relative;max-width:880px;margin:0 auto;padding:54px 50px 44px;border:2px solid #fff;border-radius:12px}
-.wor_ttl{position:absolute;left:50%;top:-18px;transform:translateX(-50%);padding:4px 22px;border-radius:30px;background:var(--ink);font-size:16px;font-weight:700;white-space:nowrap}
-.wor2_item li{display:flex;align-items:center;gap:16px;font-size:24px;font-weight:700;letter-spacing:.03em}
-.wor2_item li{text-wrap:balance}
-.wor2_item li+li{margin-top:22px}
-.wor2_item li b{flex:none;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--ink);font-size:18px;box-shadow:0 0 0 3px #fff}
-
-.reason__section{display:grid;grid-template-columns:5fr 6fr;gap:60px;align-items:center}
-.reason__section:nth-child(even){grid-template-columns:6fr 5fr}
-.reason__section+.reason__section{margin-top:90px}
-.reason__section:nth-child(even) .reason__imgarea{order:2}
-.reason__imgarea img{border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.12)}
-.reason__imgarea figcaption{margin-top:8px;font-size:13px;color:var(--mute)}
-.reason__section:last-child .reason__imgarea{display:flex;align-items:center;justify-content:center;padding:28px 0;border-radius:10px;background:var(--pale)}
-.reason__section:last-child .reason__imgarea img{width:auto;max-height:320px;border-radius:22px;border:7px solid #1f2a26;box-shadow:none}
-.reason__txtarea{position:relative}
-.reason__type_number{position:absolute;right:0;top:-44px;font-size:110px;font-weight:700;line-height:1;color:#eef1eb;z-index:-1}
-.reason__txtarea h3{font-size:26px;font-weight:700;line-height:1.5;color:var(--ink);margin-bottom:18px}
-.reason__txtarea h3 em{font-style:normal;color:var(--main)}
-.reason__txtarea p{line-height:1.85}
-.check-list{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 22px}
-.check-list li{position:relative;padding-left:24px;font-size:14px;font-weight:700}
-.check-list li::before{content:"\f00c";position:absolute;left:0;top:.1em;font:900 14px/1.4 "Font Awesome 6 Free";color:var(--main)}
-
-.vigor_item{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
-.vigor_item>div{grid-column:span 2;padding:34px 26px 28px;background:#fff;border-radius:10px}
-.vigor_item>div .fa-solid{display:flex;align-items:center;justify-content:center;width:64px;height:64px;margin:0 0 16px;border-radius:50%;background:#edf5db;color:var(--main);font-size:28px}
-.vigor_item>div h3{font-size:18px;font-weight:700;margin-bottom:10px;color:var(--ink)}
-.vigor_item>div p{font-size:14px;line-height:1.75}
-.vigor_item>div:nth-last-child(-n+2){grid-column:span 3}
-
-.app-achievement-contents{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.app-achievement-contents div{padding:30px 14px;background:#fff;text-align:center}
-.app-achievement-contents b{display:block;font-size:46px;line-height:1.1;color:var(--main)}
-.app-achievement-contents b small{font-size:16px;color:var(--ink);margin-left:2px}
-.app-achievement-contents p{font-size:13px;color:var(--mute);margin-top:8px}
-.app-achievement-note,.c-note{font-size:13px;color:var(--mute);margin-top:14px}
-
-.results-case-slider__item{display:grid;grid-template-columns:320px 1fr;gap:40px;padding:36px 0;border-top:1px solid var(--line)}
-.results-case-slider__item:last-of-type{border-bottom:1px solid var(--line)}
-.results-case-slider__item img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
-.results-case-slider__detail{display:inline-block;padding:2px 10px;background:var(--pale);color:var(--main-d);font-size:13px;font-weight:700}
-.results-case-slider__item blockquote{position:relative;margin:12px 0 8px;padding-left:48px;font-size:23px;font-weight:700;line-height:1.55;color:var(--ink)}
-.results-case-slider__item blockquote::before{content:"“";position:absolute;left:0;top:-14px;font-family:Georgia,serif;font-size:72px;line-height:1;color:#e8c341}
-.results-case-slider__company{font-size:14px;font-weight:700}
-.sec-case-card-bfaf{display:flex;align-items:center;gap:18px;margin:16px 0 10px;padding:14px 20px;background:#fff;border-radius:8px;width:fit-content}
-.sec-case-card-bfaf span{font-size:13px;color:var(--mute);display:block}
-.sec-case-card-bfaf b{font-size:28px;color:var(--ink)}
-.sec-case-card-bfaf b small{font-size:14px}
-.sec-case-card-bfaf>div:last-child b{color:var(--main)}
-.sec-case-card-bfaf i{font-style:normal;font-size:22px;color:var(--mute)}
-.results-case-slider__item p:not([class]){font-size:13px;color:var(--mute)}
-
-#price{background:var(--main-d)}
-#price .h2_ttl{color:#fff}
-.price_item{position:relative;max-width:900px;margin:0 auto;padding:48px 50px 40px;background:#fff;border-radius:14px}
-.price_icon{position:absolute;right:-24px;top:-34px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:108px;height:108px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:700;line-height:1.3;text-align:center}
-.price_icon b{font-size:34px;line-height:1}
-.price_icon b small{font-size:13px}
-.price_list{text-align:center;padding-bottom:26px;border-bottom:2px dashed var(--line)}
-.price_list p{width:fit-content;margin:0 auto;font-weight:700}
-.price_list strong{display:block;font-size:66px;line-height:1.1;color:var(--main)}
-.price_list strong small{font-size:22px;color:var(--ink);margin-left:4px}
-.price-table__option{width:100%;margin-top:22px;border-collapse:collapse;font-size:14px}
-.price-table__option th,.price-table__option td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}
-.price-table__option thead th{font-size:13px;color:var(--mute);font-weight:700}
-.price-table__option tr>:first-child{width:190px}
-.price-table__option td:nth-child(2){font-weight:700;white-space:nowrap}
-.price-table__ttl{max-width:900px;margin:30px auto 0;color:#fff;font-weight:700}
-.price-table{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px;margin:10px auto 0}
-.price-table div{padding:20px 22px;background:#fff;border-radius:10px}
-.price-table h3{font-size:14px;font-weight:700;color:var(--mute)}
-.price-table b{display:block;font-size:32px;color:var(--ink);margin:4px 0}
-.price-table b small{font-size:14px}
-.price-table p{font-size:13px;color:var(--mute);line-height:1.6}
-.small_txt{max-width:900px;margin:20px auto 0;font-size:14px;color:#f3f8e7;line-height:1.8}
-
-.step_r{position:relative;max-width:760px;margin:0 auto}
-.step_r::before{content:"";position:absolute;left:66px;top:0;bottom:0;width:4px;margin-left:-2px;background:#e8c341}
-.step_box{position:relative;display:grid;grid-template-columns:80px 1fr;gap:18px;align-items:start;padding:24px 26px;background:#fff;border-radius:10px}
-.step_box+.step_box,.step_on+.step_box{margin-top:18px}
-.step_box_icon{text-align:center;font-weight:700;color:var(--ink)}
-.step_box_icon small{display:block;width:fit-content;margin:0 auto 6px;padding:0 10px;line-height:1.5;border-radius:20px;background:#e8c341;font-size:12px;letter-spacing:.1em}
-.step_box_icon b{display:block;font-size:30px;line-height:1}
-.step_box h3{font-size:19px;font-weight:700;margin-bottom:4px;color:var(--ink)}
-.step_box p{font-size:14px;line-height:1.75}
-.step_on{position:relative;display:block;width:fit-content;margin:18px 0 0;padding:6px 26px;border-radius:30px;background:var(--ink);color:#fff;font-size:14px;font-weight:700}
-
-.row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.content-container{padding:28px 26px;border:1px solid var(--line);border-top:4px solid var(--main);background:#fff}
-.content-container:last-child{grid-column:1/-1}
-.content-container h3{font-size:18px;font-weight:700;margin-bottom:12px;color:var(--ink)}
-.content-container p{font-size:14px;line-height:1.8}
-.content-container p+p{margin-top:10px}
-.law-limit{margin-top:14px;font-size:14px;line-height:1.7}
-.law-limit div{display:grid;grid-template-columns:320px 1fr;gap:24px;padding:12px 0;border-top:1px solid var(--line)}
-.law-limit dt{font-weight:700;color:var(--ink)}
-
-.faq_item{max-width:960px;margin:0 auto;border-top:1px solid var(--line)}
-.faq_list{border-bottom:1px solid var(--line);background:#fff}
-.faq_list summary{position:relative;display:block;padding:20px 56px 20px 50px;font-weight:700;cursor:pointer;list-style:none}
-.faq_list summary::-webkit-details-marker{display:none}
-.faq_list summary::before{content:"Q.";position:absolute;left:18px;top:19px;color:var(--main)}
-.faq_list summary::after,.legal summary::after{content:"+";position:absolute;right:22px;top:calc(50% - 2px);transform:translateY(-50%);font-size:24px;font-weight:400;line-height:1;color:var(--mute)}
-.faq_list[open] summary::after,.legal[open] summary::after{content:"−"}
-.faq_list p{max-width:780px;padding:0 30px 22px 50px;font-size:14px;line-height:1.85}
-
-#news .inner{padding-top:64px;padding-bottom:64px}
-.news_list{max-width:960px;margin:0 auto;border-top:1px solid var(--line)}
-.news_list li{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:20px 12px;border-bottom:1px solid var(--line);font-size:14px}
-.news_list time{font-size:13px;color:var(--mute)}
-
-.footer-cta__items{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.footer-cta__item{display:flex;flex-direction:column;align-items:flex-start;padding:30px 24px;border-radius:10px;background:#fff}
-.footer-cta__item .fa-solid{display:flex;align-items:center;justify-content:center;width:66px;height:66px;margin:0 0 10px;border-radius:50%;background:#edf5db;color:var(--main);font-size:28px}
-.footer-cta__item h3{font-size:18px;font-weight:700;margin-bottom:8px}
-.footer-cta__item p{font-size:14px;margin-bottom:16px;line-height:1.75}
-.footer-cta__item b{display:block;font-size:clamp(20px,2.4vw,26px);white-space:nowrap;color:var(--main-d);margin:6px 0}
-.footer-cta__item b a{display:inline-block;padding:6px 0;text-decoration:none}
-.footer-cta__item .btn{margin-top:auto}
-
-.global-signup-form{max-width:760px;margin:48px auto 0;padding:40px 44px;border-radius:12px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.06);accent-color:var(--main)}
-.global-signup-form label,.global-signup-form legend{display:block;font-size:14px;font-weight:700;margin:16px 0 6px;padding:0}
-.global-signup-form fieldset{border:0;margin:0;padding:0}
-.global-signup-form .fg__radio-group-ctn{display:flex;flex-wrap:wrap;gap:0 22px;font-size:16px}
-.global-signup-form .fg__radio-group-ctn label{display:flex;align-items:center;gap:6px;min-height:44px;margin:0;font-weight:400}
-.global-signup-form .fg__radio-group-ctn input,.global-signup-form .agreement input{width:18px;height:18px;margin:0;flex:none}
-.global-signup-form input,.global-signup-form select{width:100%;padding:11px 12px;border:1px solid #cdd3cd;border-radius:6px;font:inherit;font-size:16px;background:#fff}
-.global-signup-form .must{margin-left:8px;padding:2px 7px;border-radius:3px;background:var(--main);color:#fff;font-size:12px;font-weight:700;letter-spacing:.03em}
-.global-signup-form .agreement{display:flex;align-items:center;min-height:44px;margin-top:10px;font-weight:400}
-.global-signup-form .agreement input{margin-right:8px}
-.global-signup-form .agreement a{padding:11px 0}
-.global-signup-form button{display:flex;width:100%;margin-top:22px;border:0;cursor:pointer;font-family:inherit}
-.memo-section{font-size:13px;color:var(--mute);margin-top:10px;text-align:center}
-.legal{max-width:960px;margin:0 auto;border-bottom:1px solid var(--line);background:#fff;font-size:13px}
-.global-signup-form+.legal{margin-top:44px;border-top:1px solid var(--line)}
-.legal summary{position:relative;display:block;padding:16px 56px 16px 18px;font-size:14px;font-weight:700;cursor:pointer;list-style:none}
-.legal summary::-webkit-details-marker{display:none}
-.legal dl div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:10px 18px;border-top:1px solid var(--line)}
-
-.footer{background:var(--main-dd);color:#e6ecd9;font-size:13px}
-.footer__box{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;max-width:1200px;margin:0 auto;padding:54px 20px 36px}
-.footer__logo{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;color:#fff;margin-bottom:12px}
-.footer__logo .fa-solid{font-size:28px;color:#cfe3a8}
-.footer__nav{display:grid;grid-template-columns:repeat(3,auto);grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:4px 28px}
-.footer__nav a{display:block;padding:4px 0;text-decoration:none}
-.app-footer-note{max-width:1200px;margin:0 auto;padding:0 20px 24px;font-size:12px;color:#c3d0ad}
-.copy{padding:14px;text-align:center;font-size:12px;background:#172600;color:#c3d0ad}
-
-.scrollanime{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
-.scrollanime.fadeInDown{opacity:1;transform:none}
-
-.banner-modal-btn{display:none}
-@media (max-width:1240px){
-  .main-visual h1{font-size:36px}
-  .main-visual h1 small{font-size:22px}
-  .header__lists{display:none}
-  .header__buttons{margin-left:auto}
-  .header__hamburger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
-  .header__hamburger .fa-solid{font-size:24px;color:var(--ink)}
-  .header__lists.active{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:72px;background:#fff;padding:10px 20px 18px;box-shadow:0 8px 14px rgba(0,0,0,.08)}
-  .header__lists.active a{padding:12px 11px}
-}
-@media (max-width:1023px){
-  .reason__section,.reason__section:nth-child(even){gap:32px}
-  .reason__txtarea{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
-  .reason__txtarea>:not(.reason__type_number):not(h3){grid-column:1/-1}
-  .reason__type_number{position:static;font-size:32px;color:var(--main)}
-  .reason__txtarea h3{font-size:21px;margin-bottom:0}
-  .reason__txtarea p{margin-top:14px}
-  .footer__box{grid-template-columns:1fr}
-  .vigor_item{grid-template-columns:repeat(2,1fr)}
-  .vigor_item>div,.vigor_item>div:nth-last-child(-n+2){grid-column:auto}
-  .row{grid-template-columns:1fr}
-  .worries_list{gap:16px}
-  .worries_list>li{padding:20px 12px}
-  .worries_list>li p{font-size:14px;margin:4px 0 8px}
-  .worries_list>li p br{display:none}
-  .worries_list>li .fa-solid{font-size:36px}
-  .price_icon{right:-8px}
-  .footer-cta__item .btn{width:100%;min-width:0;padding:0 12px}
-}
-@media screen and (max-width:767px){
-  .section .inner{padding-top:80px;padding-bottom:80px}
-  .h2_ttl{font-size:24px;margin-bottom:34px}
-  .header__inner{height:60px}
-  .header__buttons{display:none}
-  .header__hamburger{margin-left:auto}
-  .header__lists.active{top:60px}
-  .header__logo small{display:none}
-  .main-visual{padding-top:60px;background:#f3f8e7}
-  .main-visual-stage{grid-template-columns:1fr;padding:30px 18px 56px}
-  .main-visual h1{font-size:29px}
-  .main-visual h1 small{font-size:18px}
-  .cv-btn-band__ctn .btn{flex:1 1 100%}
-  .carousel{grid-template-columns:1fr;padding:0 18px}
-  .pickup-content,.pickup-content+.pickup-content{padding:18px 0;grid-template-columns:1fr 90px}
-  .pickup-content+.pickup-content{border-left:0;border-top:1px solid var(--line)}
-  .worries_list{grid-template-columns:1fr;max-width:none;gap:10px}
-  .worries_list>li{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"icon no" "icon text";align-items:center;column-gap:14px;aspect-ratio:auto;border-radius:12px;padding:14px 16px;text-align:left}
-  .worries_list>li .fa-solid{grid-area:icon;font-size:34px;text-align:center}
-  .num{grid-area:no;font-size:15px}
-  .worries_list>li p{grid-area:text;margin:0;font-size:16px}
-  .worries_list>li p br{display:none}
-  .logo-count small{display:block}
-  .wor2_item{padding:44px 20px 30px}
-  .wor2_item li{font-size:16px;gap:12px}
-  .wor2_item li b{width:42px;height:42px;font-size:15px}
-  .reason__section,.reason__section:nth-child(even){grid-template-columns:1fr;gap:26px}
-  .reason__section:nth-child(even) .reason__imgarea{order:0}
-  .reason__section+.reason__section{margin-top:60px}
-  .vigor_item,.row,.footer-cta__items,.price-table,.law-limit div{grid-template-columns:1fr}
-  .law-limit div{gap:2px}
-  .vigor_item{gap:12px}
-  .vigor_item>div{display:grid;grid-template-columns:44px 1fr;column-gap:14px;padding:18px}
-  .vigor_item>div .fa-solid{grid-row:span 2;width:44px;height:44px;margin:0;font-size:20px}
-  .vigor_item>div h3{font-size:16px;margin-bottom:4px}
-  .app-achievement-contents{grid-template-columns:1fr}
-  .app-achievement-contents div{display:flex;align-items:center;gap:16px;padding:16px 20px;text-align:left}
-  .app-achievement-contents b{flex:none;width:112px;font-size:34px}
-  .app-achievement-contents p{margin-top:0}
-  .results-case-slider__item{grid-template-columns:1fr;gap:18px}
-  .results-case-slider__item blockquote{font-size:18px;padding-left:44px}
-  .price_item{padding:44px 18px 28px}
-  #price .h2_ttl{margin-bottom:48px}
-  .price_icon{top:-40px;width:90px;height:90px}
-  .price_list strong{font-size:46px}
-  .price-table__option thead{display:none}
-  .price-table__option tr{display:grid;grid-template-columns:1fr auto;padding:10px 0;border-bottom:1px solid var(--line)}
-  .price-table__option td,.price-table__option th{border:0;padding:2px 4px}
-  .price-table__option tr>:first-child{width:auto}
-  .price-table__option td:last-child{grid-column:1/-1;font-size:13px;color:var(--mute)}
-  .step_r::before{left:49px}
-  .step_box{grid-template-columns:62px 1fr;row-gap:8px;padding:18px;align-items:center}
-  .step_box>div{display:contents}
-  .step_box p:not(.step_box_icon){grid-column:1/-1}
-  .faq_list p{padding:0 18px 22px}
-  .news_list li{grid-template-columns:1fr;gap:2px}
-  .footer-cta__item{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:center;padding:18px}
-  .footer-cta__item .fa-solid{width:44px;height:44px;margin:0;font-size:20px}
-  .footer-cta__item h3{margin:0}
-  .footer-cta__item>:not(.fa-solid):not(h3){grid-column:1/-1}
-  .footer-cta__item p{margin:10px 0 12px}
-  .footer-cta__item b{margin:0}
-  .global-signup-form{padding:26px 18px}
-  .legal dl div{grid-template-columns:1fr;gap:2px}
-  .footer__nav{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(6,auto);gap:0 28px}
-  .footer__nav a{padding:12px 0}
-  .banner-modal-btn{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;visibility:hidden;transform:translateY(100%);transition:transform .25s,visibility .25s}
-  .banner-modal-btn.active{visibility:visible;transform:none}
-  .banner-modal-btn a{display:flex;align-items:center;justify-content:center;height:54px;font-weight:700;text-decoration:none}
-  .banner-modal-btn a:first-child{background:#fff;color:var(--main);box-shadow:inset 0 2px 0 var(--main)}
-  .banner-modal-btn a:last-child{background:var(--main);color:#fff}
-  .footer{padding-bottom:54px}
-  .section:has(.worries_list) .inner{padding-bottom:40px}
-  .reason__section:last-child .reason__imgarea img{max-height:400px}
-}
-@media (prefers-reduced-motion:reduce){
-  .scrollanime{opacity:1;transform:none;transition:none}
-  .banner-modal-btn{transition:none}
-  .resultslogosautoplay:not(.slick-initialized){flex-wrap:wrap;justify-content:center;width:auto}
-}
-/* 止めて見せる6社は、中央そろえの折り返しだと390pxで1・2・2・1社、1024pxで5・1社に崩れるので、1行に収まらない幅では2列か3列の格子にする */
-@media screen and (max-width:767px){
-  .resultslogosautoplay:not(.slick-initialized){display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:16px 24px;width:auto}
-  .resultslogosautoplay:not(.slick-initialized) span{font-size:min(19px,4.2vw)}
-}
-@media screen and (min-width:768px) and (max-width:1199px){
-  .resultslogosautoplay:not(.slick-initialized){display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;gap:16px 56px;width:auto}
-}
-@media print{
-  /* 左右を狭くするのは、既定の余白だと紙の幅が767px以下と判定され、並びが携帯用に変わるため */
-  @page{margin:10mm 5mm}
-  /* Chromeの印刷は背景を既定で外すので、色の帯に置いた白い文字が紙に溶ける。背景も印刷させる */
-  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .scrollanime{opacity:1!important;transform:none!important}
-  .header{position:static}
-  .main-visual{padding-top:0}
-  .top2-logo-slider-v8__inner{break-inside:avoid}
-  .resultslogosautoplay:not(.slick-initialized),.resultslogosautoplay .slick-track{display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;gap:16px 56px;width:auto}
-  .resultslogosautoplay .slick-track{transform:none!important;transition:none!important;width:auto!important}
-  .resultslogosautoplay .slick-track::before,.resultslogosautoplay .slick-track::after{display:none}
-  .resultslogosautoplay.slick-initialized span{margin-right:0}
-  .resultslogosautoplay .slick-cloned,.resultslogosautoplay .logo-copy{display:none!important}
-  .banner-modal-btn,.header__hamburger{display:none!important}
-  /* ページの境で、見出しだけが残ることと、カードや表の行が割れることを防ぐ */
-  body{zoom:.88}
-  h1,h2,h3,h4{break-inside:avoid;break-after:avoid}
-  label,summary{break-after:avoid}
-  tr,figure,img,summary,footer,dl>div,form :has(>input,>select,>textarea){break-inside:avoid}
-  details::details-content{content-visibility:visible;block-size:auto}
-  summary::after{display:none!important}
-  details{break-inside:avoid}
-  p,dd{orphans:3;widows:3}
-  .section .inner,.bg-brand{padding-block:40px}
-  .wor2_item,.worries_list,.reason__section,.vigor_item>div,.results-case-slider__item,.price_item,.step_box,.content-container,.footer-cta__item,.price-table>div,.app-achievement-contents,.news_list li{break-inside:avoid}
-  .reason__section+.reason__section{margin-top:40px}
-}
-@media print and (max-width:599px){
-  .resultslogosautoplay:not(.slick-initialized),.resultslogosautoplay .slick-track{grid-template-columns:repeat(2,max-content);gap:16px 24px}
-}
-body{line-break:strict}
-p,li,dd,dt,th,td,figcaption,summary,blockquote{text-wrap:pretty}
-h1,h2,h3{text-wrap:balance}
-.nw{white-space:nowrap}
-@supports not (word-break:auto-phrase){.nwp{white-space:nowrap}}
-a[href^="tel:"]{white-space:nowrap}
-a[href^="https://creativecommons.org"]{white-space:nowrap}
-h1,h2,h3,blockquote,.wor2_item li,.check-list li,.vigor_item>div p{word-break:auto-phrase}
-.description,.app-mv-note,.c-note,.app-achievement-note,.pickup-content p,.reason__txtarea p,.app-achievement-contents p,.results-case-slider__item p,.price_list p,.price-table p,.price-table__option th,.faq_list summary,.footer-cta__item p,.news_list p,.legal dt{text-wrap:balance;word-break:auto-phrase}
-.worries_list>li p,.step_box p,.small_txt,.content-container p,.law-limit dt,.law-limit dd,.faq_list p,.legal dd,.price-table__option td,.app-footer-note{word-break:auto-phrase}
-</style>
-<noscript><style>.scrollanime,.banner-modal-btn{opacity:1;transform:none}.banner-modal-btn{visibility:visible}.resultslogosautoplay:not(.slick-initialized){flex-wrap:wrap;justify-content:center;width:auto}</style></noscript>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ハカル勤怠｜就業規則に合わせて初期設定を代行するクラウド勤怠管理</title>
+  <meta name="description" content="中小企業向けのクラウド勤怠管理サービス。ICカード、スマートフォン、パソコンの打刻を自動で集計します。10名まで月額3,300円（税込）。">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-
-<header class="header">
-  <div class="header__inner">
-    <a class="header__logo" href="#top"><i class="fa-solid fa-clock" aria-hidden="true"></i><span><b>ハカル勤怠</b><small>ハカルワークス株式会社</small></span></a>
-    <nav class="header__lists" id="gnav" aria-label="ページ内の案内">
-      <a class="gtm-nav" href="#reason">選ばれる理由</a>
-      <a class="gtm-nav" href="#function">機能一覧</a>
-      <a class="gtm-nav" href="#case">導入事例</a>
-      <a class="gtm-nav" href="#price">料金プラン</a>
-      <a class="gtm-nav" href="#flow">導入までの流れ</a>
-      <a class="gtm-nav" href="#law">法令への対応</a>
-      <a class="gtm-nav" href="#faq">よくある質問</a>
+  <header class="atama">
+    <div class="waku">
+      <a class="na" href="index.html" aria-current="page">ハカル勤怠</a>
+      <nav class="menu" aria-label="メニュー">
+          <a href="kino.html">機能</a>
+          <a href="ryokin.html">料金</a>
+          <a href="jirei.html">導入事例</a>
+          <a href="nagare.html">導入の流れ</a>
+          <a href="shitsumon.html">よくある質問</a>
+      </nav>
+      <a class="keika" href="index.html#kinmu" hidden><i></i><b>出勤中</b><span class="keika-na">勤務時間</span><span class="keika-ji" data-kiroku="jikan"></span></a>
+      <div class="atama-btn">
+        <a class="btn" href="moushikomi.html?kibou=shiryo">資料請求</a>
+        <a class="btn ki" href="moushikomi.html">無料で試してみる</a>
+      </div>
+      <a class="btn ki atama-ko" href="moushikomi.html">無料で試す</a>
+      <button class="hiraku" type="button" aria-haspopup="dialog">メニュー</button>
+      <noscript><a class="hiraku" href="#menu-shita">メニュー</a></noscript>
+    </div>
+  </header>
+  <dialog class="zenmen" aria-label="メニュー">
+    <div class="zenmen-atama">
+      <a class="na" href="index.html" aria-current="page">ハカル勤怠</a>
+      <button class="tojiru" type="button">閉じる</button>
+    </div>
+    <nav aria-label="メニュー">
+        <a href="kino.html">機能</a>
+        <a href="ryokin.html">料金</a>
+        <a href="jirei.html">導入事例</a>
+        <a href="nagare.html">導入の流れ</a>
+        <a href="shitsumon.html">よくある質問</a>
     </nav>
-    <div class="header__buttons">
-      <a class="btn btn-default gtm-cta" href="#entry-form" data-kind="doc">資料請求</a>
-      <a class="btn btn-primary gtm-cta" href="#entry-form" data-kind="trial">30日間無料で試す</a>
+    <a class="btn ki" href="moushikomi.html">無料で試してみる</a>
+    <a class="btn" href="moushikomi.html?kibou=shiryo">資料請求</a>
+    <div class="zenmen-ato">
+      <p class="sho">お電話でのお問い合わせ</p>
+      <p class="denwa"><a href="tel:0300000000">03-0000-0000</a></p>
+      <p class="sho">平日9:00〜18:00</p>
+      <p class="saki"><a class="tri" href="kaisha.html">会社概要</a></p>
     </div>
-    <button class="header__hamburger" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="gnav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
-  </div>
-</header>
-
-<main id="top">
-<section class="main-visual">
-  <div class="main-visual-stage">
-    <div>
-      <p class="main-visual-title__label"><span class="nw">10名</span>まで月3,300円</p>
-      <h1><small>初期設定の代行は<span class="nwp">労働時間</span>制度2種類まで無料※</small>中小企業向け<br><span class="nw">クラウド</span>勤怠管理</h1>
-      <p class="description">打刻から申請・集計、<span class="nwp">給与<span class="nw">ソフト</span>への</span>CSV出力まで、これひとつで完結。</p>
-      <div class="cv-btn-band__ctn">
-        <a class="btn btn-default btn-lg gtm-cta" href="#entry-form" data-kind="doc">資料請求</a>
-        <a class="btn btn-primary btn-lg gtm-cta" href="#entry-form" data-kind="trial">30日間無料で試す</a>
-      </div>
-      <p class="app-mv-note"><span class="nw">クレジットカード</span>登録なしで、<span class="nwp">すべての</span>機能をお試しいただけます。<span class="cmt">※労働時間制度が3種類以上の会社は、<span class="nwp">本契約時に</span>初期費用<span class="nw">88,000円</span>（税込）がかかります。</span></p>
-    </div>
-    <div class="product-main-visual-v8__img">
-      <img src="img/app_pc.png" alt="実働・時間外・深夜・休日の時間が従業員ごとに並ぶ集計画面" fetchpriority="high">
-      <img src="img/app_sp.png" alt="今日の打刻と今月の集計が並ぶスマートフォンの打刻画面">
-    </div>
-  </div>
-  <div class="carousel">
-    <div class="pickup-content">
-      <div><h2>初期設定は当社が代行</h2><p>就業規則などの<span class="nwp">書類を</span><span class="nwp">お預かりしてから、</span><span class="nwp"><span class="nw">通常3営業日</span>ほどで</span>設定が完了します。</p></div>
-      <img src="img/pickup.jpg" alt="ソファでの書類の確認">
-    </div>
-    <div class="pickup-content">
-      <div><h2>継続率<span class="nw">98.2%</span></h2><p>毎月更新を迎えるご契約のうち、<span class="nw">平均98.2%が</span><span class="nwp">継続しています</span>（<span class="nw">2025年8月〜2026年7月</span><span class="nw">・自社調べ）。</span></p></div>
-      <img src="img/team.jpg" alt="オフィスでのパソコン作業">
-    </div>
-  </div>
-</section>
-
-<div class="top2-logo-slider-v8__inner" aria-label="ご利用中のお客様（一部）">
-  <p class="logo-count"><b>導入企業数1,840社</b><small>（2026年7月末時点）</small></p>
-  <p>ご利用中のお客様（一部）</p>
-  <div class="resultslogosautoplay">
-    <span><i class="fa-solid fa-gear" aria-hidden="true"></i>大井川金属工業</span><span><i class="fa-solid fa-dove" aria-hidden="true"></i>つばさ訪問介護</span><span><i class="fa-solid fa-mountain" aria-hidden="true"></i>北山運輸</span><span><i class="fa-solid fa-print" aria-hidden="true"></i>SETO PRINT</span><span><i class="fa-solid fa-sun" aria-hidden="true"></i>みなと保育園</span><span><i class="fa-solid fa-building" aria-hidden="true"></i>山際商事</span>
-    <span class="logo-copy" aria-hidden="true"><i class="fa-solid fa-gear"></i>大井川金属工業</span><span class="logo-copy" aria-hidden="true"><i class="fa-solid fa-dove"></i>つばさ訪問介護</span><span class="logo-copy" aria-hidden="true"><i class="fa-solid fa-mountain"></i>北山運輸</span><span class="logo-copy" aria-hidden="true"><i class="fa-solid fa-print"></i>SETO PRINT</span><span class="logo-copy" aria-hidden="true"><i class="fa-solid fa-sun"></i>みなと保育園</span><span class="logo-copy" aria-hidden="true"><i class="fa-solid fa-building"></i>山際商事</span>
-  </div>
-</div>
-
-<section class="section">
-  <div class="inner">
-    <h2 class="h2_ttl">勤怠管理のお悩み</h2>
-    <ul class="worries_list">
-      <li class="scrollanime"><span class="num"><small>悩み</small>01</span><p>毎月の締め作業に<br><span class="nw">3日</span>かかる</p><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></li>
-      <li class="scrollanime"><span class="num"><small>悩み</small>02</span><p>部署ごとに<span class="nwp">打刻方法が</span><span class="nwp"><span class="nw">バラバラ</span>で、</span><br>勤怠を<span class="nwp">一元的に</span>把握できない</p><i class="fa-solid fa-building-user" aria-hidden="true"></i></li>
-      <li class="scrollanime"><span class="num"><small>悩み</small>03</span><p>時間外労働が上限を<br>超えないか心配</p><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></li>
-    </ul>
-  </div>
-</section>
-<section class="bg-brand">
-  <div class="inner">
-    <div class="wor2_item scrollanime">
-      <p class="wor_ttl"><span class="nw">ハカル</span>勤怠で解決</p>
-      <ul>
-        <li><b>01</b>打刻のたびに自動で集計されるので、締め作業は結果を確認して確定するだけ</li>
-        <li><b>02</b>部署ごとに打刻方法が違っても、勤怠は一元管理</li>
-        <li><b>03</b>時間外労働が上限に近づいた従業員を、一覧で色分けして表示</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="reason">
-  <div class="inner">
-    <h2 class="h2_ttl">ハカル勤怠が選ばれる理由</h2>
-    <div class="reason__section scrollanime">
-      <div class="reason__imgarea"><img src="img/support.jpg" alt="モニター前の打ち合わせ" loading="lazy"></div>
-      <div class="reason__txtarea">
-        <span class="reason__type_number" aria-hidden="true">01</span>
-        <h3>初期設定を<em>無料で代行</em></h3>
-        <p>就業規則に合わせて当社が<span class="nwp">設定するので、</span><span class="nwp"><span class="nw">1か月</span>単位・</span><span class="nw">1年</span>単位の<span class="nwp">変形労働時間</span>制や<span class="nwp"><span class="nw">フレックスタイム</span>制の</span><span class="nwp">労働時間も</span><span class="nwp">集計できます。</span><span class="nwp"><span class="nw">トライアル</span>は</span>設定が<span class="nwp">完了してから</span><span class="nwp">始まるので、</span><span class="nwp">初日から</span><span class="nwp">お使いいただけます。</span><span class="nwp"><a href="#price">労働時間制度</a>が</span><span class="nwp">2種類までの</span>会社なら、代行は無料です。</p>
-        <ul class="check-list"><li>お使いの給与<span class="nw">ソフト</span>に合わせた<span class="nwp">CSV出力の</span>設定も代行</li></ul>
-      </div>
-    </div>
-    <div class="reason__section scrollanime">
-      <div class="reason__imgarea"><img src="img/app_pc.png" alt="実働・時間外・深夜・休日の時間が従業員ごとに並ぶ集計画面" loading="lazy"></div>
-      <div class="reason__txtarea">
-        <span class="reason__type_number" aria-hidden="true">02</span>
-        <h3>打刻と同時に<em>自動集計</em></h3>
-        <p>打刻するたびに、実働時間や<span class="nwp">残業時間、</span><span class="nwp">深夜・</span><span class="nwp">休日の</span><span class="nwp">労働時間が</span>従業員ごとに<span class="nwp">集計されるので、</span>毎月の集計作業がなくなります。</p>
-        <ul class="check-list"><li>休暇も自動集計</li><li><a href="#faq-payroll">弥生給与・freee人事労務など</a>に<span class="nwp">対応した</span>CSV出力</li></ul>
-      </div>
-    </div>
-    <div class="reason__section scrollanime">
-      <figure class="reason__imgarea"><img src="img/clock.jpg" alt="USB接続のICカードリーダー" loading="lazy"><figcaption>対応するIC<span class="nw">カードリーダー</span>の一例</figcaption></figure>
-      <div class="reason__txtarea">
-        <span class="reason__type_number" aria-hidden="true">03</span>
-        <h3>打刻方法を<em><span class="nwp">部署ごとに</span>選べる</em></h3>
-        <p><span class="nw">ハカル</span>勤怠なら、製造部は<span class="nwp">交通系IC<span class="nw">カード</span>で、</span>営業部は<span class="nw">アプリ</span>で<span class="nwp">打刻できます。</span><span class="nwp">打刻方法が</span>違っても、勤怠<span class="nw">データ</span>は一元管理できます。</p>
-      </div>
-    </div>
-    <div class="reason__section scrollanime">
-      <div class="reason__imgarea"><img src="img/app_sp.png" alt="今日の打刻と今月の集計が並ぶスマートフォンの打刻画面" loading="lazy"></div>
-      <div class="reason__txtarea">
-        <span class="reason__type_number" aria-hidden="true">04</span>
-        <h3>従業員の画面は<em>3つだけ</em></h3>
-        <p>従業員が使う画面は、<span class="nwp">打刻・申請・履歴の</span><span class="nwp">3つです。</span><span class="nwp">今日と</span>今月の実働時間や<span class="nwp">有給休暇の</span>残日数は打刻画面で確認でき、<span class="nwp">休暇や</span>打刻修正も<span class="nw">アプリ</span>から申請できます。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section bg-gray" id="function">
-  <div class="inner">
-    <h2 class="h2_ttl">機能一覧</h2>
-    <div class="vigor_item">
-      <div class="scrollanime"><i class="fa-solid fa-id-card" aria-hidden="true"></i><h3>打刻</h3><p><span class="nw">パソコン</span>や<span class="nwp"><span class="nw">スマートフォン</span>のほか、</span><span class="nw">交通系ICカードや</span><span class="nwp">社員証でも</span>打刻できます。</p></div>
-      <div class="scrollanime"><i class="fa-solid fa-calculator" aria-hidden="true"></i><h3>自動集計</h3><p>実働時間・残業時間・<span class="nwp">深夜</span>労働・休日<span class="nwp">労働</span>・休暇を従業員ごとに集計します。</p></div>
-      <div class="scrollanime"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><h3>申請・承認</h3><p>休暇・残業・打刻修正は<span class="nwp"><span class="nw">アプリ</span>から</span><span class="nwp">申請でき、</span><span class="nwp">管理者は</span><span class="nwp">管理画面で</span>承認できます。</p></div>
-      <div class="scrollanime"><i class="fa-solid fa-file-export" aria-hidden="true"></i><h3>給与<span class="nw">ソフト</span>へのCSV出力</h3><p>集計結果をCSVで<span class="nwp">出力します。</span><span class="nwp">列順や</span><span class="nwp">項目名などは</span><span class="nwp">お使いの</span><span class="nwp">給与<span class="nw">ソフト</span>に</span><span class="nwp">合わせて</span><span class="nwp">柔軟に</span>設定できます。</p></div>
-      <div class="scrollanime"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><h3>時間外労働の上限<span class="nw">チェック</span></h3><p>時間外労働が<span class="nw">月45時間</span>など<span class="nwp"><a href="#law">法令の上限</a>に</span><span class="nw">近づいたときや</span><span class="nwp">上限を</span><span class="nw">超えたときは、</span><span class="nw">その従業員を</span>一覧で色分けして<span class="nwp">表示します。</span><span class="nwp">変形労働時間</span>制や<span class="nwp">自動車運転の</span><span class="nwp">業務の</span>上限にも対応しています。</p></div>
-      <div class="scrollanime"><i class="fa-solid fa-book" aria-hidden="true"></i><h3>年次有給休暇管理簿</h3><p>有給休暇を<span class="nw">年10日</span>以上<span class="nwp">付与した</span><span class="nwp">従業員には、</span><span class="nw">年5日</span>を<span class="nw">取得させることが</span><span class="nwp">義務付けられています。</span><span class="nwp">基準日・日数・時季を</span><span class="nwp">記載した</span><span class="nwp">管理簿を</span><span class="nwp">管理画面から</span><span class="nwp">出力でき、</span><span class="nwp">取得日数が</span><span class="nwp"><span class="nw">5日</span>に</span><span class="nwp">満たない</span><span class="nwp">従業員の</span>人数も確認できます。</p></div>
-      <div class="scrollanime"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i><h3>有給休暇の<span class="nwp">自動付与</span>（<span class="nw">オプション</span>）</h3><p>入社日・勤続年数・<span class="nwp">出勤率</span>をもとに<span class="nwp">付与日数を</span><span class="nwp">計算し、</span><span class="nwp">自動で</span><span class="nwp">付与します。</span><span class="nwp">比例付与にも</span>対応しています。</p></div>
-      <div class="scrollanime"><i class="fa-solid fa-calendar-week" aria-hidden="true"></i><h3><span class="nw">シフト</span>作成（<span class="nw">オプション</span>）</h3><p>希望休を反映した<span class="nwp"><span class="nw">シフト</span>表を</span>作成できます。</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="inner">
-    <h2 class="h2_ttl">数字で見るハカル勤怠</h2>
-    <div class="app-achievement-contents scrollanime">
-      <div><b>12<small>分</small></b><p><span class="nw">チャット</span>での<span class="nwp">お問い合わせに</span><span class="nwp">最初に</span><span class="nwp">返信するまでの</span><span class="nwp">平均時間</span>（受付時間内）</p></div>
-      <div><b>210<small>万回</small></b><p>7月の打刻回数</p></div>
-      <div><b>4.6<small>/5</small></b><p><span class="nw">サポート</span>満足度（回答数312）</p></div>
-    </div>
-    <p class="app-achievement-note"><span class="nw">2026年7月</span>集計・自社調べ</p>
-  </div>
-</section>
-
-<section class="section bg-gray" id="case">
-  <div class="inner">
-    <h2 class="h2_ttl">導入事例</h2>
-    <div class="results-case-slider__item scrollanime">
-      <img src="img/office.jpg" alt="作業着姿の年配の男性" loading="lazy">
-      <div>
-        <span class="results-case-slider__detail">製造業・従業員<span class="nw">30名</span></span>
-        <blockquote>総務の締め作業が<span class="nwp"><span class="nw">3日</span>から</span><span class="nwp"><span class="nw">30分</span>に</span>短縮され、担当者が給与計算の確認に<span class="nwp">集中できるようになりました。</span></blockquote>
-        <p class="results-case-slider__company">大井川金属工業株式会社 代表取締役</p>
-        <div class="sec-case-card-bfaf"><div><span>導入前</span><b>3<small>日</small></b></div><i>→</i><div><span>導入後</span><b>30<small>分</small></b></div></div>
-        <p>数値は<span class="nw">2026年3月</span>時点のものです。工場では<span class="nw">交通系ICカード、</span><span class="nwp">事務所では</span><span class="nw">パソコン</span>で<span class="nwp">打刻しており、</span>初期設定の代行もご利用いただいています。</p>
-      </div>
-    </div>
-    <div class="results-case-slider__item scrollanime">
-      <img src="img/care.jpg" alt="小道でスマートフォンを操作する女性" loading="lazy">
-      <div>
-        <span class="results-case-slider__detail">訪問介護・従業員<span class="nw">18名</span></span>
-        <blockquote>訪問先から<span class="nwp"><span class="nw">スマートフォン</span>で</span>打刻できるようになりました。訪問記録と勤怠記録の突き合わせにかかる<span class="nwp">時間も、</span><span class="nwp"><span class="nw">月6時間</span>から</span><span class="nw">1時間</span>に減りました。</blockquote>
-        <p class="results-case-slider__company">つばさ訪問介護株式会社 管理者</p>
-        <div class="sec-case-card-bfaf"><div><span>導入前</span><b>6<small>時間／月</small></b></div><i>→</i><div><span>導入後</span><b>1<small>時間／月</small></b></div></div>
-        <p>数値は<span class="nw">2026年5月</span>時点のものです。<span class="nwp">全員が</span><span class="nw">アプリ</span>で<span class="nwp">打刻しており、</span><span class="nwp">有給休暇の</span>自動付与もご利用いただいています。</p>
-      </div>
-    </div>
-    <p class="c-note">実際の削減効果は、会社の<span class="nwp">規模や</span>集計方法によって異なります。</p>
-  </div>
-</section>
-
-<section class="section" id="price">
-  <div class="inner">
-    <h2 class="h2_ttl">料金プラン</h2>
-    <div class="price_item scrollanime">
-      <p class="price_icon">初期費用<b>0<small>円※</small></b></p>
-      <div class="price_list">
-        <p>基本料金（<span class="nw">10名</span>分・税込）</p>
-        <strong>月3,300<small>円</small></strong>
-      </div>
-      <table class="price-table__option">
-        <thead><tr><th scope="col">項目</th><th scope="col">金額（税込）</th><th scope="col">備考</th></tr></thead>
-        <tbody>
-          <tr><th scope="row"><span class="nw">11名</span>目以降のご利用</th><td><span class="nw">1名</span> <span class="nw">月330円</span></td><td><span class="nw">10名</span>を超えた人数分の<span class="nwp">料金を、</span><span class="nwp">基本料金に</span>加算します。</td></tr>
-          <tr><th scope="row"><span class="nw">オプション</span><span class="nwp">（有給休暇の</span>自動<span class="nwp">付与</span>・<span class="nw">シフト</span>作成）</th><td>それぞれ<span class="nw">1名</span> <span class="nw">月110円</span></td><td><span class="nw">オプション</span>料金は、お使いの<span class="nwp"><span class="nw">オプションについて</span>だけかかり、</span><span class="nwp">基本料金に</span>含まれる<span class="nw">10名</span>分も対象になります。</td></tr>
-          <tr><th scope="row">給与<span class="nw">ソフト</span>へのCSV出力</th><td><span class="nw">0円</span></td><td>基本料金に含まれます。</td></tr>
-          <tr><th scope="row">IC<span class="nw">カードリーダー</span></th><td>1拠点につき<span class="nw">1台</span>まで<span class="nw">0円</span></td><td><span class="nw">1台</span>目は無料で<span class="nwp">貸し出します。</span>同じ拠点の<span class="nwp"><span class="nw">2台</span>目以降は、</span><span class="nw">1台</span>につき<span class="nw">月330円</span>です。</td></tr>
-          <tr><th scope="row">初期費用（初期設定の代行）</th><td>労働時間制度<span class="nw">2種類</span>まで<span class="nw">0円</span></td><td>※労働時間制度は、<span class="nwp">固定時間制・<span class="nw">1か月</span>単位の</span><span class="nwp">変形労働時間制・</span><span class="nw">1年</span>単位の変形<span class="nwp">労働</span><span class="nwp">時間</span>制・<span class="nw">フレックスタイム</span>制など、<span class="nwp">制度ごとに</span><span class="nwp">1種類と</span><span class="nwp">数えます。</span><span class="nwp">正社員と</span><span class="nwp"><span class="nw">パート</span>のように</span><span class="nwp">雇用形態が</span><span class="nwp">違っても、</span><span class="nwp">制度が</span><span class="nwp">同じなら</span><span class="nwp">1種類です。</span><span class="nwp">3種類以上の場合は、</span><span class="nwp">本契約時に</span><span class="nw">88,000円</span><span class="nw">（税込）が</span>かかります。</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="price-table__ttl scrollanime">人数別の料金例</p>
-    <div class="price-table scrollanime">
-      <div><h3><span class="nw">5名</span>・<span class="nw">オプション</span>なし</h3><b>月3,300<small>円</small></b><p>基本料金だけで、打刻から<span class="nwp">給与<span class="nw">ソフト</span>への</span><span class="nwp">CSV出力まで</span>お使いいただけます。</p></div>
-      <div><h3><span class="nw">30名</span>・全<span class="nw">オプション</span>利用</h3><b>月16,500<small>円</small></b><p>3,300円<span class="nw">＋20名</span>×<span class="nw">330円</span><span class="nw">＋30名</span>×<span class="nw">220円</span><span class="nwp">（<span class="nw">オプション</span>2つで</span><span class="nw">1名</span><span class="nw">220円</span>）</p></div>
-      <div><h3><span class="nw">200名</span>・全<span class="nw">オプション</span>利用</h3><b>月110,000<small>円</small></b><p>3,300円<span class="nw">＋190名</span>×<span class="nw">330円</span><span class="nw">＋200名</span>×<span class="nw">220円</span>（<span class="nw">オプション</span>2つで<span class="nw">1名</span><span class="nw">220円</span>）</p></div>
-    </div>
-    <p class="small_txt">ご契約は<span class="nw">1か月</span>単位です。課金対象は、<span class="nwp">その月に</span><span class="nwp">一度でも</span>打刻した方です。<span class="nwp"><span class="nw">お支払い方法</span>は、</span><span class="nwp"><span class="nw">クレジットカード</span>または</span>請求書払い<span class="nw">（銀行振込）から</span><span class="nwp">お選びいただけます。</span><span class="nwp">請求書は</span>ご利用月の<span class="nwp">翌月初めに</span>発行し、<span class="nwp">お振り込みの</span><span class="nwp">期限は</span>発行月の末日です。</p>
-  </div>
-</section>
-
-<section class="section bg-gray" id="flow">
-  <div class="inner">
-    <h2 class="h2_ttl">導入までの流れ</h2>
-    <div class="step_r">
-      <div class="step_box scrollanime"><p class="step_box_icon"><small>STEP</small><b>01</b></p><div><h3><span class="nwp">無料<span class="nw">トライアル</span>の</span>お申し込み</h3><p><a href="#entry-form" data-kind="trial">申し込みフォーム</a>に会社名・お名前・<span class="nwp"><span class="nw">メールアドレス</span>・電話番号・</span><span class="nwp"><span class="nw">ご利用予定</span>の</span><span class="nwp">人数を</span><span class="nwp">入力するだけです。</span><span class="nwp">営業日の</span><span class="nwp">17時までの</span><span class="nwp">お申し込みなら、</span><span class="nw">その日のうちに</span><span class="nwp">管理画面の</span><span class="nwp"><span class="nw">ログイン</span>情報を</span>お送りします。</p></div></div>
-      <div class="step_box scrollanime"><p class="step_box_icon"><small>STEP</small><b>02</b></p><div><h3>初期設定の代行</h3><p>就業規則のPDFを管理画面から<span class="nwp"><span class="nw">アップロード</span>してください。</span><span class="nwp">就業規則が</span><span class="nw">ない場合は、</span><span class="nwp">代わりに</span><span class="nwp">雇用契約書や</span><span class="nwp">労働条件通知書を</span><span class="nwp"><span class="nw">アップロード</span>してください。</span>書類を<span class="nwp">お預かりしてから</span><span class="nw">通常3営業日ほどで、</span>当社が初期設定を行います。</p></div></div>
-      <p class="step_on">無料<span class="nw">トライアル</span>開始</p>
-      <div class="step_box scrollanime"><p class="step_box_icon"><small>STEP</small><b>03</b></p><div><h3>まずは<span class="nwp">1部署から</span>打刻を開始</h3><p>次の締め日まで、その部署で打刻を<span class="nwp">続けてみてください。</span>締め作業が<span class="nwp">集計結果の</span><span class="nwp">確認と</span>確定だけで<span class="nw">終わるかどうかを、</span><span class="nwp"><span class="nw">トライアル</span>中に</span>お確かめいただけます。</p></div></div>
-      <p class="step_on"><span class="nw">トライアル</span>終了（<span class="nw">30日</span>目）</p>
-      <div class="step_box scrollanime"><p class="step_box_icon"><small>STEP</small><b>04</b></p><div><h3>本契約のお申し込み</h3><p>本契約をご希望の場合は、<span class="nwp">管理画面から</span><span class="nwp">お申し込みください。</span><span class="nwp"><span class="nw">トライアル</span>中の</span><span class="nwp">打刻<span class="nw">データ</span>と</span>設定は、そのまま<span class="nwp">引き継げます。</span><span class="nwp">お申し込みが</span><span class="nw">ない場合は</span><span class="nwp">自動で</span><span class="nwp">本契約に</span>移行せず、料金も<span class="nwp">初期費用も</span><span class="nwp">かかりません。</span><span class="nw">その場合、</span><span class="nwp">打刻<span class="nw">データ</span>は</span><span class="nwp"><span class="nw">トライアル</span>の</span>終了から<span class="nw">90日</span>後に消去します。</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="law">
-  <div class="inner">
-    <h2 class="h2_ttl">法令への対応</h2>
-    <div class="row">
-      <div class="content-container scrollanime">
-        <h3>労働時間の把握</h3>
-        <p>事業者には、<span class="nw">原則として</span><span class="nwp"><span class="nw">タイムカード</span>や</span><span class="nw">パソコン</span>の<span class="nwp">使用時間の</span><span class="nwp">記録など、</span>客観的な方法で労働時間の<span class="nwp">状況を</span><span class="nwp">把握する</span><span class="nwp">義務が</span>あります<span class="nwp">（労働安全衛生法<span class="nw">66条の8の3</span></span>、労働安全衛生規則<span class="nw">52条の7の3第1項）。</span></p><p><span class="nw">ハカル</span>勤怠は打刻の日時を<span class="nwp"><span class="nw">サーバー</span>の</span><span class="nwp">時刻で</span><span class="nwp">記録するので、</span>端末の<span class="nwp">時計を</span><span class="nwp">変えても</span><span class="nwp">記録される</span><span class="nwp">時刻は</span><span class="nwp">変わりません。</span><span class="nwp">打刻を</span><span class="nwp">修正すると、</span><span class="nwp">修正した</span><span class="nwp">内容と</span>承認者名が履歴に残ります。</p>
-      </div>
-      <div class="content-container scrollanime">
-        <h3>記録の保存</h3>
-        <p>労働時間の状況の記録は、<span class="nwp"><span class="nw">3年</span>間保存する</span>必要があります（労働安全衛生規則<span class="nw">52条の7の3第2項</span>）。<span class="nwp">また、</span>出勤簿や<span class="nw">タイムカード</span>は<span class="nwp">労働基準法109条の</span><span class="nwp">「労働関係に関する</span><span class="nwp">重要な</span><span class="nwp">書類」<span class="nw">に当たり</span></span>、<span class="nwp">保存期間は</span><span class="nwp"><span class="nw">5年</span>です。</span><span class="nwp">ただし<span class="nw">経過措置により、</span></span><span class="nwp">当分の</span>間は<span class="nw">3年</span>です（<span class="nw">同法附則143条</span>）。</p><p>ご契約中の打刻<span class="nw">データ</span>は、本来の<span class="nwp">保存期間に</span>合わせて<span class="nwp"><span class="nw">5年</span>間保存します。</span><span class="nwp">ご解約後の</span><span class="nw">扱いについては、</span><span class="nwp"><a class="nw" href="#terms">利用規約の要点</a>を</span>ご覧ください。</p>
-      </div>
-      <div class="content-container scrollanime">
-        <h3>時間外労働の上限</h3>
-        <p><span class="nw">ハカル</span>勤怠の<a href="#function">上限チェック</a>は、次の<span class="nwp">時間外労働の</span>上限規制に対応しています。</p>
-        <dl class="law-limit">
-          <div><dt>原則</dt><dd><span class="nw">月45時間</span>・<span class="nw">年360時間</span></dd></div>
-          <div><dt><span class="nw">1年</span>単位の変形労働時間制の原則<span class="nwp">（対象期間が</span><span class="nw">3か月</span>を超える場合）</dt><dd><span class="nw">月42時間</span>・<span class="nw">年320時間</span></dd></div>
-          <div><dt>特別条項付きの36協定を締結した場合</dt><dd>時間外労働は<span class="nw">年720時間</span>以内です<span class="nwp">（休日労働は含みません）</span>。<span class="nwp"><span class="nw">月45時間</span>を</span><span class="nw">超えてよいのは</span><span class="nw">年6か月</span>までです。</dd></div>
-          <div><dt>時間外労働と休日労働の合計</dt><dd>単<span class="nw">月100時間</span>未満・<span class="nw">2〜6か月平均80時間</span>以内</dd></div>
-          <div><dt>自動車運転の業務</dt><dd>特別条項付きの36協定を<span class="nwp">締結した場合の</span><span class="nwp">上限は</span><span class="nw">年960時間</span>です<span class="nwp">（<span class="nw">2024年4月</span>から）</span>。<span class="nwp">時間外労働と</span><span class="nwp">休日労働の</span>合計の<span class="nwp">規制</span>（単<span class="nw">月100時間</span>未満・<span class="nwp"><span class="nw">2〜6か月平均80時間</span>以内）と、</span><span class="nwp"><span class="nw">月45時間</span>を</span><span class="nwp">超える</span>月を<span class="nwp"><span class="nw">年6か月</span>までとする</span><span class="nwp">規制は</span>適用されません。</dd></div>
-        </dl>
-      </div>
-    </div>
-    <p class="c-note">記載の条文は<span class="nw">2026年9月</span>時点の内容です。</p>
-  </div>
-</section>
-
-<section class="section bg-gray" id="faq">
-  <div class="inner">
-    <h2 class="h2_ttl">よくある質問</h2>
-    <div class="faq_item">
-      <details class="faq_list"><summary>他社<span class="nw">システム</span>からの<span class="nw">データ</span>移行はできますか？</summary><p>はい、今お使いの<span class="nw">システム</span>から出力した<span class="nw">ファイル</span>（CSVなど）をお送りいただければ移行できます。<span class="nwp">取り込める</span><span class="nw">形式かどうかを</span>当社で確認し、<span class="nwp">担当者から</span><span class="nwp">ご連絡します。</span>取り込みは<span class="nw">過去5年分まで</span>無料です。</p></details>
-      <details class="faq_list" id="faq-payroll"><summary>給与<span class="nw">ソフト</span>との<span class="nwp">連携は</span>できますか？</summary><p>CSV出力で連携できます。標準で<span class="nwp">対応している</span>給与<span class="nw">ソフト</span>は、弥生給与・freee人事<span class="nwp">労務</span>・<span class="nw">マネーフォワード クラウド給与</span>・給与<span class="nwp">奉行</span><span class="nw">クラウド</span>・PCA給与・給与大臣・給料王の<span class="nwp">7つです</span><span class="nwp">（<span class="nw">2026年9月</span>時点）</span>。<span class="nwp"><span class="nw">この7つ</span>以外でも、</span>CSVを<span class="nwp">取り込める</span><span class="nwp">給与<span class="nw">ソフト</span>であれば、</span>管理画面で<span class="nwp">列順と</span><span class="nwp">項目名を</span>変えて<span class="nwp">取り込み形式に</span><span class="nwp">合わせられます。</span><span class="nw">この設定も、</span><span class="nwp">初期設定の</span>代行で当社が行います。</p></details>
-      <details class="faq_list"><summary><span class="nw">データ</span>の保存場所と<span class="nw">セキュリティについて</span>教えてください。</summary><p>お客様の<span class="nw">データ</span>は国内の<span class="nwp"><span class="nw">データセンター</span>に</span><span class="nwp">保存し、</span>保存時も通信時も<span class="nwp">暗号化しています。</span><span class="nwp">当社は</span><span class="nw">ISO/IEC 27001</span>（ISMS）認証と<span class="nwp">プライバシーマークを</span><span class="nwp">取得しています。</span><span class="nw">過去12か月の</span><span class="nwp">稼働率は</span><span class="nw">99.96%です</span><span class="nw">（2026年7月末時点・自社調べ）</span>。<span class="nwp">障害が</span><span class="nwp">発生した場合は、</span>障害情報と<span class="nwp">復旧見込みを</span><span class="nw">メール</span>でお知らせします。</p></details>
-      <details class="faq_list"><summary>工場や外回りでも使えますか？</summary><p>はい、ご利用いただけます。工場では<span class="nw">交通系ICカード、</span>外回りでは<span class="nwp"><span class="nw">スマートフォン</span>の</span><span class="nw">アプリ</span>で<span class="nwp">打刻できます。</span><span class="nwp"><span class="nw">スマートフォン</span>で</span><span class="nw">打刻したときの</span><span class="nwp">位置情報は、</span><span class="nwp">管理画面で</span>確認できます。</p></details>
-      <details class="faq_list"><summary><span class="nwp">IC<span class="nw">カードリーダー</span>は</span>必要ですか？</summary><p>IC<span class="nw">カード</span>で打刻する拠点でのみ<span class="nwp">必要です。</span><span class="nwp">IC<span class="nw">カードリーダー</span>を</span><span class="nwp">打刻用<span class="nw">パソコン</span>に</span><span class="nwp">USBで</span><span class="nwp">接続すると、</span><span class="nw">交通系ICカードや</span>社員証（<span class="nw">FeliCa／</span>MIFARE）を<span class="nwp">かざして</span><span class="nwp">打刻できます。</span><span class="nwp">1拠点につき<span class="nw">1台</span>まで</span><span class="nwp">無料で</span><span class="nwp">貸し出します。</span>同じ拠点の<span class="nwp"><span class="nw">2台</span>目以降は、</span><span class="nwp"><span class="nw">1台</span>につき<span class="nw">月330円</span>です。</span><span class="nwp">今お使いの</span><span class="nwp">IC<span class="nw">カードリーダー</span>の</span><span class="nwp"><span class="nw">メーカー</span>名や</span><span class="nwp">型番を</span><span class="nwp">お伝えいただければ、</span><span class="nw">対応しているかどうかを</span>確認します。</p></details>
-      <details class="faq_list"><summary>導入後の<span class="nw">サポート</span>体制はどのようになっていますか？</summary><p>運用開始後も、操作方法や<span class="nwp">設定について</span><span class="nwp">追加費用なしで</span><span class="nwp">ご相談いただけます。</span><span class="nwp"><span class="nw">お問い合わせ</span>は、</span><span class="nwp">管理画面の</span><span class="nw">チャットのほか、</span><span class="nw">メール</span>と<span class="nwp">お電話でも</span><span class="nwp">受け付けています</span>（平日<span class="nw">9:00〜18:00</span>）。</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="news">
-  <div class="inner">
-    <h2 class="h2_ttl">お知らせ</h2>
-    <ul class="news_list">
-      <li><time datetime="2026-08-12">2026.08.12</time><p><span class="nw">シフト</span>作成画面で従業員の<span class="nwp">希望休を</span>反映できるようになりました</p></li>
-      <li><time datetime="2026-07-01">2026.07.01</time><p>年次有給休暇管理簿をPDFで出力できるようになりました</p></li>
-      <li><time datetime="2026-06-02">2026.06.02</time><p>打刻画面の表示を英語に<span class="nwp">変更できるようになりました</span></p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section bg-green" id="entry">
-  <div class="inner">
-    <h2 class="h2_ttl">資料請求・<span class="nw">無料トライアル</span></h2>
-    <div class="footer-cta__items">
-      <div class="footer-cta__item scrollanime"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><h3>資料請求</h3><p><span class="nwp">機能・料金・導入事例を</span>まとめた資料を<span class="nwp">ご用意しています。</span><span class="nwp">社内の</span><span class="nwp">ご検討に</span>お役立てください。</p><a class="btn btn-default btn-lg gtm-cta" href="#entry-form" data-kind="doc">資料請求</a></div>
-      <div class="footer-cta__item scrollanime"><i class="fa-solid fa-laptop" aria-hidden="true"></i><h3><span class="nw">30日</span>間無料<span class="nw">トライアル</span></h3><p>初期設定が完了した<span class="nwp">日から</span><span class="nw">30日</span>間、すべての<span class="nwp">機能を</span>お試しいただけます。</p><a class="btn btn-primary btn-lg gtm-cta" href="#entry-form" data-kind="trial">30日間無料で試す</a></div>
-      <div class="footer-cta__item scrollanime"><i class="fa-solid fa-phone" aria-hidden="true"></i><h3>お電話での<span class="nwp">お問い合わせ</span></h3><p>導入のご相談や<span class="nwp">お見積もりの</span><span class="nwp">ご依頼など、</span><span class="nwp">お気軽に</span>お問い合わせください。</p><b><a href="tel:0300000000">03-0000-0000</a></b><p>平日<span class="nw">9:00〜18:00</span></p></div>
-    </div>
-    <form class="global-signup-form scrollanime" id="entry-form">
-      <fieldset>
-        <legend>ご希望の内容</legend>
-        <div class="fg__radio-group-ctn">
-          <label><input type="radio" name="kind" id="kind-trial" checked>30日間無料トライアル</label>
-          <label><input type="radio" name="kind" id="kind-doc">資料請求のみ</label>
+  </dialog>
+  <main>
+    <section class="uchi" aria-labelledby="midashi">
+      <div class="ban" role="group" aria-label="現在の時刻と、出勤のボタンが表示された打刻画面">
+        <div class="ban-naka">
+        <svg class="tokei hiroi" viewBox="0 0 1440 404" preserveAspectRatio="xMidYMax slice" aria-hidden="true" data-hidari="28" data-masu="237" data-koron="106" data-moji="312" data-soko="312" data-hitoketa="1.03" data-x0="48" data-haba="22.4">
+          <defs>
+            <g id="memori-1" stroke="#14161a"><path stroke-width="2" d="M48 344V372M384 344V372M720 344V372M1056 344V372M1392 344V372"/><path stroke-width="1.5" d="M160 356V372M272 356V372M496 356V372M608 356V372M832 356V372M944 356V372M1168 356V372M1280 356V372"/><path stroke-width="1" d="M70.4 363V372M92.8 363V372M115.2 363V372M137.6 363V372M182.4 363V372M204.8 363V372M227.2 363V372M249.6 363V372M294.4 363V372M316.8 363V372M339.2 363V372M361.6 363V372M406.4 363V372M428.8 363V372M451.2 363V372M473.6 363V372M518.4 363V372M540.8 363V372M563.2 363V372M585.6 363V372M630.4 363V372M652.8 363V372M675.2 363V372M697.6 363V372M742.4 363V372M764.8 363V372M787.2 363V372M809.6 363V372M854.4 363V372M876.8 363V372M899.2 363V372M921.6 363V372M966.4 363V372M988.8 363V372M1011.2 363V372M1033.6 363V372M1078.4 363V372M1100.8 363V372M1123.2 363V372M1145.6 363V372M1190.4 363V372M1212.8 363V372M1235.2 363V372M1257.6 363V372M1302.4 363V372M1324.8 363V372M1347.2 363V372M1369.6 363V372"/></g>
+            <clipPath id="sugita-1"><rect class="sugita" x="0" y="0" width="1440" height="404"/></clipPath>
+          </defs>
+          <text class="hizuke" x="48" y="36">12月15日（火）</text>
+          <g class="jikoku" font-size="312"><text x="146.5" y="312">1</text><text x="383.5" y="312">0</text><text x="555" y="312">:</text><text x="726.5" y="312">2</text><text x="963.5" y="312">4</text></g>
+          <use href="#memori-1" opacity=".32"/>
+          <use href="#memori-1" clip-path="url(#sugita-1)"/>
+          <rect class="ima" x="45" y="342" width="6" height="30"/>
+          <g class="byo" text-anchor="middle"><text x="48" y="393">0</text><text x="384" y="393">15</text><text x="720" y="393">30</text><text x="1056" y="393">45</text><text x="1392" y="393" text-anchor="end">60</text></g>
+        </svg>
+        <svg class="tokei keitai" viewBox="0 18 390 246" aria-hidden="true" data-hidari="18" data-masu="78.2" data-koron="35" data-moji="103" data-soko="186" data-hitoketa="1.25" data-x0="24" data-haba="5.7">
+          <defs>
+            <g id="memori-2" stroke="#14161a"><path stroke-width="1.5" d="M24 225V244M109.5 225V244M195 225V244M280.5 225V244M366 225V244"/><path stroke-width="1.25" d="M52.5 231V244M81 231V244M138 231V244M166.5 231V244M223.5 231V244M252 231V244M309 231V244M337.5 231V244"/><path stroke-width="1" d="M29.7 236V244M35.4 236V244M41.1 236V244M46.8 236V244M58.2 236V244M63.9 236V244M69.6 236V244M75.3 236V244M86.7 236V244M92.4 236V244M98.1 236V244M103.8 236V244M115.2 236V244M120.9 236V244M126.6 236V244M132.3 236V244M143.7 236V244M149.4 236V244M155.1 236V244M160.8 236V244M172.2 236V244M177.9 236V244M183.6 236V244M189.3 236V244M200.7 236V244M206.4 236V244M212.1 236V244M217.8 236V244M229.2 236V244M234.9 236V244M240.6 236V244M246.3 236V244M257.7 236V244M263.4 236V244M269.1 236V244M274.8 236V244M286.2 236V244M291.9 236V244M297.6 236V244M303.3 236V244M314.7 236V244M320.4 236V244M326.1 236V244M331.8 236V244M343.2 236V244M348.9 236V244M354.6 236V244M360.3 236V244"/></g>
+            <clipPath id="sugita-2"><rect class="sugita" x="0" y="0" width="390" height="264"/></clipPath>
+          </defs>
+          <text class="hizuke" x="24" y="52">12月15日（火）</text>
+          <g class="jikoku" font-size="103"><text x="57.1" y="186">1</text><text x="135.3" y="186">0</text><text x="191.9" y="186">:</text><text x="248.5" y="186">2</text><text x="326.7" y="186">4</text></g>
+          <use href="#memori-2" opacity=".32"/>
+          <use href="#memori-2" clip-path="url(#sugita-2)"/>
+          <rect class="ima" x="22" y="216" width="4" height="28"/>
+          <g class="byo" text-anchor="middle"><text x="24" y="259">0</text><text x="109.5" y="259">15</text><text x="195" y="259">30</text><text x="280.5" y="259">45</text><text x="366" y="259" text-anchor="end">60</text></g>
+        </svg>
+          <time class="yomi" datetime="10:24">10:24</time>
+          <p class="jotai"><i></i><span data-jotai>出勤前</span></p>
+          <button class="dakoku" type="button" disabled>出勤</button>
+          <div class="owari">
+            <a class="btn ki" href="moushikomi.html">無料で試してみる</a>
+            <button class="mou" type="button">もう一度試す</button>
+          </div>
         </div>
-      </fieldset>
-      <label for="f-company">会社名<span class="must">必須</span></label>
-      <input id="f-company" type="text" autocomplete="organization" required>
-      <label for="f-name">お名前<span class="must">必須</span></label>
-      <input id="f-name" type="text" autocomplete="name" required>
-      <label for="f-mail">メールアドレス<span class="must">必須</span></label>
-      <input id="f-mail" type="email" autocomplete="email" required>
-      <label for="f-tel">電話番号<span class="must">必須</span></label>
-      <input id="f-tel" type="tel" autocomplete="tel" required>
-      <label for="f-size">ご利用予定の人数<span class="must">必須</span></label>
-      <select id="f-size" required><option>1〜10名</option><option>11〜30名</option><option>31〜100名</option><option>101名以上</option></select>
-      <label class="agreement"><input type="checkbox" required><a href="#privacy">個人情報の取り扱い</a>に同意します</label>
-      <button class="btn btn-primary btn-lg gtm-cta" type="submit">送信する</button>
-      <p class="memo-section">見本の<span class="nw">フォーム</span>のため、送信はされません。</p>
-    </form>
-    <details class="legal" id="privacy">
-      <summary>個人情報の取り扱い</summary>
-      <dl>
-        <div><dt>この<span class="nw">フォーム</span>で<span class="nwp">お預かりする</span>情報</dt><dd>会社名・お名前・<span class="nwp"><span class="nw">メールアドレス</span>・電話番号・</span><span class="nw">ご利用予定</span>の人数</dd></div>
-        <div><dt><span class="nw">サービス</span>で<span class="nwp">お預かりする</span>情報</dt><dd>従業員の氏名・所属・打刻<span class="nw">データ</span><span class="nwp">（<span class="nw">スマートフォン</span>で</span><span class="nw">打刻したときに</span><span class="nwp">取得する</span><span class="nwp">位置情報を</span><span class="nwp">含む）と、</span>ご担当者の連絡先</dd></div>
-        <div><dt>利用目的</dt><dd>この<span class="nw">フォーム</span>で<span class="nwp">お預かりする</span>情報は、<span class="nwp">資料の</span>送付、<span class="nwp">初期設定の</span>代行、導入の<span class="nwp">ご案内のために</span><span class="nwp">利用します。</span><span class="nw">サービス</span>で<span class="nwp">お預かりする</span>情報は、勤怠の集計と<span class="nwp">CSV出力、</span><span class="nw">サポート</span>の<span class="nw">ご連絡のために</span>利用します。</dd></div>
-        <div><dt>保存先と委託</dt><dd>お預かりした情報は国内の<span class="nw">データセンター</span>で管理し、保存時も通信時も<span class="nwp">暗号化しています。</span><span class="nw">データセンター</span>の運用は<span class="nwp">国内の</span>事業者に委託し、委託先にも当社と同等の<span class="nwp">安全管理を求めます。</span></dd></div>
-        <div><dt>第三者認証</dt><dd>情報<span class="nw">セキュリティ</span>の国際規格<span class="nw">ISO/IEC 27001</span>（ISMS）の認証を<span class="nw">2024年</span>に、<span class="nwp">プライバシーマークを</span><span class="nw">2023年</span>に取得しています。</dd></div>
-        <div><dt>第三者への提供</dt><dd>法令にもとづく場合を除き、<span class="nwp">第三者には</span>提供しません。</dd></div>
-        <div><dt>開示・訂正・削除</dt><dd>下記の窓口へお申し出ください。<span class="nw">ご本人であることを</span>確認のうえ、<span class="nwp"><span class="nw">10営業日</span>以内に</span>お答えします。</dd></div>
-        <div><dt>保存期間</dt><dd>ご契約中の打刻<span class="nw">データ</span>は<span class="nw">5年</span>間保存します<span class="nwp">（詳しくは</span><a href="#law">法令への対応</a>を<span class="nwp">ご覧ください）。</span><span class="nwp">ご解約後の</span>扱いは<span class="nwp"><a href="#terms">利用規約の要点</a>に</span><span class="nwp">記載しています。</span><span class="nwp">この<span class="nw">フォーム</span>で</span><span class="nwp">お預かりする</span><span class="nwp">情報は、</span><span class="nwp">本契約に</span><span class="nw">進まなかった場合は</span><span class="nwp"><span class="nw">トライアル</span>の</span><span class="nwp">終了から</span><span class="nw">90日</span>後に、<span class="nwp">資料請求のみの場合は</span><span class="nwp">資料請求の</span>日から<span class="nw">90日</span>後に消去します。</dd></div>
-        <div><dt>窓口</dt><dd><span class="nw">ハカルワークス</span>株式会社 個人情報<span class="nw">お問い合わせ窓口</span><br>東京都千代田区○○0-0-0（架空の住所です）<br><span class="nw">03-0000-0000</span></dd></div>
-      </dl>
-    </details>
-    <details class="legal" id="terms">
-      <summary>利用規約の要点</summary>
-      <dl>
-        <div><dt>ご契約</dt><dd><span class="nw">1か月</span>単位のご契約です。解約の<span class="nwp">お申し出が</span>ない限り、毎月自動で更新されます。</dd></div>
-        <div><dt>解約</dt><dd>管理画面からお申し出ください。<span class="nwp">お申し出の</span>あった<span class="nwp">月の</span>末日で解約と<span class="nwp">なり、</span><span class="nw">その日まで</span>ご利用いただけます。</dd></div>
-        <div><dt>料金の改定</dt><dd>単価を改定する場合は、<span class="nw">3か月</span>前に<span class="nwp"><span class="nw">メール</span>で</span>お知らせします。</dd></div>
-        <div><dt>打刻<span class="nw">データ</span></dt><dd>ご解約時は、全期間の打刻<span class="nw">データ</span>を<span class="nwp">CSVで</span><span class="nwp">出力できます。</span>打刻<span class="nw">データ</span>は、<span class="nwp">解約の</span><span class="nwp">お申し出が</span><span class="nwp">あった</span>月の翌月末に<span class="nwp">消去します。</span><span class="nwp">法令で</span><span class="nwp">保存が</span><span class="nwp">求められる</span><span class="nwp">記録は、</span><span class="nwp">消去前に</span><span class="nwp">出力して</span>保存してください。</dd></div>
-        <div><dt>全文</dt><dd>利用規約の全文は、本契約の<span class="nwp">お申し込み画面で</span>ご確認ください。</dd></div>
-      </dl>
-    </details>
-    <details class="legal" id="company">
-      <summary>会社概要</summary>
-      <dl>
-        <div><dt>会社名</dt><dd><span class="nw">ハカルワークス</span>株式会社（架空の会社です）</dd></div>
-        <div><dt>代表者</dt><dd>代表取締役 ○○ ○○（架空の氏名です）</dd></div>
-        <div><dt>所在地</dt><dd>東京都千代田区○○0-0-0（架空の住所です）</dd></div>
-        <div><dt>設立</dt><dd><span class="nw">2016年4月</span></dd></div>
-        <div><dt>事業内容</dt><dd><span class="nw">クラウド</span>勤怠管理<span class="nw">サービス</span><span class="nwp">「<span class="nw">ハカル</span>勤怠」の</span><span class="nwp">開発・提供、</span>初期設定代行</dd></div>
-        <div><dt>電話</dt><dd><span class="nw">03-0000-0000</span>（平日<span class="nw">9:00〜18:00</span>）</dd></div>
-      </dl>
-    </details>
-  </div>
-</section>
-</main>
+      </div>
+      <p class="yomi" aria-live="polite" data-yomi></p>
+      <div class="waku kiroku">
+        <dl>
+          <div><dt>出勤</dt><dd data-kiroku="shukkin"></dd></div>
+          <div><dt>退勤</dt><dd data-kiroku="taikin"></dd></div>
+          <div><dt>勤務時間</dt><dd data-kiroku="jikan"></dd></div>
+        </dl>
+        <p class="sho">※このページの<span class="nwp">打刻は</span>体験用です。<span class="nwp">記録は</span>送信されません。</p>
+      </div>
+      <div class="waku uchi-shita">
+        <div class="uchi-bun">
+          <h1 id="midashi"><span>初期設定を代行する</span><span>クラウド勤怠管理</span></h1>
+          <p>ICカード、スマートフォン、パソコンの<span class="nwp">打刻を</span><span class="nwp">自動で</span><span class="nwp">集計します。</span><span class="nwp">就業規則をもとに、</span><span class="nwp">初期設定は</span><span class="nwp">当社が行います。</span></p>
+          <p class="taiken">「出勤」のボタンを押すと、打刻を<span class="nwp">体験できます。</span></p>
+          <p class="saki"><a class="tri" href="moushikomi.html?kibou=shiryo">資料請求</a></p>
+        </div>
+        <div class="busho">
+          <div class="busho-na"><p data-jokyo="rei">平日の出勤状況<span class="nw">（10:24の例）</span></p><p data-jokyo="ima" hidden><span class="nwp">見本製作所株式会社の</span><span class="nw">今の出勤状況</span></p><p class="ima-nin"><svg viewBox="0 0 20 22" aria-hidden="true"><use href="#hito" class="chu"/></svg>出勤中<b data-kazu="chu">29</b>名</p></div>
+        <svg class="busho-zu" viewBox="0 0 432 240" role="img" aria-label="出勤中29名、出勤前3名、退勤済3名、有給2名、休み1名">
+          <defs>
+            <rect id="hito" x=".75" y=".75" width="18.5" height="20.5"/>
+            <g id="hito-yu"><rect x=".75" y=".75" width="18.5" height="20.5"/><path d="M1 21L19 1"/></g>
+          </defs>
+          <text x="0" y="25.5">製造1係</text>
+          <use href="#hito" class="chu" x="112" y="9" data-obi="474-1158"/><use href="#hito" class="chu" x="145.33" y="9" data-obi="464-1043"/><use href="#hito" class="chu" x="178.66" y="9" data-obi="464-1060"/><use href="#hito" class="chu" x="211.99" y="9" data-obi="470-1075"/><use href="#hito" class="chu" x="245.32" y="9" data-obi="468-1125"/><use href="#hito-yu" class="yu" x="278.65" y="9" data-kyuka="yu"/><use href="#hito" class="chu" x="311.98" y="9" data-obi="473-1048"/><use href="#hito" class="chu" x="345.31" y="9" data-obi="474-1032"/><use href="#hito" class="chu" x="378.64" y="9" data-obi="467-1029"/><use href="#hito" class="chu" x="411.97" y="9" data-obi="475-1031"/>
+          <path class="sen" d="M0 39.5H432"/>
+          <text x="0" y="65.5">製造2係</text>
+          <use href="#hito" class="zumi" x="112" y="49" data-obi="0-511 1312-1440"/><use href="#hito" class="chu" x="145.33" y="49" data-obi="351-910"/><use href="#hito" class="mae" x="178.66" y="49" data-obi="828-1386"/><use href="#hito" class="zumi" x="211.99" y="49" data-obi="0-428 1315-1440"/><use href="#hito" class="chu" x="245.32" y="49" data-obi="350-914"/><use href="#hito" class="mae" x="278.65" y="49" data-obi="833-1383"/><use href="#hito" class="zumi" x="311.98" y="49" data-obi="0-440 1312-1440"/><use href="#hito" class="chu" x="345.31" y="49" data-obi="354-903"/><use href="#hito" class="mae" x="378.64" y="49" data-obi="836-1402"/>
+          <path class="sen" d="M0 79.5H432"/>
+          <text x="0" y="105.5">配送</text>
+          <use href="#hito" class="chu" x="112" y="89" data-obi="411-1040"/><use href="#hito" class="chu" x="145.33" y="89" data-obi="415-1015"/><use href="#hito" class="chu" x="178.66" y="89" data-obi="416-1081"/><use href="#hito" class="chu" x="211.99" y="89" data-obi="417-1007"/><use href="#hito" class="chu" x="245.32" y="89" data-obi="411-962"/>
+          <path class="sen" d="M0 119.5H432"/>
+          <text x="0" y="145.5">営業部</text>
+          <use href="#hito" class="chu" x="112" y="129" data-obi="531-1220"/><use href="#hito" class="chu" x="145.33" y="129" data-obi="534-1092"/><use href="#hito" class="chu" x="178.66" y="129" data-obi="527-1116"/><use href="#hito" class="chu" x="211.99" y="129" data-obi="533-1110"/><use href="#hito" class="chu" x="245.32" y="129" data-obi="534-1087"/>
+          <path class="sen" d="M0 159.5H432"/>
+          <text x="0" y="185.5">総務部</text>
+          <use href="#hito-yu" class="yu" x="112" y="169" data-kyuka="yu"/><use href="#hito" class="chu" x="145.33" y="169" data-obi="532-1210"/><use href="#hito" class="chu" x="178.66" y="169" data-obi="535-1097"/><use href="#hito" class="chu" x="211.99" y="169" data-obi="525-1100"/>
+          <path class="sen" d="M0 199.5H432"/>
+          <text x="0" y="225.5">検査・梱包</text>
+          <use href="#hito" class="yasumi" x="112" y="209" data-kyuka="yasumi"/><use href="#hito" class="chu" x="145.33" y="209" data-obi="531-901"/><use href="#hito" class="chu" x="178.66" y="209" data-obi="533-902"/><use href="#hito" class="chu" x="211.99" y="209" data-obi="537-905"/><use href="#hito" class="chu" x="245.32" y="209" data-obi="533-906"/>
+          <path class="sen" d="M0 239.5H432"/>
+        </svg>
+        <ul class="uchiwake" aria-hidden="true"><li><svg viewBox="0 0 20 22" aria-hidden="true"><use href="#hito" class="mae"/></svg>出勤前<span data-kazu="mae">3</span>名</li><li><svg viewBox="0 0 20 22" aria-hidden="true"><use href="#hito" class="zumi"/></svg>退勤済<span data-kazu="zumi">3</span>名</li><li><svg viewBox="0 0 20 22" aria-hidden="true"><use href="#hito-yu" class="yu"/></svg>有給<span data-kazu="yu">2</span>名</li><li><svg viewBox="0 0 20 22" aria-hidden="true"><use href="#hito" class="yasumi"/></svg>休み<span data-kazu="yasumi">1</span>名</li><li>1マスは従業員1名</li></ul>
+          <p class="sho chuki">※画面の会社名、人名、数字は見本です。</p>
+        </div>
+      </div>
+    </section>
 
-<footer class="footer">
-  <div class="footer__box">
-    <div>
-      <p class="footer__logo"><i class="fa-solid fa-clock" aria-hidden="true"></i>ハカル勤怠</p>
-      <p>運営：<span class="nw">ハカルワークス</span>株式会社<br>東京都千代田区○○0-0-0（架空の住所です）<br>受付：平日<span class="nw">9:00〜18:00</span> <span class="nw">03-0000-0000</span></p>
+    <section class="setsu hoho-setsu" id="dakoku">
+      <div class="waku">
+        <div class="masu">
+          <div class="hidari5">
+          <h2>部署ごとに<span class="nwp">選べる打刻方法</span></h2>
+          <p>工場はICカード、外出の多い<span class="nwp">部署は</span><span class="nwp">スマートフォン、</span>事務所は<span class="nwp">パソコンといったように、</span><span class="nwp">部署に</span><span class="nwp">合わせて</span><span class="nwp"><span class="nw">打刻方法を</span>選べます。</span></p>
+          <p>どの方法で打刻しても、<span class="nwp">記録は</span><span class="nwp">同じ</span><span class="nwp">集計表に</span><span class="nwp">反映されます。</span></p>
+          </div>
+          <table class="hyo hoho migi6">
+          <caption>見本製作所株式会社の打刻方法</caption>
+          <thead><tr><th scope="col">部署</th><th scope="col">勤務時間</th><th scope="col">打刻方法</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">製造1係（10名）</th><td>8:00〜17:00</td><td>ICカード</td></tr>
+            <tr><th scope="row">製造2係（9名）</th><td><span class="nw">早番6:00〜15:00、</span><span class="nw">遅番14:00〜23:00、</span><span class="nw">夜勤22:00〜翌7:00</span></td><td>ICカード</td></tr>
+            <tr><th scope="row">検査・梱包（5名）</th><td>9:00〜15:00</td><td>ICカード</td></tr>
+            <tr><th scope="row">配送（5名）</th><td>7:00〜16:00</td><td>スマートフォン</td></tr>
+            <tr><th scope="row">営業部（5名）</th><td>9:00〜18:00</td><td>スマートフォン</td></tr>
+            <tr><th scope="row">総務部（4名）</th><td>9:00〜18:00</td><td>パソコン</td></tr>
+          </tbody>
+          </table>
+        </div>
+        <div class="narabe">
+          <img src="img/monitor_top-1600.webp" srcset="img/monitor_top-800.webp 800w, img/monitor_top-1600.webp 1600w, img/monitor_top-2400.webp 2400w" sizes="(min-width:1440px) 767px, (min-width:1100px) 58vw, 100vw" width="2400" height="1600" alt="打刻画面を表示した一体型のパソコンと、社員証を置いたICカードリーダー">
+          <img src="img/dakoku_mae_yori-1170.webp" width="1170" height="1080" alt="出勤と退勤のボタンが並ぶ、スマートフォンの打刻画面">
+        </div>
+      </div>
+    </section>
+
+    <section class="hai haba">
+      <div class="waku">
+        <div class="masu">
+          <h2 class="hidari4">打刻と同時に自動集計</h2>
+          <div class="migi8">
+            <p>退勤を打刻すると、その日の<span class="nwp">実働・時間外・深夜・</span>休日の時間が<span class="nwp">従業員ごとに</span>集計されます。</p>
+            <p>1か月単位の変形労働時間制で<span class="nwp">働く</span><span class="nwp">交替勤務の</span>部署も、<span class="nwp">固定時間制の</span><span class="nwp">事務所も、</span><span class="nwp">それぞれの</span>制度に<span class="nwp">合わせて</span>自動で集計。</p>
+          </div>
+        </div>
+        <img class="gamen kami" src="img/kiri_shukei-928.webp" alt="" aria-hidden="true">
+      </div>
+      <picture class="gamen hiroku"><source media="screen and (max-width:767px)" srcset="img/kiri_shukei_top_sp-1020.webp" width="1020" height="1089"><source media="screen and (min-width:768px) and (max-width:1099px)" srcset="img/kiri_shukei_top_naka-1320.webp" width="1320" height="726"><img src="img/02_shukei-1600.webp" srcset="img/02_shukei-1024.webp 1024w, img/02_shukei-1600.webp 1600w, img/02_shukei-2560.webp 2560w" sizes="100vw" width="2560" height="1600" alt="従業員ごとの時間外と、月45時間の上限までの残りが並ぶ、2026年12月分の集計表"></picture>
+    </section>
+
+    <section class="setsu">
+      <div class="waku masu shime">
+        <h2 class="hidari4">月末の<span class="nwp">締め作業の</span>手順</h2>
+        <picture class="gamen migi8"><source media="screen and (max-width:767px)" srcset="img/kiri_shinsei_top_sp-1020.webp" width="1020" height="1104"><img src="img/04_shinsei_ichiran-1616.webp" width="1616" height="734" alt="未承認の打刻修正、休暇、残業の申請7件が並ぶ、2026年12月分の承認の画面"></picture>
+        <ol class="hidari4 tejun">
+          <li><h3>申請の承認</h3><p>未承認の休暇、残業、<span class="nwp">打刻修正の</span><span class="nwp">申請を</span><span class="nwp">確認し、</span>承認します。</p></li>
+          <li><h3>集計の確認</h3><p>従業員ごとの労働時間と休暇の<span class="nwp">日数を、</span><span class="nwp">集計表で</span>確認します。</p></li>
+          <li><h3>確定</h3><p>確認が終わったら、1か<span class="nwp">月分の</span><span class="nwp">集計を</span>確定します。</p></li>
+          <li><h3>CSVの出力</h3><p>給与計算ソフトに取り込むCSVを<span class="nwp">出力して、</span><span class="nwp">締め作業は完了です。</span></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="setsu sumi">
+      <div class="waku masu daiko">
+        <div class="hidari5">
+          <h2>初期設定の代行</h2>
+          <p>就業規則のPDFを管理画面から<span class="nwp">アップロードすると、</span><span class="nwp">当社の</span><span class="nwp">導入担当が</span><span class="nwp">内容を</span><span class="nwp">確認して</span><span class="nwp">初期設定を行います。</span></p>
+          <p>設定には、通常<span class="nw">3営業日ほど</span>かかります。</p>
+          <p class="joken">※初期設定の費用は、労働時間<span class="nwp">制度が</span><span class="nwp">2種類までの場合は</span>無料、<span class="nwp">3種類以上の場合は</span><span class="nw">88,000円（税込）</span>です。</p>
+          <p class="saki"><a class="tri" href="nagare.html">導入の流れを見る</a></p>
+        </div>
+        <div class="migi6 watasu">
+          <div>
+            <h3>お送りいただく書類</h3>
+            <ul><li>就業規則のPDF</li><li>就業規則がない場合は、<span class="nwp">雇用契約書か</span><span class="nwp">労働条件通知書</span></li></ul>
+          </div>
+          <div>
+            <h3>当社が設定する項目</h3>
+            <ul><li>労働時間制度</li><li>始業・終業の時刻と休憩時間</li><li>休日</li><li>給与計算ソフトに合わせた<span class="nwp">CSVの</span><span class="nwp">列の</span><span class="nwp">順番と</span>項目名</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="setsu hai">
+      <div class="waku masu ryokin-ran">
+        <div class="hidari5">
+          <h2>料金</h2>
+          <p>10名まで月額3,300円、<span class="nwp">11名目からは</span><span class="nwp">1名につき</span><span class="nwp">月額330円</span>（税込）。</p>
+          <p>給与計算ソフト用のCSV出力は<span class="nwp">無料です。</span><span class="nwp">ICカードリーダーは、</span><span class="nwp">1拠点に</span><span class="nwp">1台まで</span>無料で<span class="nwp">貸し出します。</span></p>
+          <p class="saki"><a class="tri" href="ryokin.html">料金を詳しく見る</a></p>
+        </div>
+        <div class="migi6">
+          <table class="hyo kin">
+            <thead><tr><th scope="col">従業員数</th><th scope="col">月額（税込）</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">10名</th><td>3,300円</td></tr>
+              <tr><th scope="row">30名</th><td>9,900円</td></tr>
+              <tr><th scope="row">38名</th><td>12,540円</td></tr>
+              <tr><th scope="row">100名</th><td>33,000円</td></tr>
+            </tbody>
+          </table>
+          <p class="joken">※オプションを利用しない場合の月額です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="setsu">
+      <div class="waku jirei-ran">
+        <div class="masu">
+          <h2 class="hidari4">導入事例</h2>
+          <p class="migi8 shasu">導入企業数<b>1,840社</b><span class="sho">2026年7月末時点</span></p>
+        </div>
+        <article class="masu">
+          <div class="hidari4">
+            <p class="kaisha-mei"><span class="nw">大井川金属工業</span><span class="nw">株式会社様</span></p>
+            <p class="sho">製造業・従業員30名</p>
+          </div>
+          <div class="migi8">
+            <h3>3日かかっていた締め作業が30分に</h3>
+            <div class="hikaku">
+              <dl>
+                <div><dt>導入前<b>3日</b></dt><dd><span style="--wari:.66667"><span>入力</span></span><span style="--wari:.33333"><span><span class="nw">残業時間の</span><span class="nw">検算</span></span></span></dd></div>
+                <div><dt>導入後<b>30分</b></dt><dd><span style="--wari:.02083"></span></dd></div>
+              </dl>
+              <p class="sho">※締め作業にかかる時間を、<span class="nwp">1日8時間として</span>同じ<span class="nwp">縮尺で</span>並べています。</p>
+            </div>
+            <p>月末に集めた30枚の<span class="nwp">タイムカードを、</span><span class="nwp">表計算ソフトに</span><span class="nwp">入力していました。</span></p>
+            <p>いまは締め日の翌日に、申請の承認から<span class="nwp">CSVの</span>出力までを30分で終えています。</p>
+            <p class="saki"><a class="tri" href="jirei-oigawa.html">事例を詳しく見る</a></p>
+          </div>
+        </article>
+        <article class="masu">
+          <div class="hidari4">
+            <p class="kaisha-mei"><span class="nw">つばさ訪問介護</span><span class="nw">株式会社様</span></p>
+            <p class="sho">訪問介護・従業員18名</p>
+          </div>
+          <div class="migi8">
+            <h3>訪問記録との<span class="nwp">突き合わせが</span><span class="nw">月6時間から1時間に</span></h3>
+            <div class="hikaku">
+              <dl>
+                <div><dt>導入前<b>月6時間</b></dt><dd><span style="--wari:1"></span></dd></div>
+                <div><dt>導入後<b>月1時間</b></dt><dd><span style="--wari:.16667"></span></dd></div>
+              </dl>
+            </div>
+            <p>紙の勤怠表をやめ、18名全員が<span class="nwp">スマートフォンで</span>打刻しています。</p>
+            <p>月末に6時間近くかかっていた<span class="nwp">訪問記録との</span><span class="nwp">突き合わせは、</span><span class="nwp">1時間ほどで</span><span class="nwp">終わるようになりました。</span></p>
+            <p class="saki"><a class="tri" href="jirei-tsubasa.html">事例を詳しく見る</a></p>
+          </div>
+        </article>
+        <div class="masu"><p class="migi8 sho">※大井川金属工業様は<span class="nw">2026年3月時点</span>、<span class="nwp">つばさ訪問介護様は</span><span class="nwp"><span class="nw">2026年5月時点</span>の</span><span class="nwp">数字です。</span><span class="nwp">効果は</span><span class="nwp">会社の</span><span class="nwp">規模や</span><span class="nwp"><span class="nw">集計方法に</span>よって</span>変わります。</p></div>
+      </div>
+    </section>
+
+    <section class="honjitsu" id="kinmu">
+      <div class="waku masu">
+        <div class="taiken-ran">
+          <h2>打刻の体験</h2>
+          <p>ハカル勤怠では、出勤と退勤の<span class="nwp">打刻をもとに、</span><span class="nwp">従業員ごとの</span><span class="nwp">勤務時間を</span><span class="nwp">自動で</span><span class="nwp">集計します。</span></p>
+          <div class="uchikomi">
+            <p class="jotai"><i></i><span data-jotai>出勤前</span><b data-ima></b></p>
+            <button class="dakoku" type="button" disabled>出勤</button>
+            <button class="mou" type="button">もう一度試す</button>
+            <dl>
+              <div><dt>出勤</dt><dd data-kiroku="shukkin"></dd></div>
+              <div><dt>退勤</dt><dd data-kiroku="taikin"></dd></div>
+            </dl>
+          </div>
+          <table class="hyo shukei">
+            <caption>月の集計表</caption>
+            <thead><tr><th scope="col">名前</th><th scope="col">出勤日数</th><th scope="col">実働</th><th scope="col">時間外</th></tr></thead>
+            <tbody>
+              <tr class="jibun"><th scope="row">体験の記録</th><td data-kiroku="nissu"></td><td data-kiroku="jikan"></td><td data-kiroku="jikangai"></td></tr>
+              <tr><th scope="row">前田 和彦</th><td>22</td><td>201:08</td><td>41:08</td></tr>
+              <tr><th scope="row">小野寺 誠</th><td>22</td><td>179:10</td><td>11:06</td></tr>
+              <tr><th scope="row">石黒 達也</th><td>19</td><td>161:31</td><td>9:31</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tameshi">
+          <h2>30日間の<span class="nwp">無料トライアル</span></h2>
+          <p>初期設定が完了した日から<span class="nwp">30日間、</span>オプションを含む<span class="nwp">すべての</span><span class="nwp">機能を</span><span class="nwp">無料で</span><span class="nwp">お試しいただけます。</span></p>
+          <p>クレジットカードの登録は不要。<span class="nwp">トライアルが</span><span class="nwp">終わっても、</span><span class="nwp">自動で</span><span class="nwp">課金されることは</span>ありません。</p>
+          <a class="btn ki" href="moushikomi.html">無料で試してみる</a>
+          <a class="btn" href="moushikomi.html?kibou=shiryo">資料請求</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="ashi">
+    <div class="waku">
+      <div class="masu">
+        <div class="ashi-kaisha">
+          <p class="na">ハカル勤怠</p>
+          <p class="sho">ハカルワークス株式会社</p>
+          <p class="sho">東京都千代田区○○0-0-0</p>
+          <p class="sho">03-0000-0000（平日9:00〜18:00）</p>
+        </div>
+        <nav class="ashi-link" id="menu-shita" aria-label="フッター">
+          <ul>
+            <li><a href="kino.html">機能</a></li>
+            <li><a href="ryokin.html">料金</a></li>
+            <li><a href="jirei.html">導入事例</a></li>
+            <li><a href="nagare.html">導入の流れ</a></li>
+            <li><a href="shitsumon.html">よくある質問</a></li>
+            <li><a href="horei.html">法令への対応</a></li>
+            <li><a href="oshirase.html">お知らせ</a></li>
+            <li><a href="moushikomi.html">資料請求・無料トライアル</a></li>
+            <li><a href="kaisha.html">会社概要</a></li>
+            <li><a href="kiyaku.html">利用規約</a></li>
+            <li><a href="kojin.html">個人情報の取扱い</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="ashi-chu sho">
+        <p>ハカル勤怠は架空のサービスです。<span class="nwp">会社名・人名・数字は</span>すべて架空で、<span class="nwp">このサイトは</span>制作の見本です。</p>
+        <p>サイト制作：常夜燈</p>
+        <p>© ハカルワークス株式会社</p>
+      </div>
     </div>
-    <nav class="footer__nav" aria-label="フッターの案内">
-      <a href="#reason">選ばれる理由</a><a href="#function">機能一覧</a>
-      <a href="#case">導入事例</a><a href="#price">料金プラン</a>
-      <a href="#flow">導入までの流れ</a><a href="#law">法令への対応</a>
-      <a href="#faq">よくある質問</a><a href="#news">お知らせ</a>
-      <a href="#entry">資料請求・無料トライアル</a>
-      <a href="#company">会社概要</a><a href="#terms">利用規約の要点</a>
-      <a href="#privacy">個人情報の取り扱い</a>
-    </nav>
-  </div>
-  <p class="app-footer-note"><span class="nw">ハカル</span>勤怠は架空の<span class="nw">サービス</span>であり、本<span class="nw">ページ</span>の<span class="nwp">内容は</span><span class="nw">SaaS向けLP制作</span>の見本です。<span class="nwp">社名・数字・電話番号・認証も</span><span class="nwp">すべて</span>架空の<span class="nwp">設定で、</span>実在の事業者とは<span class="nwp">関係ありません。</span><span class="nwp">制作は</span>常夜燈です。写真と画面の<span class="nwp">出典は</span><span class="nwp"><a href="img/credits.html">出典一覧</a>に</span><span class="nwp">記載しています。</span><span class="nwp">IC<span class="nw">カードリーダー</span>の</span>写真は<span class="nw">RuinDig/Yuki Uchida氏</span>の作品（<a href="https://commons.wikimedia.org/wiki/File:PaSoRi_RC-S380_sony.jpg">PaSoRi <span class="nw">RC-S380</span> sony</a>／<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）です。記載の<span class="nwp">会社名・製品名は、</span><span class="nwp">それぞれの</span>会社の商標または登録商標です。</p>
-  <p class="copy">© HAKARU WORKS Inc.</p>
-</footer>
-
-<div class="banner-modal-btn"><a class="gtm-cta" href="#entry-form" data-kind="doc">資料請求</a><a class="gtm-cta" href="#entry-form" data-kind="trial">30日間無料で試す</a></div>
-
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js" integrity="sha256-DHF4zGyjT7GOMPBwpeehwoey18z8uiz98G4PRu2lV0A=" crossorigin="anonymous"></script>
-<script>
-(function(){
-  // 閉じた欄へのリンクは、飛んだ先で開いておく。閉じたままだと見出しの1行しか見えない
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){
-    var t=document.querySelector(a.getAttribute('href'));
-    if(t&&t.tagName==='DETAILS')a.addEventListener('click',function(){t.open=true;});
-  });
-  // 送信のボタンは選んでいる希望と同じ語にする。JavaScriptが無い時はどちらを選んでも食い違わない「送信する」のまま
-  var submit=document.querySelector('#entry-form button');
-  function syncSubmit(){
-    submit.textContent=document.getElementById('kind-doc').checked?'資料請求':'30日間無料で試す';
-  }
-  syncSubmit();
-  document.querySelectorAll('input[name="kind"]').forEach(function(r){r.addEventListener('change',syncSubmit);});
-  // 押したボタンに合わせて希望を選び直す。資料だけ欲しい人が、トライアルの申し込みを送ってしまうのを防ぐ
-  document.querySelectorAll('a[data-kind]').forEach(function(a){
-    a.addEventListener('click',function(){
-      var r=document.getElementById('kind-'+a.getAttribute('data-kind'));
-      if(r){r.checked=true;syncSubmit();}
-    });
-  });
-  // 携帯の下の帯は、主景のボタンが画面から出てから出す。同じボタンが1画面に並ぶと、どれを押すか迷う
-  var band=document.querySelector('.banner-modal-btn');
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){band.classList.toggle('active',!es[0].isIntersecting);}).observe(document.querySelector('.cv-btn-band__ctn'));
-  }else{band.classList.add('active');}
-  // ラベルの中のリンクは、押すと同意の印まで切り替わる。リンクだけを働かせる
-  document.querySelectorAll('.agreement a').forEach(function(a){
-    a.addEventListener('click',function(e){e.stopPropagation();});
-  });
-  document.getElementById('entry-form').addEventListener('submit',function(e){
-    e.preventDefault();
-    this.innerHTML='<p>（見本のため送信されていません）実際のページでは、ログイン情報か資料をお送りする旨をここに表示します。</p>';
-  });
-  // 読み込み先から jQuery が届かない時に、現れる部品が透明のまま残らないようにする
-  if(!window.jQuery)document.querySelectorAll('.scrollanime').forEach(function(e){e.classList.add('fadeInDown');});
-})();
-window.jQuery&&(function($){
-  "use strict";
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  $('.header__hamburger').on('click',function(){
-    $('.header__lists').toggleClass('active');
-    $(this).attr('aria-expanded',$('.header__lists').hasClass('active'));
-  });
-  $('.header__lists a').on('click',function(){
-    $('.header__lists').removeClass('active');
-    $('.header__hamburger').attr('aria-expanded','false');
-  });
-
-  // 着地は scroll-padding-top と同じ84px上。ハッシュ付きで開いた時と同じ位置に止める
-  $('a[href^="#"]').click(function(){
-    var speed=reduce?0:500;
-    var href=$(this).attr('href');
-    var target=$(href=='#'||href==''?'html':href);
-    var position=target.offset().top-84;
-    $('body,html').animate({scrollTop:position},speed,'swing');
-    return false;
-  });
-
-  $(function(){
-    function fadeInOnScroll(isInitialLoad){
-      var wHeight=$(window).height();
-      var scrollAmount=$(window).scrollTop();
-      $('.scrollanime').each(function(){
-        var targetPosition=$(this).offset().top;
-        if((isInitialLoad&&targetPosition<wHeight)||(!isInitialLoad&&scrollAmount>targetPosition-wHeight)){
-          $(this).addClass('fadeInDown');
-        }
-      });
-    }
-    $(window).scroll(function(){fadeInOnScroll(false);});
-    fadeInOnScroll(true);
-  });
-
-  $(function(){
-    if(reduce)return;
-    $('.resultslogosautoplay').slick({
-      autoplay:true,
-      autoplaySpeed:0,
-      speed:6800,
-      cssEase:'linear',
-      arrows:false,
-      swipe:false,
-      pauseOnFocus:false,
-      pauseOnHover:false,
-      centerMode:false,
-      initialSlide:1,
-      variableWidth:true
-    });
-  });
-})(jQuery);
-window.addEventListener('load',function(){
-  /* 印刷は、画面に出していない写真の読み込みを待たない。表示を終えたあとで残りも読み込んでおく */
-  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading='eager';});
-});
-</script>
+  </footer>
+  <script src="js/site.js"></script>
 </body>
 </html>
