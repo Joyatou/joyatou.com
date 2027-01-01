@@ -27,6 +27,22 @@
   const MAIL = /^[!-?A-~]+@(?:[A-Za-z0-9-]+\.)+[A-Za-z0-9-]{2,}$/;
   const toiawase = () => f.yoken.value === "toiawase";
 
+  // 第1希望から第3希望までの、日付と時間帯
+  const BAN = ["", "2", "3"];
+  const nichiji = (n) => `${f[`hi${n}`].value} ${f[`jikantai${n}`].value}`;
+  const hiduke = (n) => (d) => {
+    const v = f[`hi${n}`].value;
+    if (toiawase()) return "";
+    if (!v) return f[`jikantai${n}`].value ? d.kara : "";
+    if (v <= kyou()) return d.sugita;
+    if (kyushin(v)) return d.yasumi;
+    return BAN.slice(0, BAN.indexOf(n)).some((mae) => nichiji(mae) === nichiji(n)) ? d.kasanari : "";
+  };
+  const jikantai = (n) => (d) => {
+    const v = f[`hi${n}`].value;
+    return !toiawase() && f[`jikantai${n}`].value === "yugata" && v && yobi(v) === 6 ? d.doyo : "";
+  };
+
   const machigai = {
     yoken: (d) => (f.yoken.value ? "" : d.kara),
     onamae: (d) => (f.onamae.value.trim() ? "" : d.kara),
@@ -41,13 +57,7 @@
       if (!/^[\d-]+$/.test(v)) return d.katachi;
       return [10, 11].includes(v.replaceAll("-", "").length) ? "" : d.keta;
     },
-    hi: (d) => {
-      const v = f.hi.value;
-      if (!v || toiawase()) return "";
-      if (v <= kyou()) return d.sugita;
-      return kyushin(v) ? d.yasumi : "";
-    },
-    jikantai: (d) => (!toiawase() && f.jikantai.value === "yugata" && f.hi.value && yobi(f.hi.value) === 6 ? d.doyo : ""),
+    ...Object.fromEntries(BAN.flatMap((n) => [[`hi${n}`, hiduke(n)], [`jikantai${n}`, jikantai(n)]])),
     naiyo: (d) => (toiawase() && !f.naiyo.value.trim() ? d.kara : ""),
     doui: (d) => (f.doui.checked ? "" : d.kara),
   };
@@ -64,14 +74,14 @@
     r.classList.toggle("chigai", Boolean(bun));
     aite(id).toggleAttribute("aria-invalid", false);
     if (bun) aite(id).setAttribute("aria-invalid", "true");
-    const setsumei = [document.getElementById(`${id}-hosoku`), bun && p].filter(Boolean).map((e) => e.id).join(" ");
+    const setsumei = [document.getElementById(`${id}-hosoku`) ?? r.closest("#ran-kibo")?.querySelector("#kibo-hosoku"), bun && p].filter(Boolean).map((e) => e.id).join(" ");
     if (setsumei) aite(id).setAttribute("aria-describedby", setsumei);
     else aite(id).removeAttribute("aria-describedby");
     return bun;
   };
 
   const kirikae = () => {
-    ran("hi").hidden = ran("jikantai").hidden = toiawase();
+    ran("kibo").hidden = toiawase();
     f.naiyo.required = toiawase();
     const shirushi = ran("naiyo").querySelector("small");
     shirushi.className = toiawase() ? "hissu" : "";

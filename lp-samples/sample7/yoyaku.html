@@ -58,12 +58,29 @@
 <div class="ran" id="ran-denwa" data-katachi="電話番号は半角の数字とハイフンでご入力ください（例：090-0000-0000）。" data-keta="電話番号の桁数をご確認ください。固定電話は市外局番から10桁、携帯電話は11桁です。"><p class="ran-na"><label for="denwa">電話番号</label></p>
 <div><input id="denwa" name="denwa" aria-describedby="denwa-hosoku" type="tel" autocomplete="tel" placeholder="090-0000-0000">
 <p class="hosoku" id="denwa-hosoku">ご連絡を受け取りやすいほうだけでも<span class="nwk">かまいません</span>。</p><p class="ayamari" id="denwa-ayamari" hidden></p></div></div>
-<div class="ran" id="ran-hi" data-sugita="明日以降の日付をお選びください。" data-yasumi="選択された日は休診日です。木曜・日曜・祝日と年末年始を除いた日をお選びください。"><p class="ran-na"><label for="hi">ご希望の日</label><small>任意</small></p>
-<div><input id="hi" name="hi" aria-describedby="hi-hosoku" type="date">
-<p class="hosoku" id="hi-hosoku">休診日は木曜・日曜・祝日です。</p><p class="ayamari" id="hi-ayamari" hidden></p></div></div>
-<fieldset class="ran" id="ran-jikantai" data-doyo="土曜は夕方の枠がありません。午前か午後をお選びください。"><legend class="ran-na">ご希望の時間帯<small>任意</small></legend>
-<div><div class="masu"><label><input type="radio" name="jikantai" value="gozen"><span>午前</span></label><label><input type="radio" name="jikantai" value="gogo"><span>午後<wbr><span class="kakko">（17時まで）</span></span></label><label><input type="radio" name="jikantai" value="yugata"><span>夕方<wbr><span class="kakko">（17時から、土曜を除く）</span></span></label></div>
-<p class="hosoku" id="jikantai-hosoku"><span class="nw">初診相談</span>を始められる時刻は、午前が<span class="nwk"><span class="nw">12</span>時まで</span>、<span class="nwh">夕方が</span><span class="nwh"><span class="nw">18</span>時まで</span>、土曜の午後が<span class="nwk"><span class="nwh"><span class="nw">16</span>時までです</span></span>。</p><p class="ayamari" id="jikantai-ayamari" hidden></p></div></fieldset>
+<fieldset class="ran" id="ran-kibo"><legend class="ran-na">ご希望の日時<small>任意</small></legend>
+<div><div id="kibo-hosoku"><p class="hosoku">休診日は木曜・日曜・祝日です。</p><p class="hosoku"><span class="nw">初診相談</span>を始められる時刻は、午前が<span class="nwk"><span class="nw">12</span>時まで</span>、<span class="nwh">夕方が</span><span class="nwh"><span class="nw">18</span>時まで</span>、土曜の午後が<span class="nwk"><span class="nwh"><span class="nw">16</span>時までです</span></span>。</p></div>
+<div class="kibo">
+<div class="ran-ko" id="ran-hi" data-sugita="明日以降の日付をお選びください。" data-yasumi="選択された日は休診日です。木曜・日曜・祝日と年末年始を除いた日をお選びください。" data-kara="日付もお選びください。" data-kasanari="ほかのご希望と同じ日時です。別の日時をお選びください。"><label for="hi">第1希望の日</label>
+<input id="hi" name="hi" type="date" aria-describedby="kibo-hosoku"></div>
+<div class="ran-ko" id="ran-jikantai" data-doyo="土曜は夕方の枠がありません。午前か午後をお選びください。"><label for="jikantai"><span class="yomi">第1希望の</span>時間帯</label>
+<select id="jikantai" name="jikantai" aria-describedby="kibo-hosoku"><option value="">選んでください</option><option value="gozen">午前</option><option value="gogo">午後（17時まで）</option><option value="yugata">夕方（17時から、土曜を除く）</option></select></div>
+<p class="ayamari" id="hi-ayamari" hidden></p>
+<p class="ayamari" id="jikantai-ayamari" hidden></p></div>
+<div class="kibo">
+<div class="ran-ko" id="ran-hi2" data-sugita="明日以降の日付をお選びください。" data-yasumi="選択された日は休診日です。木曜・日曜・祝日と年末年始を除いた日をお選びください。" data-kara="日付もお選びください。" data-kasanari="ほかのご希望と同じ日時です。別の日時をお選びください。"><label for="hi2">第2希望の日</label>
+<input id="hi2" name="hi2" type="date" aria-describedby="kibo-hosoku"></div>
+<div class="ran-ko" id="ran-jikantai2" data-doyo="土曜は夕方の枠がありません。午前か午後をお選びください。"><label for="jikantai2"><span class="yomi">第2希望の</span>時間帯</label>
+<select id="jikantai2" name="jikantai2" aria-describedby="kibo-hosoku"><option value="">選んでください</option><option value="gozen">午前</option><option value="gogo">午後（17時まで）</option><option value="yugata">夕方（17時から、土曜を除く）</option></select></div>
+<p class="ayamari" id="hi2-ayamari" hidden></p>
+<p class="ayamari" id="jikantai2-ayamari" hidden></p></div>
+<div class="kibo">
+<div class="ran-ko" id="ran-hi3" data-sugita="明日以降の日付をお選びください。" data-yasumi="選択された日は休診日です。木曜・日曜・祝日と年末年始を除いた日をお選びください。" data-kara="日付もお選びください。" data-kasanari="ほかのご希望と同じ日時です。別の日時をお選びください。"><label for="hi3">第3希望の日</label>
+<input id="hi3" name="hi3" type="date" aria-describedby="kibo-hosoku"></div>
+<div class="ran-ko" id="ran-jikantai3" data-doyo="土曜は夕方の枠がありません。午前か午後をお選びください。"><label for="jikantai3"><span class="yomi">第3希望の</span>時間帯</label>
+<select id="jikantai3" name="jikantai3" aria-describedby="kibo-hosoku"><option value="">選んでください</option><option value="gozen">午前</option><option value="gogo">午後（17時まで）</option><option value="yugata">夕方（17時から、土曜を除く）</option></select></div>
+<p class="ayamari" id="hi3-ayamari" hidden></p>
+<p class="ayamari" id="jikantai3-ayamari" hidden></p></div></div></fieldset>
 <div class="ran" id="ran-naiyo" data-kara="お問い合わせの内容をご入力ください。"><p class="ran-na"><label for="naiyo">ご相談の内容</label><small>任意</small></p>
 <div><textarea id="naiyo" name="naiyo" aria-describedby="naiyo-hosoku" rows="6"></textarea>
 <p class="hosoku" id="naiyo-hosoku">気になっている<span class="nw">歯並び</span>や、ご希望の<span class="nwk">装置などを</span><span class="nwh"><span class="nwk">お書き</span>ください。</span></p><p class="ayamari" id="naiyo-ayamari" hidden></p></div></div>
