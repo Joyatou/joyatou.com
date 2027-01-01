@@ -58,7 +58,7 @@ h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
 @supports (word-break:auto-phrase){@media screen and (max-width:767px){p,li,dd,figcaption{text-wrap:pretty}}}
 @media print{
   h2,h3{break-after:avoid}
-  .works-point li,.works-sec figure:not(.works-fullfig){break-inside:avoid}
+  .works-point li,.works-sec figure:not(.works-fullfig),.works-demo{break-inside:avoid}
 }
 @media screen and (max-width:767px){
   main{padding:32px 16px 56px}
