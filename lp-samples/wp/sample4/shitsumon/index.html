@@ -10,12 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com/">
 <link href="https://fonts.gstatic.com/" crossorigin="" rel="preconnect">
 <meta name="description" content="ハカル勤怠の料金と契約、初期設定と導入後のサポート、打刻と集計、データの保存と解約について、よくある質問と答えをまとめています。">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#E6E6E6">
 <link rel="icon" href="../wp-content/themes/hakaru/img/icon.svg" type="image/svg+xml">
-<script>document.documentElement.classList.add("js")</script>
 
-<link rel="stylesheet" id="hakaru-fonts-css" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;display=swap" media="all">
+<link rel="stylesheet" id="hakaru-fonts-css" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&amp;display=swap" media="all">
 <link rel="stylesheet" id="hakaru-css" href="../wp-content/themes/hakaru/css/site.css?ver=2.0.0" media="all">
+<link rel="stylesheet" id="hakaru-shita-css" href="../wp-content/themes/hakaru/css/shita.css?ver=2.0.0" media="all">
 <link rel="stylesheet" id="hakaru-wp-css" href="../wp-content/themes/hakaru/wp.css?ver=2.0.0" media="all">
 <script data-wp-strategy="defer" defer id="hakaru-js" src="../wp-content/themes/hakaru/js/site.js?ver=2.0.0"></script>
 <link rel="canonical" href="https://joyatou.com/lp-samples/wp/sample4/shitsumon/">
@@ -25,494 +25,291 @@
 </style>
 
 </head>
-<body class="kasou">
-  <header class="atama">
-    <div class="waku">
-      <a class="na" href="../">ハカル勤怠</a>
-      <nav class="menu" aria-label="メニュー">
-          <a href="../kino/">機能</a>
-          <a href="../ryokin/">料金</a>
-          <a href="../jirei/">導入事例</a>
-          <a href="../nagare/">導入の流れ</a>
-          <a href="./" aria-current="page">よくある質問</a>
-      </nav>
-      <a class="keika" href="../#kinmu" hidden><i></i><b>出勤中</b><span class="keika-na">勤務時間</span><span class="keika-ji" data-kiroku="jikan"></span></a>
-      <div class="atama-btn">
-        <a class="btn" href="../moushikomi/?kibou=shiryo">資料請求</a>
-        <a class="btn ki" href="../moushikomi/">無料で試してみる</a>
-      </div>
-      <a class="btn ki atama-ko" href="../moushikomi/">無料で試す</a>
-      <button class="hiraku" type="button" aria-haspopup="dialog">メニュー</button>
-      <noscript><a class="hiraku" href="#menu-shita">メニュー</a></noscript>
-    </div>
-  </header>
-  <dialog class="zenmen" aria-label="メニュー">
-    <div class="zenmen-atama">
-      <a class="na" href="../">ハカル勤怠</a>
-      <button class="tojiru" type="button">閉じる</button>
-    </div>
-    <nav aria-label="メニュー">
-        <a href="../kino/">機能</a>
-        <a href="../ryokin/">料金</a>
-        <a href="../jirei/">導入事例</a>
-        <a href="../nagare/">導入の流れ</a>
-        <a href="./" aria-current="page">よくある質問</a>
-    </nav>
-    <a class="btn ki" href="../moushikomi/">無料で試してみる</a>
-    <a class="btn" href="../moushikomi/?kibou=shiryo">資料請求</a>
-    <div class="zenmen-ato">
-      <p class="sho">お電話でのお問い合わせ</p>
-      <p class="denwa"><a href="tel:0300000000">03-0000-0000</a></p>
-      <p class="sho">平日9:00〜18:00</p>
-      <p class="saki"><a class="tri" href="../kaisha/">会社概要</a></p>
-    </div>
-  </dialog>
-  <main>
-    <section class="kashira">
-      <div class="waku masu">
-        <div class="kashira-bun">
-          <h1>よくある質問</h1>
-          <p>料金、初期設定、打刻と集計、<span class="nwp">データと</span><span class="nwp">解約について、</span>よく<span class="nwp">お寄せいただく</span><span class="nwp">質問に</span>お答えします。</p>
-        </div>
-        <nav class="tobi" aria-label="よくある質問">
-          <ul>
-            <li><a href="#ryokin-keiyaku">料金と契約</a></li>
-            <li><a href="#settei-shiken">初期設定と導入後のサポート</a></li>
-            <li><a href="#dakoku-shukei">打刻と集計</a></li>
-            <li><a href="#data-kaiyaku">データと解約</a></li>
-          </ul>
-        </nav>
-      </div>
-    </section>
-
-        <section class="bunrui">
-      <div class="waku masu">
-        <h2 class="hidari4" id="ryokin-keiyaku" tabindex="-1">料金と契約</h2>
-        <div class="migi8">
-          <div class="shitsumon">
-	            <details open>
-              <summary><h3>月の途中で入社や<span class="nwp">退職が</span><span class="nwp">あった場合の</span><span class="nwp">料金は</span><span class="nwp">どうなりますか？</span></h3><i></i></summary>
-              <div>
+<body>
+<header class="atama">
+  <a class="logo" href="../">ハカル勤怠</a>
+  <nav class="menu" aria-label="メニュー"><a href="../kino/">機能</a><a href="../ryokin/">料金</a><a href="../jirei/">導入事例</a><a href="../nagare/">導入の流れ</a><a href="./" aria-current="page">よくある質問</a></nav>
+  <a class="shiryo" href="../moushikomi/?kibou=shiryo">資料請求</a>
+  <a class="btn cta" href="../moushikomi/">無料で試してみる</a>
+  <details class="sp-menu"><summary><span class="aku">メニュー</span><span class="tojiru">閉じる</span></summary><nav aria-label="メニュー"><a href="../kino/">機能</a><a href="../ryokin/">料金</a><a href="../jirei/">導入事例</a><a href="../nagare/">導入の流れ</a><a href="./" aria-current="page">よくある質問</a><a href="../moushikomi/?kibou=shiryo">資料請求</a></nav></details>
+</header>
+<main class="shita">
+<section class="setsu men kashira"><div class="haba">
+<nav class="pan" aria-label="現在の場所"><ol><li><a href="../">トップ</a></li><li aria-current="page">よくある質問</li></ol></nav>
+<h1>よくある質問</h1>
+<p class="bun">料金、初期設定、打刻と集計、<span class="nwp">データと</span><span class="nwp">解約について、</span>よく<span class="nwp">お寄せいただく</span><span class="nwp">質問に</span>お答えします。</p>
+<p class="annai shita-e"><a href="#ryokin-keiyaku">料金と契約</a>
+<a href="#settei-shiken">初期設定と導入後のサポート</a>
+<a href="#dakoku-shukei">打刻と集計</a>
+<a href="#data-kaiyaku">データと解約</a>
+</p>
+</div></section>
+<section class="setsu shitsumon bunrui" id="ryokin-keiyaku"><div class="haba"><h2>料金と契約</h2><div><div class="faq">
+	<details open><summary>月の途中で入社や退職があった場合の料金はどうなりますか？</summary><div>
 <p class="wp-block-paragraph">その月に一度でも打刻した<span class="nwp">従業員を、</span><span class="nw">1名として</span>計算します。</p>
 
 
 
-<p class="wp-block-paragraph">入社日や退職日による日割りはありません。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>月の途中で本契約に進んだ場合、<span class="nwp">その月の</span>料金はどうなりますか？</h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">本契約を開始したあとに打刻した<span class="nwp">従業員の</span>人数で計算します。<span class="nwp">無料トライアル中の</span><span class="nwp">打刻は</span>含みません。</p>
+<p class="wp-block-paragraph">入社日や退職日による<span class="nwp">日割りは</span>ありません。</p>
+</div></details>
+	<details open><summary>月の途中で本契約に進んだ場合、その月の料金はどうなりますか？</summary><div>
+<p class="wp-block-paragraph">本契約を開始したあとに<span class="nwp">打刻した</span><span class="nwp">従業員の</span>人数で<span class="nwp">計算します。</span><span class="nwp">無料トライアル中の</span><span class="nwp">打刻は</span><span class="nwp">含みません。</span></p>
 
 
 
-<p class="wp-block-paragraph">本契約の開始日は、お申し込みを<span class="nwp">当社が</span><span class="nwp">承諾した</span>日です。<span class="nwp">基本料金の</span><span class="nwp">日割りは</span>ありません。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>休職中で打刻のない<span class="nwp">従業員にも、</span><span class="nwp">料金は</span>かかりますか？</h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">いいえ、1か月を通して打刻が<span class="nwp">ない</span><span class="nwp">従業員は、</span>料金を計算する<span class="nwp">人数に</span>含みません。</p>
+<p class="wp-block-paragraph">本契約の開始日は、<span class="nwp">お申し込みを</span><span class="nwp">当社が</span><span class="nwp">承諾した</span>日です。<span class="nwp">基本料金の</span><span class="nwp">日割りは</span>ありません。</p>
+</div></details>
+	<details open><summary>休職中の従業員にも料金はかかりますか？</summary><div>
+<p class="wp-block-paragraph">いいえ。その月に一度も打刻が<span class="nwp">ない</span><span class="nwp">従業員の</span>料金はかかりません。</p>
 
 
 
-<p class="wp-block-paragraph">オプションを利用しない場合、<span class="nwp">打刻した</span><span class="nwp">従業員が</span>10名以下の月は<span class="nwp">基本料金の</span><span class="nw">3,300円</span>です。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>従業員が<span class="nwp">10名以下でも、</span><span class="nwp">オプションの</span><span class="nwp">料金は</span><span class="nwp">かかりますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">はい、基本料金に含まれる<span class="nwp">10名分にも</span><span class="nwp">オプションの</span>料金がかかります。</p>
+<p class="wp-block-paragraph">打刻した従業員が10名以下の<span class="nwp">月は、</span>基本料金の<span class="nwp">3,300円のみです</span><span class="nwp">（オプションなしの場合）</span>。</p>
+</div></details>
+	<details open><summary>従業員が10名以下でも、オプションの料金はかかりますか？</summary><div>
+<p class="wp-block-paragraph">はい。オプションの料金は、<span class="nwp">10名以下の場合も</span>人数分かかります。</p>
 
 
 
-<p class="wp-block-paragraph">10名でオプションを1つ<span class="nwp">追加した場合は</span><span class="nwp">月額<span class="nw">4,400円</span>です。</span></p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>オプションを一部の<span class="nwp">従業員だけで</span><span class="nwp">利用できますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">いいえ、オプションはその月に<span class="nwp">打刻した</span><span class="nwp">従業員全員が</span><span class="nwp">対象です。</span></p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>支払い方法は何がありますか？</h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">クレジットカードと請求書払い<span class="nw">（銀行振込）から</span>お選びいただけます。</p>
+<p class="wp-block-paragraph">10名でオプションを1つ<span class="nwp">追加した場合は</span>月額4,400円です。</p>
+</div></details>
+	<details open><summary>オプションを一部の従業員だけで利用できますか？</summary><div>
+<p class="wp-block-paragraph">いいえ。オプションはその月に<span class="nwp">打刻した</span>従業員全員が対象です。</p>
+</div></details>
+	<details open><summary>支払い方法は何がありますか？</summary><div>
+<p class="wp-block-paragraph">クレジットカードまたは請求書払い<span class="nwp"><span class="nw">（銀行振込）を</span></span>お選びいただけます。</p>
 
 
 
-<p class="wp-block-paragraph">請求書は適格請求書<span class="nwp">（インボイス）として、</span><span class="nwp">翌月の</span>初めに発行します。<span class="nwp">発行月の</span><span class="nwp">末日までに</span><span class="nwp">お振り込みください。</span><span class="nwp">振込手数料は</span><span class="nwp">お客様の</span><span class="nwp">ご負担となります。</span></p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>最低利用期間はありますか？</h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">ありません。<span class="nw">1か月</span>ごとの<span class="nwp">契約なので、</span><span class="nwp"><span class="nw">1か月</span>だけの</span>利用もできます。</p>
-</div>
-            </details>
-		          </div>
-	          <p class="saki"><a class="tri" href="../ryokin/">料金を詳しく見る</a></p>
-	        </div>
-      </div>
-    </section>
-    <section class="bunrui">
-      <div class="waku masu">
-        <h2 class="hidari4" id="settei-shiken" tabindex="-1"><span class="nw">初期設定と</span><span class="nw">導入後の</span><span class="nw">サポート</span></h2>
-        <div class="migi8">
-          <div class="shitsumon">
-	            <details open>
-              <summary><h3>就業規則がなくても、<span class="nwp">初期設定を</span><span class="nwp">頼めますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">はい、雇用契約書か<span class="nwp">労働条件通知書をもとに</span>設定します。</p>
+<p class="wp-block-paragraph">請求書払いの場合は、<span class="nwp">翌月初めに</span><span class="nwp">適格請求書</span>（インボイス）を<span class="nwp">発行します。</span><span class="nwp">発行月の</span><span class="nwp">末日までに</span><span class="nwp">お振り込みください。</span><span class="nwp">振込手数料は</span>お客様のご負担となります。</p>
+</div></details>
+	<details open><summary>最低利用期間はありますか？</summary><div>
+<p class="wp-block-paragraph">ありません。1か<span class="nwp">月だけでも</span><span class="nwp">ご利用いただけます。</span></p>
+</div></details>
+	</div>
+	<p><a class="tsugi" href="../ryokin/">料金を詳しく見る</a></p>
+	</div></div></section>
+<section class="setsu shitsumon bunrui" id="settei-shiken"><div class="haba"><h2>初期設定と<span class="nwp">導入後の</span>サポート</h2><div><div class="faq">
+	<details open><summary>就業規則がない会社でも、初期設定をお願いできますか？</summary><div>
+<p class="wp-block-paragraph">はい。雇用契約書か<span class="nwp">労働条件通知書をもとに</span>設定します。</p>
 
 
 
-<p class="wp-block-paragraph">書類は管理画面から<span class="nwp">アップロードしてください。</span></p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>申し込みから何日くらいで<span class="nwp">打刻を</span><span class="nwp">始められますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">就業規則などの書類を<span class="nwp">受け取ってから、</span><span class="nwp"><span class="nw">通常3営業日</span>ほどで</span><span class="nwp">初期設定が</span><span class="nwp">終わり、</span><span class="nwp">打刻を</span>始められます。</p>
+<p class="wp-block-paragraph">書類は、管理画面から<span class="nwp">アップロードしていただけます。</span></p>
+</div></details>
+	<details open><summary>申し込みから何日くらいで打刻を始められますか？</summary><div>
+<p class="wp-block-paragraph">就業規則などの書類を<span class="nwp">受け取ってから、</span>通常3営業日ほどで<span class="nwp">初期設定が</span><span class="nwp">終わり、</span>打刻を始められます。</p>
 
 
 
-<p class="wp-block-paragraph">ログイン情報は、営業日の<span class="nwp">17時までの</span><span class="nwp">お申し込みには</span>当日中に、<span class="nwp">17時を</span><span class="nw">過ぎた場合は</span><span class="nwp">翌営業日に</span><span class="nwp">お送りします。</span></p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>従業員の登録は、<span class="nwp">まとめて</span><span class="nwp">できますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">はい、氏名、社員番号、部署、<span class="nwp">入社日を</span><span class="nwp">入力した</span>CSVファイルで、<span class="nwp">まとめて</span>登録できます。</p>
+<p class="wp-block-paragraph">ログイン情報は、営業日の<span class="nwp">17時までの</span><span class="nwp">お申し込みには</span><span class="nwp">当日中に、</span><span class="nwp">17時を</span><span class="nw">過ぎた場合は</span><span class="nwp">翌営業日に</span><span class="nwp">お送りします。</span></p>
+</div></details>
+	<details open><summary>従業員の登録は、まとめてできますか？</summary><div>
+<p class="wp-block-paragraph">はい。氏名、社員番号、部署、<span class="nwp">入社日を</span><span class="nwp">入力した</span><span class="nwp">CSVファイルで、</span><span class="nwp">まとめて</span>登録できます。</p>
 
 
 
-<p class="wp-block-paragraph">管理画面で1名ずつ<span class="nwp">入力することも</span><span class="nwp">できます。</span><span class="nwp">どちらの場合も、</span><span class="nwp">登録は</span><span class="nwp">お客様に</span><span class="nwp">行っていただきます。</span></p>
+<p class="wp-block-paragraph">管理画面で1名ずつ入力することも<span class="nwp">できます。</span><span class="nwp">どちらの場合も、</span><span class="nwp">登録は</span><span class="nwp">お客様に</span><span class="nwp">行っていただきます。</span></p>
 
 
 
-<p class="wp-block-paragraph">ICカードは、従業員が初めて<span class="nwp">打刻するときに</span>リーダーで登録します。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>初期設定に費用はかかりますか？</h3><i></i></summary>
-              <div>
+<p class="wp-block-paragraph">ICカードは、従業員が<span class="nwp">初めて</span><span class="nwp">打刻するときに</span><span class="nwp">リーダーで</span><span class="nwp">登録します。</span></p>
+</div></details>
+	<details open><summary>初期設定に費用はかかりますか？</summary><div>
 <p class="wp-block-paragraph">労働時間制度が<span class="nwp">2種類までの</span><span class="nwp">会社は無料です。</span></p>
 
 
 
-<p class="wp-block-paragraph">3種類以上ある場合は、<span class="nwp">本契約の際に</span><span class="nwp">88,000円</span><span class="nw">（税込）が</span>かかります。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>契約したあとに<span class="nwp">就業規則が</span><span class="nwp">変わった場合、</span>設定の変更も<span class="nwp">頼めますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">はい、変更後の就業規則を<span class="nwp">管理画面から</span><span class="nwp">アップロードして</span><span class="nwp">いただければ、</span><span class="nwp">導入担当が</span><span class="nwp">無料で</span>設定を変更します。</p>
+<p class="wp-block-paragraph">3種類以上ある場合は、<span class="nwp">本契約の際に</span><span class="nwp">88,000円</span>（税込）がかかります。</p>
+</div></details>
+	<details open><summary>契約したあとに就業規則が変わった場合、設定の変更も頼めますか？</summary><div>
+<p class="wp-block-paragraph">はい。変更後の就業規則を<span class="nwp">管理画面から</span><span class="nwp">アップロードしていただければ、</span><span class="nwp">当社が</span>無料で設定を変更します。</p>
 
 
 
-<p class="wp-block-paragraph">労働時間制度を追加して、<span class="nwp">2種類以下から</span><span class="nwp">3種類以上に</span>なる場合は、初期設定と同じ<span class="nwp"><span class="nw">88,000円（税込）</span>が</span><span class="nwp">かかります。</span><span class="nwp"><span class="nw">この費用の</span></span>お支払いは<span class="nwp">1回だけで、</span><span class="nwp">4種類目からは</span><span class="nwp">追加の</span>費用がかかりません。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>いま使っている<span class="nwp">勤怠システムの</span><span class="nwp">データは</span>移せますか？</h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">はい、CSVなどのデータを<span class="nwp">過去5年分まで</span>無料で取り込みます。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>無料トライアルのあとは<span class="nwp">自動で</span><span class="nwp">本契約に</span>なりますか？</h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">いいえ、本契約のお申し込みが<span class="nwp">なければ</span><span class="nwp">30日間で</span>終了し、料金も<span class="nwp">初期設定の</span>費用もかかりません。</p>
+<p class="wp-block-paragraph">ただし、労働時間制度が<span class="nwp">3種類以上に</span><span class="nw">増える場合は</span>88,000円<span class="nwp">（税込）が</span><span class="nwp">かかります。</span><span class="nwp">お支払いは</span><span class="nwp">1回のみです。</span><span class="nwp">4種類目からの</span><span class="nwp">追加費用は</span><span class="nwp">かかりません。</span></p>
+</div></details>
+	<details open><summary>いま使っている勤怠システムのデータは移せますか？</summary><div>
+<p class="wp-block-paragraph">はい。過去5年分までのデータを、<span class="nwp">CSVなどから</span>無料で取り込みます。</p>
+</div></details>
+	<details open><summary>無料トライアルのあとは自動で本契約になりますか？</summary><div>
+<p class="wp-block-paragraph">いいえ。本契約のお申し込みが<span class="nwp">なければ</span>30日間で終了し、料金も<span class="nwp">初期設定の</span>費用もかかりません。</p>
 
 
 
-<p class="wp-block-paragraph">本契約に進む場合は、トライアル中の<span class="nwp">打刻データと</span>設定をそのまま引き継ぎます。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>導入したあとも、<span class="nwp">操作について</span><span class="nwp">相談できますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">はい、管理画面のチャット、メール、<span class="nwp">電話で</span><span class="nwp">受け付けています。</span>追加の<span class="nwp">費用は</span>かかりません。</p>
+<p class="wp-block-paragraph">本契約に進む場合は、<span class="nwp">トライアル中の</span><span class="nwp">打刻データと</span>設定を<span class="nwp">そのまま</span><span class="nwp">引き継ぎます。</span></p>
+</div></details>
+	<details open><summary>導入後も、操作方法を相談できますか？</summary><div>
+<p class="wp-block-paragraph">はい。管理画面のチャット、メール、<span class="nwp">お電話で、</span><span class="nwp">無料で</span><span class="nwp">ご相談いただけます。</span></p>
 
 
 
-<p class="wp-block-paragraph">電話の受付時間は<span class="nwp">平日9:00〜18:00です。</span></p>
-</div>
-            </details>
-		          </div>
-	          <p class="saki"><a class="tri" href="../nagare/">申し込みから本契約までの流れを見る</a></p>
-	        </div>
-      </div>
-    </section>
-    <section class="bunrui">
-      <div class="waku masu">
-        <h2 class="hidari4" id="dakoku-shukei" tabindex="-1">打刻と集計</h2>
-        <div class="migi8">
-          <div class="shitsumon">
-	            <details open>
-              <summary><h3>部署ごとに違う<span class="nwp">打刻方法を</span><span class="nwp">使えますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">はい、ICカード、スマートフォン、<span class="nwp">パソコンから</span><span class="nw">部署ごとに</span>選べます。</p>
+<p class="wp-block-paragraph">電話の受付時間は平日9:00〜18:00です。</p>
+</div></details>
+	</div>
+	<p><a class="tsugi" href="../nagare/">申し込みから本契約までの流れを見る</a></p>
+	</div></div></section>
+<section class="setsu shitsumon bunrui" id="dakoku-shukei"><div class="haba"><h2>打刻と集計</h2><div><div class="faq">
+	<details open><summary>部署ごとに違う打刻方法を使えますか？</summary><div>
+<p class="wp-block-paragraph">はい。ICカード、スマートフォン、<span class="nwp">パソコンから</span>部署ごとに選べます。</p>
 
 
 
-<p class="wp-block-paragraph">どの方法で打刻しても、記録は<span class="nwp">同じ</span><span class="nwp">集計表に</span>反映されます。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>打刻に使うICカードは、新しく<span class="nwp">用意する</span>必要がありますか？</h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">いいえ、従業員が<span class="nwp">お持ちの</span><span class="nw">交通系ICカードか、</span><span class="nwp">会社の</span><span class="nwp">社員証を使えます。</span></p>
+<p class="wp-block-paragraph">どの方法で打刻しても、<span class="nwp">同じ</span><span class="nwp">集計表に</span><span class="nwp">記録されます。</span></p>
+</div></details>
+	<details open><summary>打刻に使うICカードは、新しく用意する必要がありますか？</summary><div>
+<p class="wp-block-paragraph">いいえ。従業員が<span class="nwp">お持ちの<span class="nw">交通系ICカード</span>か、</span><span class="nwp">会社の</span><span class="nwp">社員証を使えます。</span></p>
 
 
 
-<p class="wp-block-paragraph">社員証は種類によって<span class="nwp">使えない場合が</span><span class="nw">あるため、</span>お申し込みの<span class="nwp">前に</span><span class="nwp"><span class="nw">お問い合わせ</span>ください。</span></p>
+<p class="wp-block-paragraph">社員証は種類によって<span class="nwp">使えない場合が</span><span class="nw">あるため、</span><span class="nwp">お申し込みの</span><span class="nwp">前に<span class="nw">お問い合わせ</span>ください。</span></p>
 
 
 
 <p class="wp-block-paragraph">ICカードリーダーは、1拠点に<span class="nwp">1台まで</span><span class="nwp">無料で</span>貸し出します。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>対応しているスマートフォンと<span class="nwp">ブラウザを</span>教えてください。</h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">スマートフォンのアプリは、iOSと<span class="nwp">Androidの、</span>それぞれ最新から2つ<span class="nwp">前までの</span><span class="nw">バージョンに</span>対応しています。</p>
+</div></details>
+	<details open><summary>対応しているスマートフォンとブラウザを教えてください。</summary><div>
+<p class="wp-block-paragraph">スマートフォンのアプリは、<span class="nwp">iOSと</span><span class="nwp">Androidの、</span><span class="nwp">それぞれ最新から</span><span class="nwp">2つ</span><span class="nwp">前までの</span><span class="nwp"><span class="nw">バージョン</span>に対応しています。</span></p>
 
 
 
 <p class="wp-block-paragraph">パソコンでは、Chrome、Edge、<span class="nwp">Safariの</span>最新版をお使いください。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>スマートフォンの<span class="nwp">位置情報は</span><span class="nwp">いつ</span><span class="nwp">記録されますか？</span></h3><i></i></summary>
-              <div>
+</div></details>
+	<details open><summary>スマートフォンの位置情報はいつ記録されますか？</summary><div>
 <p class="wp-block-paragraph">スマートフォンで<span class="nwp">打刻したときだけ</span><span class="nwp">記録されます。</span></p>
 
 
 
 <p class="wp-block-paragraph">休憩中や退勤後の<span class="nwp">位置情報は</span><span class="nwp">記録しません。</span></p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>打刻を忘れたときは<span class="nwp">どうすれば</span><span class="nwp">いいですか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">従業員が正しい時刻を申請し、<span class="nwp">管理者が</span><span class="nwp">承認すると</span>勤務表に反映されます。</p>
+</div></details>
+	<details open><summary>打刻を忘れたときはどうすればいいですか？</summary><div>
+<p class="wp-block-paragraph">従業員が正しい時刻を申請し、<span class="nwp">管理者が</span>承認すると勤務表に反映されます。</p>
 
 
 
-<p class="wp-block-paragraph">修正した内容と承認者の名前は<span class="nwp">履歴に残ります。</span></p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>通信が<span class="nwp">つながらないときも</span><span class="nwp">打刻できますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">いいえ、打刻には<span class="nwp">インターネットへの</span><span class="nwp">接続が必要です。</span></p>
+<p class="wp-block-paragraph">修正した内容と承認者の<span class="nwp">名前は</span><span class="nwp">履歴に残ります。</span></p>
+</div></details>
+	<details open><summary>通信がつながらないときも打刻できますか？</summary><div>
+<p class="wp-block-paragraph">いいえ。打刻には<span class="nwp">インターネットへの</span><span class="nwp">接続が必要です。</span></p>
 
 
 
 <p class="wp-block-paragraph">打刻できなかったときは、<span class="nwp">つながってから</span>打刻の修正を申請してください。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>休憩時間も打刻しますか？</h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">いいえ、休憩の打刻は必要ありません。</p>
+</div></details>
+	<details open><summary>休憩時間も打刻しますか？</summary><div>
+<p class="wp-block-paragraph">いいえ。休憩の打刻は必要ありません。</p>
 
 
 
-<p class="wp-block-paragraph">就業規則に合わせて設定した<span class="nwp">休憩時間を、</span>勤務時間から自動で差し引きます。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>ICカードやパソコンで<span class="nwp">打刻する</span><span class="nwp">従業員は、</span><span class="nwp">どのように</span><span class="nwp">申請しますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">スマートフォンのアプリか、<span class="nwp">パソコンの</span><span class="nwp">ブラウザから</span>申請できます。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>有給休暇の残りの日数は、<span class="nwp">従業員も</span><span class="nwp">確認できますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">はい、休暇を申請する画面に<span class="nwp">残りの</span><span class="nwp">日数が</span>表示されます。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>半日や時間単位の<span class="nwp">有給休暇も</span><span class="nwp">申請できますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">はい、どちらも申請できます。</p>
+<p class="wp-block-paragraph">就業規則に合わせて設定した<span class="nwp">休憩時間を、</span>勤務時間から<span class="nwp">自動で</span>差し引きます。</p>
+</div></details>
+	<details open><summary>ICカードやパソコンで打刻する従業員は、どのように申請しますか？</summary><div>
+<p class="wp-block-paragraph">スマートフォンの<span class="nwp">アプリか、</span><span class="nwp">パソコンの</span><span class="nwp">ブラウザから</span><span class="nwp">申請できます。</span></p>
+</div></details>
+	<details open><summary>有給休暇の残りの日数は、従業員も確認できますか？</summary><div>
+<p class="wp-block-paragraph">はい。休暇を申請する画面に<span class="nwp">残りの</span><span class="nwp">日数が</span>表示されます。</p>
+</div></details>
+	<details open><summary>半日や時間単位の有給休暇も申請できますか？</summary><div>
+<p class="wp-block-paragraph">はい。どちらも申請できます。</p>
 
 
 
 <p class="wp-block-paragraph">時間単位の有給休暇を<span class="nwp">利用するには、</span><span class="nwp">会社で</span>労使協定を<span class="nwp">結んでいる</span><span class="nwp">必要があります。</span></p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>承認する人を<span class="nwp">部署ごとに</span><span class="nwp">分けられますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">はい、部署ごとに承認者を設定できます。</p>
+</div></details>
+	<details open><summary>承認する人を部署ごとに分けられますか？</summary><div>
+<p class="wp-block-paragraph">はい。部署ごとに<span class="nwp">承認者を</span><span class="nwp">設定できます。</span></p>
 
 
 
-<p class="wp-block-paragraph">総務の担当者が全部署の申請を<span class="nwp">まとめて</span><span class="nwp">承認することも</span>できます。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>変形労働時間制や<span class="nwp">フレックスタイム制に</span><span class="nwp">対応していますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">はい、<span class="nw">1か月</span>単位・1年単位の<span class="nwp">変形労働時間制と</span><span class="nwp">フレックスタイム制に</span>対応しています。</p>
+<p class="wp-block-paragraph">総務の担当者が全部署の申請を<span class="nwp">まとめて</span>承認することもできます。</p>
+</div></details>
+	<details open><summary>変形労働時間制やフレックスタイム制に対応していますか？</summary><div>
+<p class="wp-block-paragraph">はい。1か月単位・<span class="nwp">1年単位の</span><span class="nwp">変形労働時間制と</span><span class="nwp">フレックスタイム制に</span><span class="nwp">対応しています。</span></p>
 
 
 
-<p class="wp-block-paragraph">日をまたぐ夜勤も、深夜の時間を<span class="nwp">分けて</span>集計します。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>締め日が<span class="nwp">月末でない場合も</span><span class="nwp">使えますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">はい、月末以外の締め日にも設定できます。</p>
+<p class="wp-block-paragraph">日をまたぐ夜勤も、深夜の<span class="nwp">時間を</span><span class="nwp">分けて</span>集計します。</p>
+</div></details>
+	<details open><summary>締め日が月末でない場合も使えますか？</summary><div>
+<p class="wp-block-paragraph">はい。月末以外の<span class="nwp">締め日にも</span><span class="nwp">設定できます。</span></p>
 
 
 
-<p class="wp-block-paragraph">料金は締め日にかかわらず、<span class="nwp"><span class="nw">毎月1日から</span></span><span class="nwp">末日までに</span>打刻した<span class="nwp">従業員の</span><span class="nwp">人数で</span>計算します。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>月60時間を超えた<span class="nwp">時間外労働も</span><span class="nwp">集計できますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">はい、60時間を超えた分を<span class="nwp">分けて</span>集計します。</p>
+<p class="wp-block-paragraph">料金は締め日にかかわらず、<span class="nw">毎月1日から</span><span class="nwp">末日までに</span><span class="nwp">打刻した</span>従業員の<span class="nwp">人数で</span>計算します。</p>
+</div></details>
+	<details open><summary>月60時間を超えた時間外労働も集計できますか？</summary><div>
+<p class="wp-block-paragraph">はい。60時間を超えた分を<span class="nwp">分けて</span>集計します。</p>
 
 
 
 <p class="wp-block-paragraph">給与計算ソフト用のCSVでも、<span class="nwp">60時間までの</span>分とは別の<span class="nwp">項目として</span>出力します。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>給与計算ソフトに<span class="nwp">データを</span><span class="nwp">取り込めますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">はい、集計した勤怠データを<span class="nwp">CSV形式で</span><span class="nwp">出力し、</span>お使いの<span class="nwp">給与計算ソフトに</span>取り込めます。</p>
+</div></details>
+	<details open><summary>給与計算ソフトにデータを取り込めますか？</summary><div>
+<p class="wp-block-paragraph">はい。集計した勤怠データを<span class="nwp">CSV形式で</span><span class="nwp">出力し、</span>お使いの<span class="nwp">給与計算ソフトに</span>取り込めます。</p>
 
 
 
-<p class="wp-block-paragraph">列の順番と項目名も、<span class="nwp">ソフトに</span><span class="nwp">合わせて</span><span class="nwp">変更できます。</span></p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>打刻画面は<span class="nwp">日本語以外でも</span><span class="nwp">表示できますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">はい、打刻画面は英語に切り替えられます。</p>
+<p class="wp-block-paragraph">列の順番や項目名は、お使いの<span class="nwp">ソフトに</span>合わせて変更できます。</p>
+</div></details>
+	<details open><summary>打刻画面は日本語以外でも表示できますか？</summary><div>
+<p class="wp-block-paragraph">はい。打刻画面は<span class="nwp">英語に</span><span class="nwp">切り替えられます。</span></p>
 
 
 
 <p class="wp-block-paragraph">申請と履歴の画面は日本語のみです。</p>
-</div>
-            </details>
-		          </div>
-	        </div>
-      </div>
-    </section>
-    <section class="bunrui">
-      <div class="waku masu">
-        <h2 class="hidari4" id="data-kaiyaku" tabindex="-1">データと解約</h2>
-        <div class="migi8">
-          <div class="shitsumon">
-	            <details open>
-              <summary><h3>打刻データは何年間<span class="nwp">保存されますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">契約中の打刻データは、<span class="nwp">締め日から</span><span class="nwp"><span class="nw">5年間</span>保存します。</span></p>
+</div></details>
+	</div>
+	</div></div></section>
+<section class="setsu shitsumon bunrui" id="data-kaiyaku"><div class="haba"><h2>データと解約</h2><div><div class="faq">
+	<details open><summary>打刻データは何年間保存されますか？</summary><div>
+<p class="wp-block-paragraph">契約中の打刻データは、<span class="nwp">締め日から</span><span class="nwp">5年間保存します。</span></p>
 
 
 
 <p class="wp-block-paragraph">年次有給休暇管理簿と申請の<span class="nwp">履歴も、</span><span class="nwp">契約中は</span>5年間保存します。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>データの<span class="nwp">安全対策を</span><span class="nwp">教えてください。</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">データは国内のデータセンターに<span class="nwp">保管し、</span><span class="nwp">保存時も</span>通信時も<span class="nwp">暗号化しています。</span><span class="nwp">バックアップは</span><span class="nw">1日1回</span>取っています。</p>
+</div></details>
+	<details open><summary>データの安全対策を教えてください。</summary><div>
+<p class="wp-block-paragraph">データは国内の<span class="nwp">データセンターに</span><span class="nwp">保管し、</span><span class="nwp">保存時も</span>通信時も<span class="nwp">暗号化しています。</span><span class="nwp">バックアップは</span><span class="nw">1日1回</span>取っています。</p>
 
 
 
-<p class="wp-block-paragraph">管理画面のログインは担当者ごとに<span class="nwp">発行でき、</span>メールに届く確認コードを使った<span class="nwp">2段階認証も</span>設定できます。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>解約の手続きは<span class="nwp">どのように</span><span class="nwp">行いますか？</span></h3><i></i></summary>
-              <div>
-<p class="wp-block-paragraph">管理画面から手続きできます。</p>
+<p class="wp-block-paragraph">管理画面のログインは担当者ごとに<span class="nwp">発行でき、</span>メールに届く<span class="nwp">確認コードを</span><span class="nwp">使った</span><span class="nwp">2段階認証も</span>設定できます。</p>
+</div></details>
+	<details open><summary>解約の手続きはどのように行いますか？</summary><div>
+<p class="wp-block-paragraph">解約は、管理画面から<span class="nwp">お手続きいただけます。</span></p>
 
 
 
-<p class="wp-block-paragraph">お申し出のあった月の末日で<span class="nwp">契約が</span>終了します。</p>
+<p class="wp-block-paragraph"><span class="nwp">ご契約は</span><span class="nwp">お申し出が</span><span class="nwp">あった月の</span><span class="nw">末日で</span><span class="nwp">終了します。</span></p>
 
 
 
-<p class="wp-block-paragraph">月の途中で<span class="nwp">お申し出</span><span class="nwp">いただいた</span><span class="nwp">場合も、</span><span class="nwp">その月の</span>料金は<span class="nwp">日割りにならず、</span><span class="nw">1か月分が</span>かかります。</p>
-</div>
-            </details>
-		            <details open>
-              <summary><h3>解約したあとの<span class="nwp">データは</span><span class="nwp">どうなりますか？</span></h3><i></i></summary>
-              <div>
+<p class="wp-block-paragraph">月の途中で解約される場合も、<span class="nwp">日割り計算は</span>行わず、1か月分の料金がかかります。</p>
+</div></details>
+	<details open><summary>解約したあとのデータはどうなりますか？</summary><div>
 <p class="wp-block-paragraph">契約が終了した日の90日後に消去します。</p>
 
 
 
-<p class="wp-block-paragraph">それまでは管理画面に<span class="nwp">ログインして、</span><span class="nwp">打刻データを</span><span class="nwp">CSVで、</span><span class="nwp">年次有給休暇管理簿を</span><span class="nwp">PDFで</span><span class="nwp">出力できます。</span></p>
+<p class="wp-block-paragraph">それまでは管理画面に<span class="nwp">ログインして、</span><span class="nwp">打刻データを</span>CSVで、<span class="nwp">年次有給休暇管理簿を</span>PDFで<span class="nwp">出力できます。</span></p>
+</div></details>
+	</div>
+	</div></div></section>
+<section class="setsu men" id="toiawase"><div class="haba denwa"><div><h2>お問い合わせ</h2><p class="bun">このほかのご質問は、<span class="nwp">お電話か</span><span class="nwp">メールで</span>受け付けています。</p></div><dl class="hyo yomu"><div><dt>電話</dt><dd><a href="tel:0300000000">03-0000-0000</a>（<span class="nw">平日9:00〜18:00</span>）</dd></div><div><dt>メール</dt><dd><a href="mailto:support@example.com">support@example.com</a></dd></div></dl></div></section>
+<section class="obi" id="trial"><div class="haba">
+<div><h2><span class="nw">30日間</span>の<span class="nwp">無料トライアル</span></h2>
+<p class="bun">初期設定が完了した日から<span class="nw">30日間</span>、<span class="nwp">オプションを</span><span class="nwp">含む</span><span class="nwp">すべての</span><span class="nwp">機能を</span><span class="nwp">無料で</span><span class="nwp">お試しいただけます。</span><span class="nwp">クレジットカードの</span><span class="nwp">登録は</span><span class="nwp">不要です。</span><span class="nwp">無料トライアルの</span><span class="nwp">終了後、</span><span class="nwp">自動で</span><span class="nwp">課金されることは</span>ありません。</p></div>
+<p class="oshi"><a class="btn dai" href="../moushikomi/">無料で試してみる</a><a href="../moushikomi/?kibou=shiryo">資料請求</a></p>
+</div></section>
+</main>
+<footer class="ashi"><div class="haba">
+<div class="ashi-ue">
+<div class="ashi-kaisha"><p class="logo">ハカル勤怠</p><p>ハカルワークス株式会社</p><p>東京都千代田区○○0-0-0</p></div>
+<nav aria-label="フッター"><ul><li><a href="../kino/">機能</a></li><li><a href="../ryokin/">料金</a></li><li><a href="../jirei/">導入事例</a></li><li><a href="../nagare/">導入の流れ</a></li></ul><ul><li><a href="./">よくある質問</a></li><li><a href="../horei/">法令への対応</a></li><li><a href="../oshirase/">お知らせ</a></li><li><a href="../moushikomi/">資料請求・無料トライアル</a></li></ul><ul><li><a href="../kaisha/">会社概要</a></li><li><a href="../kiyaku/">利用規約</a></li><li><a href="../kojin/">個人情報の取扱い</a></li><li><a href="../credits/">写真について</a></li></ul></nav>
+<div class="ashi-tel"><p>お電話でのお問い合わせ</p><p class="tel"><a href="tel:0300000000">03-0000-0000</a></p><p>平日9:00〜18:00</p></div>
 </div>
-            </details>
-		          </div>
-	        </div>
-      </div>
-    </section>
-
-    <section class="setsu hai toiawase" id="toiawase">
-      <div class="waku masu">
-        <div class="annai-bun">
-          <h2>お問い合わせ</h2>
-          <p>このほかのご質問は、<span class="nwp">お電話か</span><span class="nwp">メールで</span><span class="nwp">受け付けています。</span></p>
-        </div>
-        <div class="annai-oshi">
-          <p class="denwa"><a href="tel:0300000000">03-0000-0000</a></p>
-          <p class="sho"><span class="nw">平日9:00〜18:00</span></p>
-          <p class="mail">support@example.com</p>
-          <a class="btn ki" href="../moushikomi/">無料で試してみる</a>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="ashi">
-    <div class="waku">
-      <div class="masu">
-        <div class="ashi-kaisha">
-          <p class="na">ハカル勤怠</p>
-          <p class="sho">ハカルワークス株式会社</p>
-          <p class="sho">東京都千代田区○○0-0-0</p>
-          <p class="sho">03-0000-0000（平日9:00〜18:00）</p>
-        </div>
-        <nav class="ashi-link" id="menu-shita" aria-label="フッター">
-          <ul>
-            <li><a href="../kino/">機能</a></li>
-            <li><a href="../ryokin/">料金</a></li>
-            <li><a href="../jirei/">導入事例</a></li>
-            <li><a href="../nagare/">導入の流れ</a></li>
-            <li><a href="./">よくある質問</a></li>
-            <li><a href="../horei/">法令への対応</a></li>
-            <li><a href="../oshirase/">お知らせ</a></li>
-            <li><a href="../moushikomi/">資料請求・無料トライアル</a></li>
-            <li><a href="../kaisha/">会社概要</a></li>
-            <li><a href="../kiyaku/">利用規約</a></li>
-            <li><a href="../kojin/">個人情報の取扱い</a></li>
-          </ul>
-        </nav>
-      </div>
-      <div class="ashi-chu sho">
-                <p>ハカル勤怠は架空のサービスです。<span class="nwp">会社名・人名・数字は</span>すべて架空で、<span class="nwp">このサイトは</span>制作の見本です。</p>
-                <p>サイト制作：常夜燈</p>
-        <p>© ハカルワークス株式会社</p>
-      </div>
-    </div>
-  </footer>
+<div class="ashi-shita"><p>ハカル勤怠は架空のサービスです。会社名・人名・数字はすべて架空で、このサイトは制作の見本です。</p><p><span class="nw">サイト制作：常夜燈</span></p></div>
+</div></footer>
 <script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/hakaru/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>

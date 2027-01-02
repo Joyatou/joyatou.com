@@ -10,357 +10,189 @@
 <link rel="preconnect" href="https://fonts.googleapis.com/">
 <link href="https://fonts.gstatic.com/" crossorigin="" rel="preconnect">
 <meta name="description" content="中小企業向けのクラウド勤怠管理サービス。ICカード、スマートフォン、パソコンの打刻を自動で集計します。10名まで月額3,300円（税込）。">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#FFD814">
 <link rel="icon" href="wp-content/themes/hakaru/img/icon.svg" type="image/svg+xml">
-<script>document.documentElement.classList.add("js")</script>
 
-<link rel="stylesheet" id="hakaru-fonts-css" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;display=swap" media="all">
+<link rel="stylesheet" id="hakaru-fonts-css" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&amp;display=swap" media="all">
 <link rel="stylesheet" id="hakaru-css" href="wp-content/themes/hakaru/css/site.css?ver=2.0.0" media="all">
 <link rel="stylesheet" id="hakaru-wp-css" href="wp-content/themes/hakaru/wp.css?ver=2.0.0" media="all">
 <script data-wp-strategy="defer" defer id="hakaru-js" src="wp-content/themes/hakaru/js/site.js?ver=2.0.0"></script>
 <link rel="canonical" href="https://joyatou.com/lp-samples/wp/sample4/">
+<style id="wp-block-paragraph-inline-css">
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:left;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em .1em 0 0;text-transform:uppercase}body.rtl .has-drop-cap:not(:focus):first-letter{float:none;margin-left:.1em}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=/wp-includes/blocks/paragraph/style.min.css */
+</style>
+
 </head>
 <body>
-  <header class="atama">
-    <div class="waku">
-      <a class="na" href="./" aria-current="page">ハカル勤怠</a>
-      <nav class="menu" aria-label="メニュー">
-          <a href="kino/">機能</a>
-          <a href="ryokin/">料金</a>
-          <a href="jirei/">導入事例</a>
-          <a href="nagare/">導入の流れ</a>
-          <a href="shitsumon/">よくある質問</a>
-      </nav>
-      <a class="keika" href="./#kinmu" hidden><i></i><b>出勤中</b><span class="keika-na">勤務時間</span><span class="keika-ji" data-kiroku="jikan"></span></a>
-      <div class="atama-btn">
-        <a class="btn" href="moushikomi/?kibou=shiryo">資料請求</a>
-        <a class="btn ki" href="moushikomi/">無料で試してみる</a>
-      </div>
-      <a class="btn ki atama-ko" href="moushikomi/">無料で試す</a>
-      <button class="hiraku" type="button" aria-haspopup="dialog">メニュー</button>
-      <noscript><a class="hiraku" href="#menu-shita">メニュー</a></noscript>
-    </div>
-  </header>
-  <dialog class="zenmen" aria-label="メニュー">
-    <div class="zenmen-atama">
-      <a class="na" href="./" aria-current="page">ハカル勤怠</a>
-      <button class="tojiru" type="button">閉じる</button>
-    </div>
-    <nav aria-label="メニュー">
-        <a href="kino/">機能</a>
-        <a href="ryokin/">料金</a>
-        <a href="jirei/">導入事例</a>
-        <a href="nagare/">導入の流れ</a>
-        <a href="shitsumon/">よくある質問</a>
-    </nav>
-    <a class="btn ki" href="moushikomi/">無料で試してみる</a>
-    <a class="btn" href="moushikomi/?kibou=shiryo">資料請求</a>
-    <div class="zenmen-ato">
-      <p class="sho">お電話でのお問い合わせ</p>
-      <p class="denwa"><a href="tel:0300000000">03-0000-0000</a></p>
-      <p class="sho">平日9:00〜18:00</p>
-      <p class="saki"><a class="tri" href="kaisha/">会社概要</a></p>
-    </div>
-  </dialog>
-  <main>
-    <section class="uchi" aria-labelledby="midashi">
-      <div class="ban" role="group" aria-label="現在の時刻と、出勤のボタンが表示された打刻画面">
-        <div class="ban-naka">
-        <svg class="tokei hiroi" viewbox="0 0 1440 404" preserveaspectratio="xMidYMax slice" aria-hidden="true" data-hidari="28" data-masu="237" data-koron="106" data-moji="312" data-soko="312" data-hitoketa="1.03" data-x0="48" data-haba="22.4">
-          <defs>
-            <g id="memori-1" stroke="#14161a"><path stroke-width="2" d="M48 344V372M384 344V372M720 344V372M1056 344V372M1392 344V372"></path><path stroke-width="1.5" d="M160 356V372M272 356V372M496 356V372M608 356V372M832 356V372M944 356V372M1168 356V372M1280 356V372"></path><path stroke-width="1" d="M70.4 363V372M92.8 363V372M115.2 363V372M137.6 363V372M182.4 363V372M204.8 363V372M227.2 363V372M249.6 363V372M294.4 363V372M316.8 363V372M339.2 363V372M361.6 363V372M406.4 363V372M428.8 363V372M451.2 363V372M473.6 363V372M518.4 363V372M540.8 363V372M563.2 363V372M585.6 363V372M630.4 363V372M652.8 363V372M675.2 363V372M697.6 363V372M742.4 363V372M764.8 363V372M787.2 363V372M809.6 363V372M854.4 363V372M876.8 363V372M899.2 363V372M921.6 363V372M966.4 363V372M988.8 363V372M1011.2 363V372M1033.6 363V372M1078.4 363V372M1100.8 363V372M1123.2 363V372M1145.6 363V372M1190.4 363V372M1212.8 363V372M1235.2 363V372M1257.6 363V372M1302.4 363V372M1324.8 363V372M1347.2 363V372M1369.6 363V372"></path></g>
-            <clippath id="sugita-1"><rect class="sugita" x="0" y="0" width="1440" height="404"></rect></clippath>
-          </defs>
-          <text class="hizuke" x="48" y="36">12月15日（火）</text>
-          <g class="jikoku" font-size="312"><text x="146.5" y="312">1</text><text x="383.5" y="312">0</text><text x="555" y="312">:</text><text x="726.5" y="312">2</text><text x="963.5" y="312">4</text></g>
-          <use href="#memori-1" opacity=".32"></use>
-          <use href="#memori-1" clip-path="url(#sugita-1)"></use>
-          <rect class="ima" x="45" y="342" width="6" height="30"></rect>
-          <g class="byo" text-anchor="middle"><text x="48" y="393">0</text><text x="384" y="393">15</text><text x="720" y="393">30</text><text x="1056" y="393">45</text><text x="1392" y="393" text-anchor="end">60</text></g>
-        </svg>
-        <svg class="tokei keitai" viewbox="0 18 390 246" aria-hidden="true" data-hidari="18" data-masu="78.2" data-koron="35" data-moji="103" data-soko="186" data-hitoketa="1.25" data-x0="24" data-haba="5.7">
-          <defs>
-            <g id="memori-2" stroke="#14161a"><path stroke-width="1.5" d="M24 225V244M109.5 225V244M195 225V244M280.5 225V244M366 225V244"></path><path stroke-width="1.25" d="M52.5 231V244M81 231V244M138 231V244M166.5 231V244M223.5 231V244M252 231V244M309 231V244M337.5 231V244"></path><path stroke-width="1" d="M29.7 236V244M35.4 236V244M41.1 236V244M46.8 236V244M58.2 236V244M63.9 236V244M69.6 236V244M75.3 236V244M86.7 236V244M92.4 236V244M98.1 236V244M103.8 236V244M115.2 236V244M120.9 236V244M126.6 236V244M132.3 236V244M143.7 236V244M149.4 236V244M155.1 236V244M160.8 236V244M172.2 236V244M177.9 236V244M183.6 236V244M189.3 236V244M200.7 236V244M206.4 236V244M212.1 236V244M217.8 236V244M229.2 236V244M234.9 236V244M240.6 236V244M246.3 236V244M257.7 236V244M263.4 236V244M269.1 236V244M274.8 236V244M286.2 236V244M291.9 236V244M297.6 236V244M303.3 236V244M314.7 236V244M320.4 236V244M326.1 236V244M331.8 236V244M343.2 236V244M348.9 236V244M354.6 236V244M360.3 236V244"></path></g>
-            <clippath id="sugita-2"><rect class="sugita" x="0" y="0" width="390" height="264"></rect></clippath>
-          </defs>
-          <text class="hizuke" x="24" y="52">12月15日（火）</text>
-          <g class="jikoku" font-size="103"><text x="57.1" y="186">1</text><text x="135.3" y="186">0</text><text x="191.9" y="186">:</text><text x="248.5" y="186">2</text><text x="326.7" y="186">4</text></g>
-          <use href="#memori-2" opacity=".32"></use>
-          <use href="#memori-2" clip-path="url(#sugita-2)"></use>
-          <rect class="ima" x="22" y="216" width="4" height="28"></rect>
-          <g class="byo" text-anchor="middle"><text x="24" y="259">0</text><text x="109.5" y="259">15</text><text x="195" y="259">30</text><text x="280.5" y="259">45</text><text x="366" y="259" text-anchor="end">60</text></g>
-        </svg>
-          <time class="yomi" datetime="10:24">10:24</time>
-          <p class="jotai"><i></i><span data-jotai>出勤前</span></p>
-          <button class="dakoku" type="button" disabled>出勤</button>
-          <div class="owari">
-            <a class="btn ki" href="moushikomi/">無料で試してみる</a>
-            <button class="mou" type="button">もう一度試す</button>
-          </div>
-        </div>
-      </div>
-      <p class="yomi" aria-live="polite" data-yomi></p>
-      <div class="waku kiroku">
-        <dl>
-          <div><dt>出勤</dt><dd data-kiroku="shukkin"></dd></div>
-          <div><dt>退勤</dt><dd data-kiroku="taikin"></dd></div>
-          <div><dt>勤務時間</dt><dd data-kiroku="jikan"></dd></div>
-        </dl>
-        <p class="sho">※このページの<span class="nwp">打刻は</span>体験用です。<span class="nwp">記録は</span>送信されません。</p>
-      </div>
-      <div class="waku uchi-shita">
-        <div class="uchi-bun">
-          <h1 id="midashi"><span>初期設定を代行する</span><span>クラウド勤怠管理</span></h1>
-          <p>ICカード、スマートフォン、パソコンの<span class="nwp">打刻を</span><span class="nwp">自動で</span><span class="nwp">集計します。</span><span class="nwp">就業規則をもとに、</span><span class="nwp">初期設定は</span><span class="nwp">当社が行います。</span></p>
-          <p class="taiken">「出勤」のボタンを押すと、打刻を<span class="nwp">体験できます。</span></p>
-          <p class="saki"><a class="tri" href="moushikomi/?kibou=shiryo">資料請求</a></p>
-        </div>
-        <div class="busho">
-          <div class="busho-na"><p data-jokyo="rei">平日の出勤状況<span class="nw">（10:24の例）</span></p><p data-jokyo="ima" hidden><span class="nwp">見本製作所株式会社の</span><span class="nw">今の出勤状況</span></p><p class="ima-nin"><svg viewbox="0 0 20 22" aria-hidden="true"><use href="#hito" class="chu"></use></svg>出勤中<b data-kazu="chu">29</b>名</p></div>
-        <svg class="busho-zu" viewbox="0 0 432 240" role="img" aria-label="出勤中29名、出勤前3名、退勤済3名、有給2名、休み1名">
-          <defs>
-            <rect id="hito" x=".75" y=".75" width="18.5" height="20.5"></rect>
-            <g id="hito-yu"><rect x=".75" y=".75" width="18.5" height="20.5"></rect><path d="M1 21L19 1"></path></g>
-          </defs>
-          <text x="0" y="25.5">製造1係</text>
-          <use href="#hito" class="chu" x="112" y="9" data-obi="474-1158"></use><use href="#hito" class="chu" x="145.33" y="9" data-obi="464-1043"></use><use href="#hito" class="chu" x="178.66" y="9" data-obi="464-1060"></use><use href="#hito" class="chu" x="211.99" y="9" data-obi="470-1075"></use><use href="#hito" class="chu" x="245.32" y="9" data-obi="468-1125"></use><use href="#hito-yu" class="yu" x="278.65" y="9" data-kyuka="yu"></use><use href="#hito" class="chu" x="311.98" y="9" data-obi="473-1048"></use><use href="#hito" class="chu" x="345.31" y="9" data-obi="474-1032"></use><use href="#hito" class="chu" x="378.64" y="9" data-obi="467-1029"></use><use href="#hito" class="chu" x="411.97" y="9" data-obi="475-1031"></use>
-          <path class="sen" d="M0 39.5H432"></path>
-          <text x="0" y="65.5">製造2係</text>
-          <use href="#hito" class="zumi" x="112" y="49" data-obi="0-511 1312-1440"></use><use href="#hito" class="chu" x="145.33" y="49" data-obi="351-910"></use><use href="#hito" class="mae" x="178.66" y="49" data-obi="828-1386"></use><use href="#hito" class="zumi" x="211.99" y="49" data-obi="0-428 1315-1440"></use><use href="#hito" class="chu" x="245.32" y="49" data-obi="350-914"></use><use href="#hito" class="mae" x="278.65" y="49" data-obi="833-1383"></use><use href="#hito" class="zumi" x="311.98" y="49" data-obi="0-440 1312-1440"></use><use href="#hito" class="chu" x="345.31" y="49" data-obi="354-903"></use><use href="#hito" class="mae" x="378.64" y="49" data-obi="836-1402"></use>
-          <path class="sen" d="M0 79.5H432"></path>
-          <text x="0" y="105.5">配送</text>
-          <use href="#hito" class="chu" x="112" y="89" data-obi="411-1040"></use><use href="#hito" class="chu" x="145.33" y="89" data-obi="415-1015"></use><use href="#hito" class="chu" x="178.66" y="89" data-obi="416-1081"></use><use href="#hito" class="chu" x="211.99" y="89" data-obi="417-1007"></use><use href="#hito" class="chu" x="245.32" y="89" data-obi="411-962"></use>
-          <path class="sen" d="M0 119.5H432"></path>
-          <text x="0" y="145.5">営業部</text>
-          <use href="#hito" class="chu" x="112" y="129" data-obi="531-1220"></use><use href="#hito" class="chu" x="145.33" y="129" data-obi="534-1092"></use><use href="#hito" class="chu" x="178.66" y="129" data-obi="527-1116"></use><use href="#hito" class="chu" x="211.99" y="129" data-obi="533-1110"></use><use href="#hito" class="chu" x="245.32" y="129" data-obi="534-1087"></use>
-          <path class="sen" d="M0 159.5H432"></path>
-          <text x="0" y="185.5">総務部</text>
-          <use href="#hito-yu" class="yu" x="112" y="169" data-kyuka="yu"></use><use href="#hito" class="chu" x="145.33" y="169" data-obi="532-1210"></use><use href="#hito" class="chu" x="178.66" y="169" data-obi="535-1097"></use><use href="#hito" class="chu" x="211.99" y="169" data-obi="525-1100"></use>
-          <path class="sen" d="M0 199.5H432"></path>
-          <text x="0" y="225.5">検査・梱包</text>
-          <use href="#hito" class="yasumi" x="112" y="209" data-kyuka="yasumi"></use><use href="#hito" class="chu" x="145.33" y="209" data-obi="531-901"></use><use href="#hito" class="chu" x="178.66" y="209" data-obi="533-902"></use><use href="#hito" class="chu" x="211.99" y="209" data-obi="537-905"></use><use href="#hito" class="chu" x="245.32" y="209" data-obi="533-906"></use>
-          <path class="sen" d="M0 239.5H432"></path>
-        </svg>
-        <ul class="uchiwake" aria-hidden="true"><li><svg viewbox="0 0 20 22" aria-hidden="true"><use href="#hito" class="mae"></use></svg>出勤前<span data-kazu="mae">3</span>名</li><li><svg viewbox="0 0 20 22" aria-hidden="true"><use href="#hito" class="zumi"></use></svg>退勤済<span data-kazu="zumi">3</span>名</li><li><svg viewbox="0 0 20 22" aria-hidden="true"><use href="#hito-yu" class="yu"></use></svg>有給<span data-kazu="yu">2</span>名</li><li><svg viewbox="0 0 20 22" aria-hidden="true"><use href="#hito" class="yasumi"></use></svg>休み<span data-kazu="yasumi">1</span>名</li><li>1マスは従業員1名</li></ul>
-          <p class="sho chuki">※画面の会社名、人名、数字は見本です。</p>
-        </div>
-      </div>
-    </section>
+<header class="atama">
+  <a class="logo" href="./" aria-current="page">ハカル勤怠</a>
+  <nav class="menu" aria-label="メニュー"><a href="kino/">機能</a><a href="ryokin/">料金</a><a href="jirei/">導入事例</a><a href="nagare/">導入の流れ</a><a href="shitsumon/">よくある質問</a></nav>
+  <a class="shiryo" href="moushikomi/?kibou=shiryo">資料請求</a>
+  <a class="btn cta" href="moushikomi/">無料で試してみる</a>
+  <details class="sp-menu"><summary><span class="aku">メニュー</span><span class="tojiru">閉じる</span></summary><nav aria-label="メニュー"><a href="kino/">機能</a><a href="ryokin/">料金</a><a href="jirei/">導入事例</a><a href="nagare/">導入の流れ</a><a href="shitsumon/">よくある質問</a><a href="moushikomi/?kibou=shiryo">資料請求</a></nav></details>
+</header>
+<main>
+<section class="uchi" data-kinmu="mae" aria-label="打刻の体験"><div class="haba">
+<p class="miru"><span>打刻の体験</span><span data-jotai aria-live="polite">出勤前</span></p>
+<div class="ban">
+<div class="tokei"><svg class="ji mae" viewbox="0 0 190 70" preserveaspectratio="xMinYMid meet" role="img" aria-label="見本の時刻 7時48分"><path d="M1 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M21 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M31 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M41 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M41 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M31 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M21 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M61 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M61 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M111 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M101 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M111 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M91 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M111 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M81 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M111 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M81 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M91 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M101 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M111 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M121 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M111 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M111 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M151 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M161 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M171 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M141 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M181 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M141 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M181 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M151 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M161 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M171 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M141 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M181 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M141 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M181 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M151 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M161 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M171 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0"></path></svg><svg class="ji ato" viewbox="0 0 230 70" preserveaspectratio="xMinYMid meet" role="img" aria-label="見本の時刻 18時45分"><path d="M11 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M21 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M51 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M61 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M71 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M41 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M81 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M41 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M81 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M51 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M61 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M71 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M41 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M81 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M41 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M81 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M51 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M61 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M71 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M101 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M101 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M151 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M141 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M151 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M131 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M151 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M121 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M151 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M121 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M131 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M141 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M151 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M161 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M151 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M151 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M181 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M191 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M201 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M211 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M221 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M181 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M181 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M191 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M201 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M211 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M221 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M221 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M181 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M221 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M191 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M201 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M211 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0"></path></svg></div>
+<div class="osu"><p class="dare">須藤 健太さんの日勤</p><button class="dakoku" type="button">出勤</button><button class="mou" type="button" hidden>もう一度試す</button>
+<p class="chu" data-setsumei>※打刻の記録は送信されません。</p></div>
+</div>
+<div class="iu"><div><h1>打刻と同時に<br class="sp">集計する勤怠管理</h1><p>初期設定は<span class="nwp">就業規則をもとに</span><span class="nw">代行します。</span></p></div>
+<div class="saki"><a class="btn dai" href="moushikomi/">無料で試してみる</a><p>中小企業向けのクラウド勤怠管理</p><p>導入企業数1,840社（<span class="nw">2026年7月末時点</span>）</p></div></div>
+<table class="kyo"><caption>12月15日の集計表</caption>
+<thead><tr><th scope="col">名前</th><th scope="col">出勤</th><th scope="col">退勤</th><th scope="col">実働</th><th scope="col">時間外</th><th scope="col" class="ue">12月の時間外／45:00</th></tr></thead>
+<tbody data-hyo="mae">
+<tr><th scope="row">内山 彩</th><td>7:47</td><td>—</td><td>—</td><td>—</td><td class="ue"><i style="--w:3%"></i><b>1:22</b></td></tr>
+<tr><th scope="row">小野寺 誠</th><td>7:44</td><td>—</td><td>—</td><td>—</td><td class="ue"><i style="--w:16%"></i><b>7:15</b></td></tr>
+<tr><th scope="row">石黒 達也</th><td>7:44</td><td>—</td><td>—</td><td>—</td><td class="ue"><i style="--w:10%"></i><b>4:35</b></td></tr>
+<tr><th scope="row">桑原 智也</th><td>6:57</td><td>—</td><td>—</td><td>—</td><td class="ue"><i style="--w:11%"></i><b>5:09</b></td></tr>
+<tr><th scope="row">岩崎 充</th><td>6:56</td><td>—</td><td>—</td><td>—</td><td class="ue"><i style="--w:39%"></i><b>17:26</b></td></tr>
+<tr><th scope="row">福島 隆志</th><td>6:55</td><td>—</td><td>—</td><td>—</td><td class="ue"><i style="--w:11%"></i><b>4:49</b></td></tr>
+<tr><th scope="row">黒田 勝</th><td>6:51</td><td>—</td><td>—</td><td>—</td><td class="ue"><i style="--w:40%"></i><b>17:51</b></td></tr>
+<tr><th scope="row">宮下 一樹</th><td>6:51</td><td>—</td><td>—</td><td>—</td><td class="ue"><i style="--w:14%"></i><b>6:19</b></td></tr>
+<tr><th scope="row">本間 悠斗</th><td>5:54</td><td>—</td><td>—</td><td>—</td><td class="ue"><i style="--w:9%"></i><b>3:59</b></td></tr>
+</tbody>
+<tbody data-hyo="chu" hidden>
+<tr class="ima"><th scope="row">須藤 健太</th><td>7:48</td><td>—</td><td>—</td><td>—</td><td class="ue"><i style="--w:53%"></i><b>23:48</b></td></tr>
+<tr><th scope="row">内山 彩</th><td>7:47</td><td>—</td><td>—</td><td>—</td><td class="ue"><i style="--w:3%"></i><b>1:22</b></td></tr>
+<tr><th scope="row">小野寺 誠</th><td>7:44</td><td>—</td><td>—</td><td>—</td><td class="ue"><i style="--w:16%"></i><b>7:15</b></td></tr>
+<tr><th scope="row">石黒 達也</th><td>7:44</td><td>—</td><td>—</td><td>—</td><td class="ue"><i style="--w:10%"></i><b>4:35</b></td></tr>
+<tr><th scope="row">桑原 智也</th><td>6:57</td><td>—</td><td>—</td><td>—</td><td class="ue"><i style="--w:11%"></i><b>5:09</b></td></tr>
+<tr><th scope="row">岩崎 充</th><td>6:56</td><td>—</td><td>—</td><td>—</td><td class="ue"><i style="--w:39%"></i><b>17:26</b></td></tr>
+<tr><th scope="row">福島 隆志</th><td>6:55</td><td>—</td><td>—</td><td>—</td><td class="ue"><i style="--w:11%"></i><b>4:49</b></td></tr>
+<tr><th scope="row">黒田 勝</th><td>6:51</td><td>—</td><td>—</td><td>—</td><td class="ue"><i style="--w:40%"></i><b>17:51</b></td></tr>
+<tr><th scope="row">宮下 一樹</th><td>6:51</td><td>—</td><td>—</td><td>—</td><td class="ue"><i style="--w:14%"></i><b>6:19</b></td></tr>
+</tbody>
+<tbody data-hyo="go" hidden>
+<tr class="ima"><th scope="row">須藤 健太</th><td>7:48</td><td>18:45</td><td>9:45</td><td>1:45</td><td class="ue"><i style="--w:57%"></i><b>25:33</b></td></tr>
+<tr><th scope="row">久保田 淳</th><td>8:47</td><td>18:36</td><td>8:36</td><td>0:36</td><td class="ue"><i style="--w:13%"></i><b>5:46</b></td></tr>
+<tr><th scope="row">望月 理沙</th><td>8:53</td><td>18:30</td><td>8:30</td><td>0:30</td><td class="ue"><i style="--w:15%"></i><b>6:38</b></td></tr>
+<tr><th scope="row">牧野 葵</th><td>8:45</td><td>18:20</td><td>8:20</td><td>0:20</td><td class="ue"><i style="--w:8%"></i><b>3:32</b></td></tr>
+<tr><th scope="row">浅野 里奈</th><td>8:55</td><td>18:17</td><td>8:17</td><td>0:17</td><td class="ue"><i style="--w:5%"></i><b>2:07</b></td></tr>
+<tr><th scope="row">堀内 真理子</th><td>8:54</td><td>18:12</td><td>8:12</td><td>0:12</td><td class="ue"><i style="--w:3%"></i><b>1:33</b></td></tr>
+<tr><th scope="row">長谷部 涼</th><td>8:54</td><td>18:07</td><td>8:07</td><td>0:07</td><td class="ue"><i style="--w:4%"></i><b>1:46</b></td></tr>
+<tr><th scope="row">岩崎 充</th><td>6:56</td><td>18:01</td><td>10:01</td><td>2:01</td><td class="ue"><i style="--w:43%"></i><b>19:27</b></td></tr>
+<tr><th scope="row">三浦 沙織</th><td>7:50</td><td>17:55</td><td>8:55</td><td>0:55</td><td class="ue"><i style="--w:28%"></i><b>12:29</b></td></tr>
+</tbody></table>
+</div></section>
 
-    <section class="setsu hoho-setsu" id="dakoku">
-      <div class="waku">
-        <div class="masu">
-          <div class="hidari5">
-          <h2>部署ごとに<span class="nwp">選べる打刻方法</span></h2>
-          <p>工場はICカード、外出の多い<span class="nwp">部署は</span><span class="nwp">スマートフォン、</span>事務所は<span class="nwp">パソコンといったように、</span><span class="nwp">部署に</span><span class="nwp">合わせて</span><span class="nwp"><span class="nw">打刻方法を</span>選べます。</span></p>
-          <p>どの方法で打刻しても、<span class="nwp">記録は</span><span class="nwp">同じ</span><span class="nwp">集計表に</span><span class="nwp">反映されます。</span></p>
-          </div>
-          <table class="hyo hoho migi6">
-          <caption>見本製作所株式会社の打刻方法</caption>
-          <thead><tr><th scope="col">部署</th><th scope="col">勤務時間</th><th scope="col">打刻方法</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">製造1係（10名）</th><td>8:00〜17:00</td><td>ICカード</td></tr>
-            <tr><th scope="row">製造2係（9名）</th><td><span class="nw">早番6:00〜15:00、</span><span class="nw">遅番14:00〜23:00、</span><span class="nw">夜勤22:00〜翌7:00</span></td><td>ICカード</td></tr>
-            <tr><th scope="row">検査・梱包（5名）</th><td>9:00〜15:00</td><td>ICカード</td></tr>
-            <tr><th scope="row">配送（5名）</th><td>7:00〜16:00</td><td>スマートフォン</td></tr>
-            <tr><th scope="row">営業部（5名）</th><td>9:00〜18:00</td><td>スマートフォン</td></tr>
-            <tr><th scope="row">総務部（4名）</th><td>9:00〜18:00</td><td>パソコン</td></tr>
-          </tbody>
-          </table>
-        </div>
-        <div class="narabe">
-          <img src="wp-content/themes/hakaru/img/monitor_top-1600.webp" srcset="wp-content/themes/hakaru/img/monitor_top-800.webp 800w, wp-content/themes/hakaru/img/monitor_top-1600.webp 1600w, wp-content/themes/hakaru/img/monitor_top-2400.webp 2400w" sizes="(min-width:1440px) 767px, (min-width:1100px) 58vw, 100vw" width="2400" height="1600" alt="打刻画面を表示した一体型のパソコンと、社員証を置いたICカードリーダー">
-          <img src="wp-content/themes/hakaru/img/dakoku_mae_yori-1170.webp" width="1170" height="1080" alt="出勤と退勤のボタンが並ぶ、スマートフォンの打刻画面">
-        </div>
-      </div>
-    </section>
+<section class="setsu" id="kinmu"><div class="haba futatsu">
+<div><h2>実働・時間外・<br class="pc"><span class="nwp">深夜</span>・<span class="nwp">休日の</span><br class="pc">自動集計</h2>
+<div class="bun"><p>退勤を打刻すると、その日の<span class="nwp">実働・時間外・深夜・</span>休日の<span class="nwp">時間が</span>自動で<span class="nwp">集計されます。</span></p><p>交替勤務の部署は<span class="nwp"><span class="nw">1か月単位</span>の</span><span class="nwp">変形労働時間制、</span>事務所は<span class="nwp">固定時間制のように、</span><span class="nw">部署ごとに</span><span class="nwp">制度が</span>違っても計算できます。</p></div>
+<p class="ko">例：始業8:00の日勤で、18:45に退勤した日</p><dl class="kekka"><div><dt>実働</dt><dd><svg class="ji" viewbox="0 0 190 70" role="img" aria-label="9時間45分"><path d="M11 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M21 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M31 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M41 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M41 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M21 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M31 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M41 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M41 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M31 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M21 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M61 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M61 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M111 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M101 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M111 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M91 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M111 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M81 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M111 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M81 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M91 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M101 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M111 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M121 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M111 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M111 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M141 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M151 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M161 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M171 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M181 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M141 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M141 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M151 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M161 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M171 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M181 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M181 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M141 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M181 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M151 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M161 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M171 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0"></path></svg></dd></div><div><dt>時間外</dt><dd><svg class="ji" viewbox="0 0 170 70" role="img" aria-label="1時間45分"><path d="M11 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M21 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M41 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M41 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M91 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M81 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M91 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M71 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M91 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M61 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M91 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M61 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M71 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M81 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M91 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M101 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M91 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M91 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M121 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M131 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M141 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M151 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M161 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M121 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M121 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M131 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M141 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M151 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M161 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M161 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M121 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M161 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M131 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M141 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M151 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0"></path></svg></dd></div></dl></div>
+<figure><picture><source media="screen and (max-width: 767px)" srcset="wp-content/themes/hakaru/img/shukei_sp.webp 1x, wp-content/themes/hakaru/img/shukei_sp-3x.webp 3x" width="342" height="386"><source media="screen and (max-width: 999px)" srcset="wp-content/themes/hakaru/img/shukei_m.webp 1x, wp-content/themes/hakaru/img/shukei_m-2x.webp 2x" width="800" height="541"><img src="wp-content/themes/hakaru/img/shukei.webp" srcset="wp-content/themes/hakaru/img/shukei.webp 1x, wp-content/themes/hakaru/img/shukei-2x.webp 2x" width="896" height="573" alt="時間外が36時間を超えた2名に色が付いた、2026年12月分の集計表"></picture><figcaption class="chu">※画面の会社名、人名、数字は見本です。</figcaption></figure>
+</div></section>
 
-    <section class="hai haba">
-      <div class="waku">
-        <div class="masu">
-          <h2 class="hidari4">打刻と同時に自動集計</h2>
-          <div class="migi8">
-            <p>退勤を打刻すると、その日の<span class="nwp">実働・時間外・深夜・</span>休日の時間が<span class="nwp">従業員ごとに</span>集計されます。</p>
-            <p>1か月単位の変形労働時間制で<span class="nwp">働く</span><span class="nwp">交替勤務の</span>部署も、<span class="nwp">固定時間制の</span><span class="nwp">事務所も、</span><span class="nwp">それぞれの</span>制度に<span class="nwp">合わせて</span>自動で集計。</p>
-          </div>
-        </div>
-        <img class="gamen kami" src="wp-content/themes/hakaru/img/kiri_shukei-928.webp" alt="" aria-hidden="true">
-      </div>
-      <picture class="gamen hiroku"><source media="screen and (max-width:767px)" srcset="wp-content/themes/hakaru/img/kiri_shukei_top_sp-1020.webp" width="1020" height="1089"><source media="screen and (min-width:768px) and (max-width:1099px)" srcset="wp-content/themes/hakaru/img/kiri_shukei_top_naka-1320.webp" width="1320" height="726"><img src="wp-content/themes/hakaru/img/02_shukei-1600.webp" srcset="wp-content/themes/hakaru/img/02_shukei-1024.webp 1024w, wp-content/themes/hakaru/img/02_shukei-1600.webp 1600w, wp-content/themes/hakaru/img/02_shukei-2560.webp 2560w" sizes="100vw" width="2560" height="1600" alt="従業員ごとの時間外と、月45時間の上限までの残りが並ぶ、2026年12月分の集計表"></picture>
-    </section>
+<section class="setsu men"><div class="haba">
+<h2>導入事例</h2>
+<div class="jirei">
+<article><picture><source media="screen and (max-width: 767px)" srcset="wp-content/themes/hakaru/img/kikai_sp.webp 1x, wp-content/themes/hakaru/img/kikai_sp-3x.webp 3x" width="342" height="228"><img src="wp-content/themes/hakaru/img/kikai_top.webp" srcset="wp-content/themes/hakaru/img/kikai_top.webp 1x, wp-content/themes/hakaru/img/kikai_top-2x.webp 2x" width="872" height="520" alt="金属の板を削る切削工具"></picture>
+<div><h3>3日かかっていた<span class="nwp">締め作業が</span>30分に</h3><p>大井川金属工業株式会社様｜<span class="nw">製造業・従業員30名</span></p>
+	<p><a class="tsugi" href="jirei/oigawa/">事例を詳しく見る</a></p>
+	</div></article>
+	<article><picture><source media="screen and (max-width: 767px)" srcset="wp-content/themes/hakaru/img/jitensha.webp 2x, wp-content/themes/hakaru/img/jitensha-2x.webp 4x" width="342" height="228"><source media="screen and (max-width: 999px)" srcset="wp-content/themes/hakaru/img/jitensha_ichi.webp 1x, wp-content/themes/hakaru/img/jitensha_ichi-2x.webp 2x" width="424" height="368"><img src="wp-content/themes/hakaru/img/jitensha_top.webp" srcset="wp-content/themes/hakaru/img/jitensha_top.webp 1x, wp-content/themes/hakaru/img/jitensha_top-2x.webp 2x" width="424" height="520" alt="前かごの付いた白い自転車"></picture>
+<div><h3>訪問記録との<span class="nwp">突き合わせが、</span><span class="nwp"><span class="nw">月6時間から</span>1時間に</span></h3><p>つばさ訪問介護株式会社様｜<span class="nw">訪問介護・従業員18名</span></p>
+	<p><a class="tsugi" href="jirei/tsubasa/">事例を詳しく見る</a></p>
+	</div></article>
+	</div>
+<p class="chu sha">※大井川金属工業様は<span class="nw">2026年3月時点</span>、<span class="nwp">つばさ訪問介護様は</span><span class="nwp"><span class="nw">2026年5月時点</span>の</span><span class="nwp">実績です。</span><span class="nwp">導入の</span><span class="nwp">効果は、</span><span class="nwp">会社の</span><span class="nwp">規模や</span><span class="nw">運用によって</span>異なります。<br>※会社名と数字は架空です。<span class="nw">写真は</span>イメージです。</p>
+</div></section>
 
-    <section class="setsu">
-      <div class="waku masu shime">
-        <h2 class="hidari4">月末の<span class="nwp">締め作業の</span>手順</h2>
-        <picture class="gamen migi8"><source media="screen and (max-width:767px)" srcset="wp-content/themes/hakaru/img/kiri_shinsei_top_sp-1020.webp" width="1020" height="1104"><img src="wp-content/themes/hakaru/img/04_shinsei_ichiran-1616.webp" width="1616" height="734" alt="未承認の打刻修正、休暇、残業の申請7件が並ぶ、2026年12月分の承認の画面"></picture>
-        <ol class="hidari4 tejun">
-          <li><h3>申請の承認</h3><p>未承認の休暇、残業、<span class="nwp">打刻修正の</span><span class="nwp">申請を</span><span class="nwp">確認し、</span>承認します。</p></li>
-          <li><h3>集計の確認</h3><p>従業員ごとの労働時間と休暇の<span class="nwp">日数を、</span><span class="nwp">集計表で</span>確認します。</p></li>
-          <li><h3>確定</h3><p>確認が終わったら、1か<span class="nwp">月分の</span><span class="nwp">集計を</span>確定します。</p></li>
-          <li><h3>CSVの出力</h3><p>給与計算ソフトに取り込むCSVを<span class="nwp">出力して、</span><span class="nwp">締め作業は完了です。</span></p></li>
-        </ol>
-      </div>
-    </section>
+<section class="setsu riyu"><div class="haba">
+<h2>ハカル勤怠が<span class="nwp">選ばれる理由</span></h2>
+<div class="riyu-dai">
+<div><h3>初期設定の代行</h3>
+<div class="bun"><p>就業規則のPDFを管理画面から<span class="nwp">アップロードしていただくと、</span><span class="nwp">当社が</span><span class="nwp">内容を</span><span class="nwp">確認し、</span><span class="nw">通常3営業日ほどで</span>設定します。</p></div>
+<div class="ichiran"><div><h4>お送りいただく書類</h4><ul><li>就業規則のPDF</li><li>就業規則が<span class="nwp">ない場合：雇用契約書または</span>労働条件通知書</li></ul></div>
+<div><h4>当社が設定する項目</h4><ul><li>労働時間制度</li><li>始業・終業の時刻と休憩時間</li><li>休日</li><li>CSVの列の順番と項目名</li></ul></div></div>
+<p class="chu">※初期設定の費用は、労働時間<span class="nwp">制度が</span><span class="nwp">2種類までの場合は</span>無料、<span class="nwp">3種類以上の場合は</span><span class="nw">88,000円（税込）</span>です。</p></div>
+<figure><picture><source media="screen and (max-width: 767px)" srcset="wp-content/themes/hakaru/img/settei_sp.webp 1x, wp-content/themes/hakaru/img/settei_sp-3x.webp 3x" width="342" height="306"><source media="screen and (max-width: 999px)" srcset="wp-content/themes/hakaru/img/settei_m.webp 1x, wp-content/themes/hakaru/img/settei_m-2x.webp 2x" width="800" height="586"><img src="wp-content/themes/hakaru/img/settei.webp" srcset="wp-content/themes/hakaru/img/settei.webp 1x, wp-content/themes/hakaru/img/settei-2x.webp 2x" width="736" height="521" alt="労働時間制度と勤務の時刻を登録した、見本製作所株式会社の設定画面"></picture></figure>
+</div>
+<div class="riyu-jogen">
+<figure><picture><source media="screen and (max-width: 767px)" srcset="wp-content/themes/hakaru/img/jogen_sp.webp 1x, wp-content/themes/hakaru/img/jogen_sp-3x.webp 3x" width="342" height="258"><source media="screen and (max-width: 999px)" srcset="wp-content/themes/hakaru/img/jogen_m.webp 1x, wp-content/themes/hakaru/img/jogen_m-2x.webp 2x" width="800" height="351"><img src="wp-content/themes/hakaru/img/jogen.webp" srcset="wp-content/themes/hakaru/img/jogen.webp 1x, wp-content/themes/hakaru/img/jogen-2x.webp 2x" width="848" height="351" alt="12月の残業時間が36時間を超えた2名に色が付いた、残業時間の一覧"></picture></figure>
+<div><h3>残業時間の上限アラート</h3><p>1か月の残業時間が<span class="nw">上限の8割</span><span class="nwp">（月45時間なら</span><span class="nw">36時間）を</span><span class="nwp">超えると、</span><span class="nwp">一覧の</span><span class="nwp">数字に</span><span class="nwp">色が付きます。</span></p><p>対象期間が<span class="nw">3か月を超える</span><span class="nw">1年単位</span>の<span class="nwp">変形労働時間制では、</span><span class="nwp"><span class="nw">月42時間・</span><span class="nw">年320時間</span>を</span><span class="nw">上限として</span>計算します。</p></div>
+</div>
+<div class="riyu-dakoku">
+<div><h3><span class="nw">部署ごとに</span>選べる打刻方法</h3><p>工場はICカード、外出の多い<span class="nwp">部署は</span><span class="nwp">スマートフォン、</span><span class="nwp">事務所は</span><span class="nwp">パソコンと、</span><span class="nw">部署ごとに</span><span class="nwp"><span class="nw">打刻方法を</span>選べます。</span></p><p>どの方法で打刻しても、<span class="nwp">同じ</span><span class="nwp">集計表に</span><span class="nwp">記録されます。</span></p>
+<img class="tel-top" src="wp-content/themes/hakaru/img/t_tel.webp" srcset="wp-content/themes/hakaru/img/t_tel.webp 1x, wp-content/themes/hakaru/img/t_tel-2x.webp 2x" width="178" height="303" alt="スマートフォンの打刻画面"></div>
+<img src="wp-content/themes/hakaru/img/tsukue.webp" srcset="wp-content/themes/hakaru/img/tsukue.webp 1x, wp-content/themes/hakaru/img/tsukue-2x.webp 2x" width="744" height="496" alt="打刻の画面を表示したパソコンと、社員証を置いたICカードリーダー">
+</div>
+</div></section>
 
-    <section class="setsu sumi">
-      <div class="waku masu daiko">
-        <div class="hidari5">
-          <h2>初期設定の代行</h2>
-          <p>就業規則のPDFを管理画面から<span class="nwp">アップロードすると、</span><span class="nwp">当社の</span><span class="nwp">導入担当が</span><span class="nwp">内容を</span><span class="nwp">確認して</span><span class="nwp">初期設定を行います。</span></p>
-          <p>設定には、通常<span class="nw">3営業日ほど</span>かかります。</p>
-          <p class="joken">※初期設定の費用は、労働時間<span class="nwp">制度が</span><span class="nwp">2種類までの場合は</span>無料、<span class="nwp">3種類以上の場合は</span><span class="nw">88,000円（税込）</span>です。</p>
-          <p class="saki"><a class="tri" href="nagare/">導入の流れを見る</a></p>
-        </div>
-        <div class="migi6 watasu">
-          <div>
-            <h3>お送りいただく書類</h3>
-            <ul><li>就業規則のPDF</li><li>就業規則がない場合は、<span class="nwp">雇用契約書か</span><span class="nwp">労働条件通知書</span></li></ul>
-          </div>
-          <div>
-            <h3>当社が設定する項目</h3>
-            <ul><li>労働時間制度</li><li>始業・終業の時刻と休憩時間</li><li>休日</li><li>給与計算ソフトに合わせた<span class="nwp">CSVの</span><span class="nwp">列の</span><span class="nwp">順番と</span>項目名</li></ul>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="setsu men" id="ryokin"><div class="haba ryokin-top">
+<div><h2>料金</h2>
+<div class="bun"><p>10名まで月額3,300円、11名目からは<span class="nw">1名につき</span>月額<span class="nw">330円です（税込）</span>。</p><p>給与計算ソフト用の<span class="nwp">CSV出力は無料です。</span></p><p>ICカードリーダーは、<span class="nwp"><span class="nw">1拠点につき</span>1台まで</span><span class="nwp">無料で</span><span class="nwp">貸し出します。</span></p></div>
+<p><a class="tsugi" href="ryokin/">料金を詳しく見る</a></p></div>
+<form class="keisan" data-tanka="{&quot;kihon&quot;:3300,&quot;juichi&quot;:330,&quot;option&quot;:110}"><label class="nin-na" for="ninzu">従業員数</label>
+<div class="nin"><input id="ninzu" type="number" inputmode="numeric" min="1" max="500" step="1" value="38" autocomplete="off" aria-describedby="shirase"><span>名</span></div>
+<div class="subu"><input type="range" min="1" max="180" step="1" value="38" autocomplete="off" aria-label="従業員数のつまみ" aria-valuetext="38名"><ul aria-hidden="true"><li style="--a:0;">1名</li><li style="--a:.5531;">100</li><li style="--a:.7765;">300</li><li style="--a:1;">500名</li></ul></div>
+<p class="shirase" id="shirase" role="status"></p>
+<div class="kotae"><span class="ten" data-ten><svg class="ji" viewbox="0 0 290 80" preserveaspectratio="xMinYMid meet" aria-hidden="true"><path d="M11 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M21 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M51 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M61 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M71 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M41 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M81 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M81 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M61 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M71 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M51 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M41 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M41 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M51 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M61 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M71 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M81 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M101 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M101 75a4 4 0 1 0 8 0a4 4 0 1 0-8 0M121 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M131 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M141 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M151 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M161 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M121 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M121 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M131 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M141 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M151 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M161 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M161 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M121 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M161 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M131 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M141 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M151 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M211 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M201 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M211 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M191 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M211 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M181 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M211 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M181 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M191 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M201 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M211 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M221 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M211 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M211 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M251 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M261 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M271 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M241 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M281 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M241 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M271 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M281 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0M241 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M261 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M281 35a4 4 0 1 0 8 0a4 4 0 1 0-8 0M241 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M251 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M281 45a4 4 0 1 0 8 0a4 4 0 1 0-8 0M241 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M281 55a4 4 0 1 0 8 0a4 4 0 1 0-8 0M251 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M261 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0M271 65a4 4 0 1 0 8 0a4 4 0 1 0-8 0"></path></svg></span><output class="yomi" for="ninzu">12,540円</output><span class="tani">円／月（税込）</span></div>
+<p class="uchiwake">3,300円<span data-gyo="juichi">＋330円×<b data-n>28</b>名</span></p>
+<p class="oshi" data-moushikomi><a class="btn dai" href="moushikomi/">無料で試してみる</a></p>
+<div class="toi" data-toi hidden><a class="btn" href="shitsumon/#toiawase">お問い合わせ</a><p><a href="tel:0300000000">03-0000-0000</a>　平日9:00〜18:00</p></div></form>
+</div></section>
 
-    <section class="setsu hai">
-      <div class="waku masu ryokin-ran">
-        <div class="hidari5">
-          <h2>料金</h2>
-          <p>10名まで月額3,300円、<span class="nwp">11名目からは</span><span class="nwp">1名につき</span><span class="nwp">月額330円</span>（税込）。</p>
-          <p>給与計算ソフト用のCSV出力は<span class="nwp">無料です。</span><span class="nwp">ICカードリーダーは、</span><span class="nwp">1拠点に</span><span class="nwp">1台まで</span>無料で<span class="nwp">貸し出します。</span></p>
-          <p class="saki"><a class="tri" href="ryokin/">料金を詳しく見る</a></p>
-        </div>
-        <div class="migi6">
-          <table class="hyo kin">
-            <thead><tr><th scope="col">従業員数</th><th scope="col">月額（税込）</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">10名</th><td>3,300円</td></tr>
-              <tr><th scope="row">30名</th><td>9,900円</td></tr>
-              <tr><th scope="row">38名</th><td>12,540円</td></tr>
-              <tr><th scope="row">100名</th><td>33,000円</td></tr>
-            </tbody>
-          </table>
-          <p class="joken">※オプションを利用しない場合の月額です。</p>
-        </div>
-      </div>
-    </section>
+<section class="setsu"><div class="haba">
+<h2>導入の流れ</h2><p class="rei">例：1月12日（火）にお申し込みの場合</p>
+<ol class="nagare"><li><p class="hi">1月12日（火）</p><h3><b>1</b>お申し込み</h3><p>会社名、お名前、<span class="nwp">メールアドレス、</span><span class="nwp">電話番号、</span><span class="nwp">従業員数を</span><span class="nwp">フォームに</span><span class="nwp">ご入力ください。</span></p></li>
+<li><p class="hi">1月13日（水）</p><h3><b>2</b>就業規則のアップロードと従業員の登録</h3><p>管理画面にログインし、就業規則のPDFを<span class="nw">アップロードしてください。</span></p></li>
+<li><p class="hi">1月18日（月）まで</p><h3><b>3</b>初期設定と操作説明</h3><p>就業規則の内容に合わせて、<span class="nwp">当社が</span><span class="nw">通常3営業日ほどで</span>設定します。</p></li>
+<li class="tameshi"><p class="hi">1月18日（月）〜<br>2月16日（火）</p><h3><b>4</b><span class="nw">1つの部署で</span>試験運用</h3><p>まずは<span class="nw">1つの部署で</span><span class="nwp">お試しください。</span></p></li>
+<li><p class="hi">2月16日（火）まで</p><h3><b>5</b>本契約</h3><p>管理画面から本契約を<span class="nwp">お申し込みください。</span></p></li>
+</ol>
+<p><a class="tsugi" href="nagare/">導入の流れを詳しく見る</a></p>
+</div></section>
 
-    <section class="setsu">
-      <div class="waku jirei-ran">
-        <div class="masu">
-          <h2 class="hidari4">導入事例</h2>
-          <p class="migi8 shasu">導入企業数<b>1,840社</b><span class="sho">2026年7月末時点</span></p>
-        </div>
-                <article class="masu">
-          <div class="hidari4">
-            <p class="kaisha-mei"><span class="nw">大井川金属工業</span><span class="nw">株式会社様</span></p>
-            <p class="sho">製造業・従業員30名</p>
-          </div>
-          <div class="migi8">
-            <h3>3日かかっていた締め作業が30分に</h3>
-            <div class="hikaku">
-              <dl>
-                <div><dt>導入前<b>3日</b></dt><dd>
-	<span style="--wari:.66667"><span>入力</span></span><span style="--wari:.33333"><span><span class="nw">残業時間の</span><span class="nw">検算</span></span></span></dd></div>
-                <div><dt>導入後<b>30分</b></dt><dd>
-	<span style="--wari:.02083"></span></dd></div>
-              </dl>
-              <p class="sho">※締め作業にかかる時間を、<span class="nwp">1日8時間として</span>同じ<span class="nwp">縮尺で</span>並べています。</p>
-            </div>
-            <p>月末に集めた30枚の<span class="nwp">タイムカードを、</span><span class="nwp">表計算ソフトに</span><span class="nwp">入力していました。</span></p><p>いまは締め日の翌日に、申請の承認から<span class="nwp">CSVの</span>出力までを30分で終えています。</p>	            <p class="saki"><a class="tri" href="jirei/oigawa/">事例を詳しく見る</a></p>
-	          </div>
-        </article>
-	        <article class="masu">
-          <div class="hidari4">
-            <p class="kaisha-mei"><span class="nw">つばさ訪問介護</span><span class="nw">株式会社様</span></p>
-            <p class="sho">訪問介護・従業員18名</p>
-          </div>
-          <div class="migi8">
-            <h3>訪問記録との<span class="nwp">突き合わせが</span><span class="nw">月6時間から1時間に</span></h3>
-            <div class="hikaku">
-              <dl>
-                <div><dt>導入前<b>月6時間</b></dt><dd>
-	<span></span></dd></div>
-                <div><dt>導入後<b>月1時間</b></dt><dd>
-	<span style="--wari:.16667"></span></dd></div>
-              </dl>
-            </div>
-            <p>紙の勤怠表をやめ、18名全員が<span class="nwp">スマートフォンで</span>打刻しています。</p><p>月末に6時間近くかかっていた<span class="nwp">訪問記録との</span><span class="nwp">突き合わせは、</span><span class="nwp">1時間ほどで</span><span class="nwp">終わるようになりました。</span></p>	            <p class="saki"><a class="tri" href="jirei/tsubasa/">事例を詳しく見る</a></p>
-	          </div>
-        </article>
-	        <div class="masu"><p class="migi8 sho">※大井川金属工業様は<span class="nw">2026年3月時点</span>、<span class="nwp">つばさ訪問介護様は</span><span class="nwp"><span class="nw">2026年5月時点</span>の</span><span class="nwp">数字です。</span><span class="nwp">効果は</span><span class="nwp">会社の</span><span class="nwp">規模や</span><span class="nwp"><span class="nw">集計方法に</span>よって</span>変わります。</p></div>
-      </div>
-    </section>
+<section class="setsu men shitsumon"><div class="haba">
+<h2>よく<span class="nwp">ある</span>質問</h2>
+<div class="faq">
+<details open><summary>就業規則がない会社でも、初期設定をお願いできますか？</summary><div>
+<p class="wp-block-paragraph">はい。雇用契約書または<span class="nwp">労働条件通知書をもとに、</span><span class="nwp">当社が</span><span class="nwp">初期設定を行います。</span></p>
 
-    <section class="honjitsu" id="kinmu">
-      <div class="waku masu">
-        <div class="taiken-ran">
-          <h2>打刻の体験</h2>
-          <p>ハカル勤怠では、出勤と退勤の<span class="nwp">打刻をもとに、</span><span class="nwp">従業員ごとの</span><span class="nwp">勤務時間を</span><span class="nwp">自動で</span><span class="nwp">集計します。</span></p>
-          <div class="uchikomi">
-            <p class="jotai"><i></i><span data-jotai>出勤前</span><b data-ima></b></p>
-            <button class="dakoku" type="button" disabled>出勤</button>
-            <button class="mou" type="button">もう一度試す</button>
-            <dl>
-              <div><dt>出勤</dt><dd data-kiroku="shukkin"></dd></div>
-              <div><dt>退勤</dt><dd data-kiroku="taikin"></dd></div>
-            </dl>
-          </div>
-          <table class="hyo shukei">
-            <caption>月の集計表</caption>
-            <thead><tr><th scope="col">名前</th><th scope="col">出勤日数</th><th scope="col">実働</th><th scope="col">時間外</th></tr></thead>
-            <tbody>
-              <tr class="jibun"><th scope="row">体験の記録</th><td data-kiroku="nissu"></td><td data-kiroku="jikan"></td><td data-kiroku="jikangai"></td></tr>
-              <tr><th scope="row">前田 和彦</th><td>22</td><td>201:08</td><td>41:08</td></tr>
-              <tr><th scope="row">小野寺 誠</th><td>22</td><td>179:10</td><td>11:06</td></tr>
-              <tr><th scope="row">石黒 達也</th><td>19</td><td>161:31</td><td>9:31</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="tameshi">
-          <h2>30日間の<span class="nwp">無料トライアル</span></h2>
-          <p>初期設定が完了した日から<span class="nwp">30日間、</span>オプションを含む<span class="nwp">すべての</span><span class="nwp">機能を</span><span class="nwp">無料で</span><span class="nwp">お試しいただけます。</span></p>
-          <p>クレジットカードの登録は不要。<span class="nwp">トライアルが</span><span class="nwp">終わっても、</span><span class="nwp">自動で</span><span class="nwp">課金されることは</span>ありません。</p>
-          <a class="btn ki" href="moushikomi/">無料で試してみる</a>
-          <a class="btn" href="moushikomi/?kibou=shiryo">資料請求</a>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="ashi">
-    <div class="waku">
-      <div class="masu">
-        <div class="ashi-kaisha">
-          <p class="na">ハカル勤怠</p>
-          <p class="sho">ハカルワークス株式会社</p>
-          <p class="sho">東京都千代田区○○0-0-0</p>
-          <p class="sho">03-0000-0000（平日9:00〜18:00）</p>
-        </div>
-        <nav class="ashi-link" id="menu-shita" aria-label="フッター">
-          <ul>
-            <li><a href="kino/">機能</a></li>
-            <li><a href="ryokin/">料金</a></li>
-            <li><a href="jirei/">導入事例</a></li>
-            <li><a href="nagare/">導入の流れ</a></li>
-            <li><a href="shitsumon/">よくある質問</a></li>
-            <li><a href="horei/">法令への対応</a></li>
-            <li><a href="oshirase/">お知らせ</a></li>
-            <li><a href="moushikomi/">資料請求・無料トライアル</a></li>
-            <li><a href="kaisha/">会社概要</a></li>
-            <li><a href="kiyaku/">利用規約</a></li>
-            <li><a href="kojin/">個人情報の取扱い</a></li>
-          </ul>
-        </nav>
-      </div>
-      <div class="ashi-chu sho">
-                <p>ハカル勤怠は架空のサービスです。<span class="nwp">会社名・人名・数字は</span>すべて架空で、<span class="nwp">このサイトは</span>制作の見本です。</p>
-                <p>サイト制作：常夜燈</p>
-        <p>© ハカルワークス株式会社</p>
-      </div>
-    </div>
-  </footer>
+
+
+<p class="wp-block-paragraph">書類は、管理画面から<span class="nwp">アップロードしていただけます。</span></p>
+</div></details>
+	<details open><summary>変形労働時間制やフレックスタイム制に対応していますか？</summary><div>
+<p class="wp-block-paragraph">はい。<span class="nw">1か月単位</span>・<span class="nw">1年単位</span>の<span class="nwp">変形労働時間制と</span><span class="nwp">フレックスタイム制に</span>対応しています。</p>
+</div></details>
+	<details open><summary>いま使っている勤怠システムのデータは移行できますか？</summary><div>
+<p class="wp-block-paragraph">はい。<span class="nw">過去5年分まで</span>のデータを、<span class="nwp">CSVなどから</span>無料で取り込みます。</p>
+</div></details>
+	<details open><summary>給与計算ソフトにデータを取り込めますか？</summary><div>
+<p class="wp-block-paragraph">はい。集計した勤怠データを<span class="nwp">CSV形式で</span><span class="nwp">出力し、</span>お使いの<span class="nwp">給与計算ソフトに</span>取り込めます。</p>
+
+
+
+<p class="wp-block-paragraph">列の順番や項目名は、お使いの<span class="nwp">ソフトに</span>合わせて変更できます。</p>
+</div></details>
+	<details open><summary>導入後も、操作方法を相談できますか？</summary><div>
+<p class="wp-block-paragraph">はい。管理画面のチャット、メール、<span class="nwp">お電話で、</span><span class="nwp">無料で</span><span class="nwp">ご相談いただけます。</span></p>
+
+
+
+<p class="wp-block-paragraph">お電話の受付時間は<span class="nwp">平日9:00〜18:00です。</span></p>
+</div></details>
+	</div>
+</div></section>
+<section class="obi" id="trial"><div class="haba">
+<div><h2><span class="nw">30日間</span>の<span class="nwp">無料トライアル</span></h2>
+<p class="bun">初期設定が完了した日から<span class="nw">30日間</span>、<span class="nwp">オプションを</span><span class="nwp">含む</span><span class="nwp">すべての</span><span class="nwp">機能を</span><span class="nwp">無料で</span><span class="nwp">お試しいただけます。</span><span class="nwp">クレジットカードの</span><span class="nwp">登録は</span><span class="nwp">不要です。</span><span class="nwp">無料トライアルの</span><span class="nwp">終了後、</span><span class="nwp">自動で</span><span class="nwp">課金されることは</span>ありません。</p></div>
+<p class="oshi"><a class="btn dai" href="moushikomi/">無料で試してみる</a><a href="moushikomi/?kibou=shiryo">資料請求</a></p>
+</div></section>
+</main>
+<footer class="ashi"><div class="haba">
+<div class="ashi-ue">
+<div class="ashi-kaisha"><p class="logo">ハカル勤怠</p><p>ハカルワークス株式会社</p><p>東京都千代田区○○0-0-0</p></div>
+<nav aria-label="フッター"><ul><li><a href="kino/">機能</a></li><li><a href="ryokin/">料金</a></li><li><a href="jirei/">導入事例</a></li><li><a href="nagare/">導入の流れ</a></li></ul><ul><li><a href="shitsumon/">よくある質問</a></li><li><a href="horei/">法令への対応</a></li><li><a href="oshirase/">お知らせ</a></li><li><a href="moushikomi/">資料請求・無料トライアル</a></li></ul><ul><li><a href="kaisha/">会社概要</a></li><li><a href="kiyaku/">利用規約</a></li><li><a href="kojin/">個人情報の取扱い</a></li><li><a href="credits/">写真について</a></li></ul></nav>
+<div class="ashi-tel"><p>お電話でのお問い合わせ</p><p class="tel"><a href="tel:0300000000">03-0000-0000</a></p><p>平日9:00〜18:00</p></div>
+</div>
+<div class="ashi-shita"><p>ハカル勤怠は架空のサービスです。会社名・人名・数字はすべて架空で、このサイトは制作の見本です。</p><p><span class="nw">サイト制作：常夜燈</span></p></div>
+</div></footer>
 <script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/hakaru/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>

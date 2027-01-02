@@ -1,286 +1,110 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>機能｜ハカル勤怠</title>
-  <meta name="description" content="打刻、自動集計、申請と承認、残業時間の上限アラート、年次有給休暇管理簿、給与計算ソフト用のCSV出力など、ハカル勤怠の8つの機能を紹介します。">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;display=swap">
-  <link rel="stylesheet" href="css/site.css">
-  <script>document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>機能｜ハカル勤怠</title>
+<meta name="description" content="打刻、自動集計、申請と承認、残業時間の上限アラート、年次有給休暇管理簿、給与計算ソフト用のCSV出力など、ハカル勤怠の8つの機能を紹介します。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E6E6E6">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/shita.css">
+<style>@supports not (word-break:auto-phrase){.nwp{white-space:nowrap}}</style>
 </head>
-<body class="kasou">
-  <header class="atama">
-    <div class="waku">
-      <a class="na" href="index.html">ハカル勤怠</a>
-      <nav class="menu" aria-label="メニュー">
-          <a href="kino.html" aria-current="page">機能</a>
-          <a href="ryokin.html">料金</a>
-          <a href="jirei.html">導入事例</a>
-          <a href="nagare.html">導入の流れ</a>
-          <a href="shitsumon.html">よくある質問</a>
-      </nav>
-      <a class="keika" href="index.html#kinmu" hidden><i></i><b>出勤中</b><span class="keika-na">勤務時間</span><span class="keika-ji" data-kiroku="jikan"></span></a>
-      <div class="atama-btn">
-        <a class="btn" href="moushikomi.html?kibou=shiryo">資料請求</a>
-        <a class="btn ki" href="moushikomi.html">無料で試してみる</a>
-      </div>
-      <a class="btn ki atama-ko" href="moushikomi.html">無料で試す</a>
-      <button class="hiraku" type="button" aria-haspopup="dialog">メニュー</button>
-      <noscript><a class="hiraku" href="#menu-shita">メニュー</a></noscript>
-    </div>
-  </header>
-  <dialog class="zenmen" aria-label="メニュー">
-    <div class="zenmen-atama">
-      <a class="na" href="index.html">ハカル勤怠</a>
-      <button class="tojiru" type="button">閉じる</button>
-    </div>
-    <nav aria-label="メニュー">
-        <a href="kino.html" aria-current="page">機能</a>
-        <a href="ryokin.html">料金</a>
-        <a href="jirei.html">導入事例</a>
-        <a href="nagare.html">導入の流れ</a>
-        <a href="shitsumon.html">よくある質問</a>
-    </nav>
-    <a class="btn ki" href="moushikomi.html">無料で試してみる</a>
-    <a class="btn" href="moushikomi.html?kibou=shiryo">資料請求</a>
-    <div class="zenmen-ato">
-      <p class="sho">お電話でのお問い合わせ</p>
-      <p class="denwa"><a href="tel:0300000000">03-0000-0000</a></p>
-      <p class="sho">平日9:00〜18:00</p>
-      <p class="saki"><a class="tri" href="kaisha.html">会社概要</a></p>
-    </div>
-  </dialog>
-  <main>
-    <section class="kao" id="kino-ichiran">
-      <div class="waku">
-        <div class="kao-bun">
-          <h1>機能</h1>
-          <p>打刻、集計、申請の承認から<span class="nwp"><span class="nwp">給与計算ソフト用の</span></span>CSV出力まで、<span class="nwp">毎月の</span><span class="nwp">勤怠管理に</span><span class="nwp">必要な</span><span class="nwp">機能を</span>備えています。</p>
-          <p>有給休暇の自動付与とシフト作成は、<span class="nwp">必要に</span>応じて追加できるオプションです（それぞれ1名につき<span class="nw">月額110円・税込</span>）。</p>
-          <p class="sho chuki">※画面の会社名、人名、数字は見本です。</p>
-        </div>
-        <nav class="tobi" aria-label="機能">
-          <ul>
-          <li><a href="#dakoku">打刻</a></li>
-          <li><a href="#shukei">自動集計</a></li>
-          <li><a href="#shinsei">申請と承認</a></li>
-          <li><a href="#jogen">残業時間の上限アラート</a></li>
-          <li><a href="#yukyu"><span>年次有給休暇<span class="nw">管理簿</span></span></a></li>
-          <li><a href="#csv"><span><span class="nw">給与計算ソフト用の</span>CSV出力</span></a></li>
-          <li><a href="#fuyo">有給休暇の自動付与</a></li>
-          <li><a href="#shift">シフト作成</a></li>
-        </ul>
-        </nav>
-      </div>
-    </section>
-
-    <section class="setsu kino" id="dakoku">
-      <div class="waku masu gyaku">
-        <div class="migi6">
-          <h2>打刻</h2>
-          <p>打刻方法は、パソコン、<span class="nwp">スマートフォンの</span><span class="nwp">アプリ、</span><span class="nwp">ICカードの</span><span class="nwp">3つから</span><span class="nwp"><span class="nw">部署ごとに</span>選べます。</span></p>
-          <p>時刻はサーバーの時計で<span class="nwp">記録するため、</span><span class="nwp">端末の</span>時計を<span class="nwp">変えても</span><span class="nwp">打刻の</span><span class="nwp">時刻は</span>変わりません。</p>
-          <table class="hyo shikata">
-          <thead><tr><th scope="col">打刻方法</th><th scope="col">打刻のしかた</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">ICカード</th><td>交通系ICカードか<span class="nwp">社員証を、</span><span class="nwp">パソコンに</span><span class="nwp">つないだ</span><span class="nwp">リーダーに</span><span class="nwp">かざす</span></td></tr>
-            <tr><th scope="row">スマートフォン</th><td>アプリの打刻画面で<span class="nwp">ボタンを</span><span class="nwp">押す。</span><span class="nwp">打刻した</span>場所の<span class="nwp">位置情報を</span><span class="nwp">管理画面で</span>確認できる</td></tr>
-            <tr><th scope="row">パソコン</th><td>ブラウザで<span class="nwp">打刻画面を</span><span class="nwp">開いて</span><span class="nwp">ボタンを</span>押す</td></tr>
-          </tbody>
-        </table>
-          <p class="joken hyo-chu">※社員証は種類によって<span class="nwp">使えない場合が</span><span class="nwp">あります。</span><span class="nwp">お申し込みの</span><span class="nwp">前に</span><span class="nwp"><span class="nw">お問い合わせ</span>ください。</span></p>
-        </div>
-        <div class="gamen"><picture><source media="screen and (max-width:1099px)" srcset="img/kiri_ic_sp-1020.webp" width="1020" height="1686"><img src="img/kiri_ic-896.webp" width="896" height="1124" alt="出勤を記録した従業員の名前と時刻が表示された打刻画面"></picture></div>
-      </div>
-      <p class="waku ue"><a class="tri" href="#kino-ichiran">機能の一覧へ戻る</a></p>
-    </section>
-
-    <section class="setsu hai kino" id="shukei">
-      <div class="waku masu">
-        <h2>自動集計</h2>
-        <div class="gamen"><picture><source media="screen and (max-width:767px)" srcset="img/kiri_shukei_sp-1020.webp" width="1020" height="1089"><source media="screen and (min-width:768px) and (max-width:1340px)" srcset="img/kiri_shukei_naka-1320.webp" width="1320" height="726"><img src="img/kiri_shukei-1856.webp" srcset="img/kiri_shukei-928.webp 928w, img/kiri_shukei-1856.webp 1856w" sizes="(min-width:1440px) 1344px, calc(100vw - 96px)" width="1856" height="726" alt="12名の実働、時間外、深夜、休日の時間と有給休暇の日数が並ぶ月の集計表"></picture><svg class="miru m-hiroi" viewBox="0 0 1856 726" preserveAspectRatio="none" aria-hidden="true"><rect x="690" y="98" width="98" height="624"/><rect x="842" y="98" width="98" height="624"/><rect x="1462" y="98" width="86" height="624"/><rect x="1635" y="98" width="74" height="624"/><rect x="1731" y="98" width="121" height="624"/><path d="M696 787H1791.5M739 722V787M891 722V787M1505 722V787M1672 722V787M1791.5 722V787"/></svg><svg class="miru m-naka" viewBox="0 0 1320 726" preserveAspectRatio="none" aria-hidden="true"><rect x="458" y="98" width="98" height="624"/><rect x="642" y="98" width="99" height="624"/><rect x="837" y="98" width="87" height="624"/><rect x="1033" y="98" width="76" height="624"/><rect x="1194" y="98" width="122" height="624"/><path d="M0 770H1255M507 722V770M691.5 722V770M880.5 722V770M1071 722V770M1255 722V770"/></svg><svg class="miru m-sp" viewBox="0 0 1020 1089" preserveAspectRatio="none" aria-hidden="true"><rect x="235" y="148" width="130" height="937"/><rect x="395" y="148" width="134" height="937"/><rect x="558" y="148" width="113" height="937"/><rect x="720" y="148" width="95" height="937"/><rect x="839" y="148" width="170" height="937"/><path d="M0 1150H924M300 1085V1150M462 1085V1150M614.5 1085V1150M767.5 1085V1150M924 1085V1150"/></svg></div>
-        <div class="migi8 shita">
-          <p>打刻の記録から、<span class="nwp">実働・時間外・深夜・</span><span class="nwp">休日の</span><span class="nwp">時間と</span>休暇の日数を<span class="nwp">従業員ごとに</span><span class="nwp">集計します。</span><span class="nwp">就業規則に</span><span class="nwp">合わせて</span><span class="nwp">設定した休憩時間を、勤務時間から</span>自動で<span class="nwp">差し引きます。</span></p>
-          <p>時間は1分単位で計算します。<span class="nwp">労働時間</span><span class="nwp">制度が</span>従業員によって違う場合も、<span class="nwp">それぞれの</span><span class="nwp">制度に</span><span class="nwp">合わせて</span>集計します。</p>
-          <p>始業時刻より前に打刻した場合、<span class="nwp">勤務時間は</span><span class="nwp">始業時刻から</span>集計します。<span class="nwp">ただし、</span><span class="nwp">早出の</span><span class="nwp">申請が</span><span class="nwp">承認された</span>日と、<span class="nwp">管理者が</span><span class="nwp">早出を</span><span class="nwp">指示して</span><span class="nwp">登録した</span>日は、<span class="nwp">打刻した</span>時刻から<span class="nwp">集計します。</span><span class="nwp">申請が</span><span class="nwp">ないまま</span><span class="nwp">始業前に</span><span class="nwp">働いたときも、</span><span class="nwp">管理者が</span><span class="nwp">その日の</span>勤務時間を修正できます。</p>
-        </div>
-        <div class="seido">
-          <h3>対応する労働時間制度</h3>
-          <ul><li>固定時間制</li><li>1か月単位の変形労働時間制</li><li>1年単位の変形労働時間制</li><li>フレックスタイム制</li></ul>
-        </div>
-      </div>
-      <p class="waku ue"><a class="tri" href="#kino-ichiran">機能の一覧へ戻る</a></p>
-    </section>
-
-    <section class="setsu kino" id="shinsei">
-      <div class="waku masu tsunagi">
-        <div class="hidari5">
-          <h2>申請と承認</h2>
-          <p>従業員から届いた休暇、残業、<span class="nwp">打刻修正の</span><span class="nwp">申請を、</span><span class="nwp">管理画面で</span><span class="nwp">承認します。</span><span class="nwp">承認する</span><span class="nwp">人は</span><span class="nwp">部署ごとに</span>設定できます。</p>
-        </div>
-        <div class="gamen"><picture><source media="screen and (max-width:1099px)" srcset="img/kiri_shinsei_sp-1020.webp" width="1020" height="978"><img src="img/kiri_shinsei-896.webp" width="896" height="652" alt="未承認の申請7件の一覧。打刻修正の1件にチェックが入っている"></picture><svg class="miru m-896" viewBox="0 0 896 652" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="438" width="894" height="70"/><path class="yoko-sen" d="M896 473H1200"/></svg><svg class="miru m-sp m-made1099" viewBox="0 0 1020 978" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="658" width="1018" height="104"/><path class="yoko-sen" d="M1020 710H1200"/></svg></div>
-        <div class="migi6">
-          <div class="gamen"><picture><source media="screen and (max-width:1099px)" srcset="img/kiri_shusei_sp-1020.webp" width="1020" height="1113"><img src="img/kiri_shusei-896.webp" width="896" height="1220" alt="修正前と修正後の時刻が並ぶ打刻修正の承認画面"></picture></div>
-          <p>打刻を修正すると、修正した<span class="nwp">内容と</span><span class="nwp">承認者の</span><span class="nwp">名前が</span><span class="nwp">履歴に</span><span class="nwp">残るので、</span><span class="nwp">あとから</span><span class="nwp">経緯を</span>確認できます。</p>
-        </div>
-      </div>
-      <p class="waku ue"><a class="tri" href="#kino-ichiran">機能の一覧へ戻る</a></p>
-    </section>
-
-    <section class="setsu sumi kino" id="jogen">
-      <div class="waku masu yoko">
-        <div class="hidari4 mae">
-          <h2>残業時間の上限アラート</h2>
-          <p>1か月の残業時間が上限の8割<span class="nw">（月45時間なら36時間）を</span><span class="nwp">超えると、</span><span class="nwp">残業時間の</span>一覧で<span class="nwp">その月の</span><span class="nwp">時間に</span><span class="nwp">色が</span><span class="nwp">付きます。</span><span class="nwp">上限を</span><span class="nwp">超えた</span><span class="nwp">従業員も</span><span class="nwp">同じ</span>一覧で確認できます。</p>
-        </div>
-        <div class="gamen"><picture><source media="screen and (max-width:767px)" srcset="img/kiri_jogen_sp-1020.webp" width="1020" height="1089"><img src="img/kiri_jogen_naka-1320.webp" width="1320" height="726" alt="12月の残業時間が36時間を超えた2名の時間に色が付いた一覧"></picture><svg class="miru m-hiroi m-naka" viewBox="0 0 1320 726" preserveAspectRatio="none" aria-hidden="true"><rect x="532" y="150" width="116" height="94"/><rect x="832" y="100" width="476" height="622"/><path class="soto" d="M1070 722V770H0"/><path class="yoko-sen" d="M0 150H532"/></svg><svg class="miru m-hiroi m-naka" viewBox="0 0 1320 726" preserveAspectRatio="none" aria-hidden="true"><path class="soto yoko-sen" d="M-678 150H0"/></svg><svg class="miru m-sp" viewBox="0 0 1020 1089" preserveAspectRatio="none" aria-hidden="true"><rect x="357" y="226" width="132" height="140"/><rect x="731" y="148" width="277" height="937"/><path class="soto" d="M869.5 1085V1150H0"/></svg></div>
-        <div class="migi8 shita">
-          <p>年360時間の上限までの残り<span class="nwp">時間も、</span><span class="nwp">年度の</span><span class="nwp">合計と</span>並べて<span class="nwp">確認できます。</span><span class="nwp">年度の</span>合計は、36協定の<span class="nwp">起算月から</span><span class="nwp">毎月の</span><span class="nwp">残業時間を</span><span class="nwp">足した</span>値です。<span class="nwp">起算月は</span>会社ごとに設定できます。</p>
-        </div>
-        <div class="hidari4 ato">
-          <p>対象期間が3か月を超える<span class="nwp">1年単位の</span><span class="nwp">変形労働時間</span><span class="nwp">制や、</span>自動車の<span class="nwp">運転の</span><span class="nwp">業務など、</span><span class="nwp">上限が</span><span class="nwp">異なる場合にも</span><span class="nwp">対応しています。</span></p>
-          <p class="sho chuki">※画面の例は起算月が4月の場合です。</p>
-          <p class="sho chuki sen-chu">※棒の縦線は、年360時間の8割に<span class="nwp">あたる</span>288時間です。</p>
-          <p class="sho chuki">※一覧に表示されるのは、1か月と1年の<span class="nwp">時間外労働です。</span><span class="nwp">休日労働を</span><span class="nwp">含めた合計と</span><span class="nwp">2〜6か月の</span><span class="nwp">平均は、</span><span class="nwp">CSVで</span><span class="nwp">出力した</span><span class="nwp"><span class="nw">集計をもとに</span></span>ご確認ください。</p>
-          <p class="joken">※上限に近づいた従業員は、<span class="nwp">管理画面の</span><span class="nwp">一覧で</span><span class="nwp">ご確認ください。</span><span class="nwp">メールでの</span><span class="nwp">通知には</span><span class="nwp">対応していません。</span></p>
-        </div>
-      </div>
-      <p class="waku ue"><a class="tri" href="#kino-ichiran">機能の一覧へ戻る</a></p>
-    </section>
-
-    <section class="setsu">
-      <div class="waku futago">
-        <article class="kino" id="yukyu">
-          <h2>年次有給休暇管理簿</h2>
-          <div>
-            <p>有給休暇の基準日、日数、時季を<span class="nwp">従業員ごとに</span>記載した<span class="nwp">管理簿を、</span><span class="nwp">PDFで</span>出力します。</p>
-            <p>年10日以上の有給休暇を<span class="nwp">付与した</span><span class="nwp">従業員のうち、</span><span class="nwp">取得が</span><span class="nwp">5日に</span><span class="nwp">満たない</span><span class="nwp">従業員も</span><span class="nwp">確認できます。</span><span class="nw">年5日の</span><span class="nwp">取得期限まで</span><span class="nw">3か月以内に</span><span class="nwp">なると、</span><span class="nwp"><span class="nw">その従業員の</span></span><span class="nwp">行に</span>色が付きます。</p>
-          </div>
-          <div class="gamen"><picture><source media="screen and (max-width:1099px)" srcset="img/kiri_yukyu_sp-1020.webp" width="1020" height="945"><img src="img/kiri_yukyu-896.webp" width="896" height="630" alt="基準日と取得した日が並び、期限の近い2名の行に色が付いた年次有給休暇管理簿"></picture></div>
-        </article>
-        <article class="kino" id="csv">
-          <h2><span class="nwp">給与計算ソフト用の</span>CSV出力</h2>
-          <div>
-            <p>確定した1か月分の集計を、<span class="nwp">CSV形式の</span><span class="nwp">ファイルで</span><span class="nwp">出力します。</span>日ごとの<span class="nwp">出勤と</span><span class="nwp">退勤の</span><span class="nwp">時刻も、</span><span class="nwp">CSVで</span>出力できます。</p>
-            <p>出力する列の順番と項目名を<span class="nwp">給与計算ソフトに</span><span class="nwp">合わせて</span><span class="nwp">おけば、</span>毎月<span class="nwp">同じ</span>形式のまま<span class="nwp">取り込めます。</span><span class="nwp">時間外労働のうち月60時間を</span><span class="nwp">超えた</span><span class="nwp">分は</span><span class="nwp">別の</span>項目に分けて出力できます。</p>
-          </div>
-          <div class="gamen"><picture><source media="screen and (max-width:1099px)" srcset="img/kiri_csv_sp-1020.webp" width="1020" height="1197"><img src="img/kiri_csv-896.webp" width="896" height="798" alt="出力する項目の順番と名前を決めるCSV出力の設定画面"></picture></div>
-        </article>
-      </div>
-      <article class="waku masu kino fuyo" id="fuyo">
-        <div class="hidari5">
-          <h2>有給休暇の<span class="nwp">自動付与 <small class="option">オプション</small></span></h2>
-          <p>入社日、勤続年数、出勤率から<span class="nwp">付与日数を</span><span class="nwp">計算し、</span><span class="nwp">従業員ごとに</span><span class="nwp">有給休暇を</span>付与します。</p>
-          <p>週の勤務日数が少ないパートの<span class="nwp">従業員にも、</span><span class="nwp">勤務日数に</span>応じて付与します。</p>
-          <p>オプションを利用しない場合は、<span class="nwp">管理者が</span><span class="nwp">付与日数を</span>入力します。</p>
-        </div>
-        <div class="gamen migi6"><picture><source media="screen and (max-width:1099px)" srcset="img/kiri_fuyo_sp-1020.webp" width="1020" height="945"><img src="img/kiri_fuyo-896.webp" width="896" height="630" alt="週の勤務日数と勤続年数から計算した付与日数が並ぶ、有給休暇の一覧"></picture></div>
-      </article>
-      <p class="waku ue"><a class="tri" href="#kino-ichiran">機能の一覧へ戻る</a></p>
-    </section>
-
-    <section class="setsu hai kino" id="shift">
-      <div class="waku masu tsuki">
-        <div class="yohaku">
-          <h2>シフト作成 <small class="option">オプション</small></h2>
-          <p>管理者が従業員の希望休を<span class="nwp">登録し、</span><span class="nwp">「希望休を反映」を</span><span class="nwp">選ぶと、</span><span class="nwp">シフト表に</span><span class="nwp"><span class="nw">休みとして</span>入ります。</span></p>
-          <p>早番、遅番、夜勤の<span class="nwp">ある</span><span class="nwp">部署では、</span><span class="nwp">希望休を</span><span class="nwp">確認しながら</span>1か月分の<span class="nwp">勤務を</span>割り<span class="nwp">当てられます。</span></p>
-        </div>
-        <div class="gamen"><picture><source media="screen and (max-width:767px)" srcset="img/kiri_shift_sp-1020.webp" width="1020" height="1653"><source media="screen and (min-width:768px) and (max-width:1340px)" srcset="img/kiri_shift_naka-1320.webp" width="1320" height="1164"><img src="img/kiri_shift-1856.webp" srcset="img/kiri_shift-928.webp 928w, img/kiri_shift-1856.webp 1856w" sizes="(min-width:1440px) 1002px, calc(74.6vw - 72px)" width="1856" height="1164" alt="製造2係の9名の早番、遅番、夜勤と希望休を並べたシフト表"></picture><svg class="miru m-hiroi" viewBox="0 0 1856 1164" preserveAspectRatio="none" aria-hidden="true"><rect x="1588" y="338" width="52" height="78"/><rect x="1" y="896" width="1854" height="156"/><path class="yoko-sen" d="M1640 416H1900M1856 896H1900"/></svg><svg class="miru m-naka" viewBox="0 0 1320 1164" preserveAspectRatio="none" aria-hidden="true"><rect x="662" y="180" width="64" height="76"/><rect x="1" y="896" width="1318" height="156"/><path class="yoko-sen" d="M726 256H1362M1320 896H1362"/></svg><svg class="miru m-sp" viewBox="0 0 1020 1653" preserveAspectRatio="none" aria-hidden="true"><rect x="604" y="268" width="80" height="116"/><rect x="352" y="388" width="80" height="116"/><rect x="436" y="868" width="80" height="116"/><rect x="520" y="1228" width="80" height="116"/></svg></div>
-      </div>
-      <p class="waku ue"><a class="tri" href="#kino-ichiran">機能の一覧へ戻る</a></p>
-    </section>
-
-    <section class="setsu">
-      <div class="waku">
-        <div class="masu">
-          <h2 class="hidari4">従業員の画面</h2>
-          <div class="migi8">
-            <p>アプリを開くと打刻画面が<span class="nwp">表示され、</span><span class="nwp">申請と</span><span class="nwp">履歴の</span>画面に<span class="nwp">切り替えられます。</span><span class="nwp">スマートフォンを</span><span class="nwp">使わない</span><span class="nwp">従業員は、</span><span class="nwp">パソコンの</span><span class="nwp">ブラウザから</span><span class="nwp">申請を</span><span class="nwp">送り、</span>履歴を確認できます。</p>
-          </div>
-        </div>
-        <ul class="sandai">
-          <li><img class="gamen" src="img/dakoku_chu_yori-1170.webp" width="1170" height="1080" alt="出勤中の表示と現在の時刻、退勤のボタンが並ぶ、スマートフォンの打刻画面"><div><h3>打刻</h3><p>現在の時刻と、<span class="nwp">出勤・退勤の</span><span class="nwp">ボタンが</span>並ぶ画面です。</p><p>表示は英語にも変更できます。</p></div></li>
-          <li><img class="gamen" src="img/sp_shinsei_yori-1170.webp" width="1170" height="1080" alt="退勤の打刻漏れを修正する、スマートフォンの申請画面"><div><h3>申請</h3><p>有給休暇の取得、<span class="nwp">早出や</span>残業、<span class="nwp">打刻の</span><span class="nwp">修正は、</span><span class="nwp"><span class="nw">この画面から</span></span><span class="nwp">申請します。</span><span class="nwp">休暇を</span><span class="nwp">申請するときは、</span><span class="nwp">有給休暇の</span><span class="nwp">残りの</span><span class="nwp">日数も</span>確認できます。</p><p>退勤の打刻漏れに<span class="nwp">気づいたときも、</span><span class="nwp">正しい</span><span class="nwp">時刻を</span><span class="nwp">入力して</span><span class="nwp">送信すれば</span>申請は完了です。</p></div></li>
-          <li><img class="gamen" src="img/sp_rireki_yori-1170.webp" width="1170" height="1080" alt="日ごとの出勤と退勤の時刻、残業の申請の状態が並ぶ、スマートフォンの履歴画面"><div><h3>履歴</h3><p>日ごとの出勤と退勤の<span class="nwp">時刻、</span>申請の<span class="nwp">内容と</span><span class="nwp">承認の</span><span class="nwp">結果を</span><span class="nwp">確認する画面です。</span></p></div></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="setsu tsuzuki">
-      <div class="waku masu">
-        <h2 class="hidari4">データの保存と安全対策</h2>
-        <div class="migi8">
-          <p>打刻データは国内の<span class="nwp">データセンターに</span><span class="nwp">保管し、</span>保存時も<span class="nwp">通信時も</span><span class="nwp">暗号化しています。</span><span class="nwp">バックアップは</span><span class="nwp"><span class="nw">1日1回</span>取っています。</span></p>
-          <p>管理画面のログインは担当者ごとに<span class="nwp">発行でき、</span>メールに届く確認コードを使った<span class="nwp">2段階認証も</span>設定できます。</p>
-          <p>契約中の打刻データは、<span class="nwp">締め日から</span><span class="nwp">5年間保存します。</span>年次有給休暇管理簿と<span class="nwp">申請の</span><span class="nwp">履歴も、</span><span class="nwp">契約中は</span><span class="nwp">5年間保存します。</span></p>
-          <p>ほかの勤怠システムから切り<span class="nwp">替える場合は、</span><span class="nwp">CSVなどの</span><span class="nwp">データを</span><span class="nwp">過去5年分まで</span><span class="nwp">無料で</span><span class="nwp">取り込みます。</span></p>
-        </div>
-      </div>
-      <div class="waku masu hoka">
-        <h2 class="hidari4"><span class="nw">料金・</span><span class="nw">導入の流れ・</span><span class="nw">導入事例</span></h2>
-        <ul class="migi8 yuku">
-          <li><a href="ryokin.html">従業員数から月額を計算する</a></li>
-          <li><a href="nagare.html">申し込みから本契約までの流れを見る</a></li>
-          <li><a href="jirei-oigawa.html">製造業の導入事例を見る</a></li>
-        </ul>
-      </div>
-    </section>
-    <section class="annai">
-      <div class="waku masu">
-        <div class="annai-bun">
-          <h2>すべての機能を30日間無料で</h2>
-          <p>就業規則を送っていただければ、<span class="nwp">初期設定は</span>当社が行います。</p>
-          <p>お申し込みに<span class="nwp">クレジットカードの</span><span class="nwp">登録は</span><span class="nwp">必要ありません。</span></p>
-        </div>
-        <div class="annai-oshi">
-          <a class="btn ki" href="moushikomi.html">無料で試してみる</a>
-          <a class="btn" href="moushikomi.html?kibou=shiryo">資料請求</a>
-          <p class="sho">お電話でのお問い合わせ</p>
-          <p class="denwa"><a href="tel:0300000000">03-0000-0000</a></p>
-          <p class="sho">平日9:00〜18:00</p>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="ashi">
-    <div class="waku">
-      <div class="masu">
-        <div class="ashi-kaisha">
-          <p class="na">ハカル勤怠</p>
-          <p class="sho">ハカルワークス株式会社</p>
-          <p class="sho">東京都千代田区○○0-0-0</p>
-          <p class="sho">03-0000-0000（平日9:00〜18:00）</p>
-        </div>
-        <nav class="ashi-link" id="menu-shita" aria-label="フッター">
-          <ul>
-            <li><a href="kino.html">機能</a></li>
-            <li><a href="ryokin.html">料金</a></li>
-            <li><a href="jirei.html">導入事例</a></li>
-            <li><a href="nagare.html">導入の流れ</a></li>
-            <li><a href="shitsumon.html">よくある質問</a></li>
-            <li><a href="horei.html">法令への対応</a></li>
-            <li><a href="oshirase.html">お知らせ</a></li>
-            <li><a href="moushikomi.html">資料請求・無料トライアル</a></li>
-            <li><a href="kaisha.html">会社概要</a></li>
-            <li><a href="kiyaku.html">利用規約</a></li>
-            <li><a href="kojin.html">個人情報の取扱い</a></li>
-          </ul>
-        </nav>
-      </div>
-      <div class="ashi-chu sho">
-        <p>ハカル勤怠は架空のサービスです。<span class="nwp">会社名・人名・数字は</span>すべて架空で、<span class="nwp">このサイトは</span>制作の見本です。</p>
-        <p>サイト制作：常夜燈</p>
-        <p>© ハカルワークス株式会社</p>
-      </div>
-    </div>
-  </footer>
-  <script src="js/site.js"></script>
+<body>
+<header class="atama">
+  <a class="logo" href="index.html">ハカル勤怠</a>
+  <nav class="menu" aria-label="メニュー"><a href="kino.html" aria-current="page">機能</a><a href="ryokin.html">料金</a><a href="jirei.html">導入事例</a><a href="nagare.html">導入の流れ</a><a href="shitsumon.html">よくある質問</a></nav>
+  <a class="shiryo" href="moushikomi.html?kibou=shiryo">資料請求</a>
+  <a class="btn cta" href="moushikomi.html">無料で試してみる</a>
+  <details class="sp-menu"><summary><span class="aku">メニュー</span><span class="tojiru">閉じる</span></summary><nav aria-label="メニュー"><a href="kino.html" aria-current="page">機能</a><a href="ryokin.html">料金</a><a href="jirei.html">導入事例</a><a href="nagare.html">導入の流れ</a><a href="shitsumon.html">よくある質問</a><a href="moushikomi.html?kibou=shiryo">資料請求</a></nav></details>
+</header>
+<main class="shita">
+<section class="setsu men kashira"><div class="haba">
+<nav class="pan" aria-label="現在の場所"><ol><li><a href="index.html">トップ</a></li><li aria-current="page">機能</li></ol></nav>
+<div class="kino-atama"><h1>機能</h1>
+<div class="bun"><p>打刻、集計、申請の承認から<span class="nwp">給与計算ソフト用の</span><span class="nwp">CSV出力まで、</span>毎月の<span class="nwp">勤怠管理に</span><span class="nwp">必要な</span><span class="nwp">機能を</span>備えています。</p><p>有給休暇の自動付与と<span class="nwp">シフト作成は、</span><span class="nwp">必要に</span>応じて<span class="nwp">追加できる</span><span class="nwp">オプションです</span>（それぞれ<span class="nw">1名につき</span>月額110円・税込）。</p></div></div>
+</div></section>
+<div class="haba narabi">
+<nav class="mokuji" id="mokuji" aria-label="機能の一覧"><p>管理者の機能</p><ul><li><a href="#dakoku">打刻</a></li><li><a href="#shukei">自動集計</a></li><li><a href="#shinsei">申請と承認</a></li><li><a href="#jogen"><span>残業時間の<span class="nwp">上限アラート</span></span></a></li><li><a href="#yukyu">年次有給休暇管理簿</a></li><li><a href="#csv"><span><span class="nwp">給与計算ソフト用の</span>CSV出力</span></a></li></ul><p>オプション</p><ul><li><a href="#fuyo">有給休暇の自動付与</a></li><li><a href="#shift">シフト作成</a></li></ul><ul class="hitori"><li><a href="#jugyoin">従業員の画面</a></li><li><a href="#data">データの保存と安全対策</a></li></ul></nav>
+<div>
+<section class="ki" id="dakoku"><h2>打刻</h2>
+<div class="yoko"><div>
+<div class="bun"><p>打刻方法は、パソコン、<span class="nwp">スマートフォンの</span><span class="nwp">アプリ、</span><span class="nwp">ICカードの</span><span class="nwp">3つから</span><span class="nwp"><span class="nw">部署ごとに</span>選べます。</span></p><p>時刻はサーバーの時計で<span class="nwp">記録するため、</span><span class="nwp">端末の</span><span class="nwp">時計を</span><span class="nwp">変えても</span><span class="nwp">打刻の</span><span class="nwp">時刻は</span>変わりません。</p></div>
+<dl class="hyo yomu"><div><dt>ICカード</dt><dd><span class="nwp">交通系ICカードか</span><span class="nwp">社員証を、</span><span class="nwp">パソコンに</span>つないだ<span class="nwp">リーダー</span>にかざす</dd></div><div><dt>スマートフォン</dt><dd>アプリの<span class="nwp">打刻画面で</span><span class="nwp">ボタンを</span><span class="nwp">押す。</span><span class="nwp">打刻した</span><span class="nwp">場所の</span><span class="nwp">位置情報を</span><span class="nwp">管理画面で</span>確認できる</dd></div><div><dt>パソコン</dt><dd>ブラウザで<span class="nwp">打刻画面を</span><span class="nwp">開いて</span>ボタンを押す</dd></div></dl>
+<p class="chu">※社員証は種類によって<span class="nwp">使えない場合が</span><span class="nwp">あります。</span><span class="nwp">お申し込みの</span><span class="nwp">前に</span><span class="nwp"><span class="nw">お問い合わせ</span>ください。</span></p>
+</div><figure><picture><source media="screen and (max-width: 767px)" srcset="img/k_dakoku_sp.webp 1x, img/k_dakoku_sp-3x.webp 3x" width="342" height="342"><img src="img/k_dakoku.webp" srcset="img/k_dakoku.webp 1x, img/k_dakoku-2x.webp 2x" width="416" height="476" alt="出勤を記録した従業員の名前と時刻が表示された打刻画面"></picture></figure></div>
+<p class="modoru"><a href="#mokuji">機能の一覧へ戻る</a></p></section>
+<section class="ki" id="shukei"><h2>自動集計</h2>
+<div class="bun"><p>打刻の記録から、<span class="nwp">実働・時間外・深夜・</span><span class="nwp">休日の</span>時間と休暇の日数を<span class="nwp">従業員ごとに</span><span class="nwp">集計します。</span><span class="nwp">就業規則に</span>合わせて<span class="nwp">設定した</span><span class="nwp">休憩時間は、</span><span class="nwp">勤務時間から</span><span class="nwp">自動で</span><span class="nwp">差し引かれます。</span>計算は<span class="nwp">1分単位です。</span><span class="nwp">労働時間</span><span class="nwp">制度が</span><span class="nwp">従業員によって</span><span class="nw">違う場合も、</span><span class="nwp">それぞれの</span><span class="nwp">制度に</span><span class="nwp">合わせて</span><span class="nwp">集計します。</span></p></div>
+<figure><picture><source media="screen and (max-width: 767px)" srcset="img/k_shukei_sp.webp 1x, img/k_shukei_sp-3x.webp 3x" width="342" height="290"><source media="screen and (max-width: 999px)" srcset="img/k_shukei_m.webp 1x, img/k_shukei_m-2x.webp 2x" width="800" height="579"><img src="img/k_shukei.webp" srcset="img/k_shukei.webp 1x, img/k_shukei-2x.webp 2x" width="872" height="538" alt="従業員ごとの実働、時間外、深夜の時間が並ぶ月の集計表"></picture></figure>
+<h3>始業前の打刻</h3>
+<div class="bun"><p>始業時刻より前に打刻した場合、<span class="nwp">勤務時間の</span><span class="nwp">集計は</span><span class="nwp">始業時刻からです。</span><span class="nwp">ただし、</span><span class="nwp">早出の</span><span class="nwp">申請が</span><span class="nwp">承認された</span><span class="nwp">日と、</span><span class="nwp">管理者が</span>早出を<span class="nwp">指示して</span><span class="nwp">登録した</span><span class="nwp">日は、</span><span class="nwp">打刻した</span><span class="nwp">時刻から</span><span class="nw">集計します。</span><span class="nwp">申請が</span><span class="nwp">ないまま</span><span class="nwp">始業前に</span><span class="nwp">働いたときも、</span><span class="nwp">管理者が</span><span class="nwp">その日の</span>勤務時間を修正できます。</p></div>
+<h3>対応する労働時間制度</h3>
+<ul class="maru"><li>固定時間制</li><li>1か月単位の変形労働時間制</li><li>1年単位の変形労働時間制</li><li>フレックスタイム制</li></ul>
+<p class="modoru"><a href="#mokuji">機能の一覧へ戻る</a></p></section>
+<section class="ki" id="shinsei"><h2>申請と承認</h2>
+<div class="bun"><p>従業員から届いた休暇、残業、<span class="nwp">打刻修正の</span>申請を、<span class="nwp">管理画面で</span><span class="nwp">承認します。</span><span class="nwp">承認する</span>人は<span class="nwp">部署ごとに</span>設定できます。</p><p>打刻を修正すると、修正した<span class="nwp">内容と</span><span class="nwp">承認者の</span><span class="nwp">名前が</span>履歴に<span class="nwp">残るので、</span><span class="nwp">あとから</span><span class="nwp">経緯を</span>確認できます。</p></div>
+<figure class="pc-dake"><picture><source media="screen and (max-width: 999px)" srcset="img/k_shinsei_m.webp 1x, img/k_shinsei_m-2x.webp 2x" width="800" height="489"><img src="img/k_shinsei.webp" srcset="img/k_shinsei.webp 1x, img/k_shinsei-2x.webp 2x" width="872" height="489" alt="未承認の申請7件の一覧と、修正前と修正後の時刻が並ぶ打刻修正の承認画面"></picture></figure>
+<figure class="sp-zu"><img src="img/k_shinsei_sp.webp" srcset="img/k_shinsei_sp.webp 1x, img/k_shinsei_sp-3x.webp 3x" width="342" height="270" alt="未承認の申請が並ぶ一覧"></figure>
+<figure class="sp-zu"><img src="img/k_shusei_sp.webp" srcset="img/k_shusei_sp.webp 1x, img/k_shusei_sp-3x.webp 3x" width="342" height="383" alt="修正前と修正後の時刻が並ぶ打刻修正の承認画面"></figure>
+<p class="modoru"><a href="#mokuji">機能の一覧へ戻る</a></p></section>
+<section class="ki" id="jogen"><h2>残業時間の<span class="nwp">上限アラート</span></h2>
+<div class="bun"><p>1か月の残業時間が上限の8割<span class="nwp">（月45時間なら</span><span class="nwp">36時間）を</span><span class="nwp">超えると、</span><span class="nwp">一覧の</span><span class="nwp">数字に</span><span class="nwp">色が</span><span class="nwp">付きます。</span><span class="nwp">上限を</span><span class="nwp">超えた</span><span class="nwp">従業員も</span><span class="nwp">同じ</span><span class="nwp">一覧で</span>確認できます。</p><p>年360時間の上限までの残り時間も、年度の合計と並べて確認できます。<span class="nwp">年度の</span>合計は、36協定の起算月から毎月の残業時間を足した値です。<span class="nwp">起算月は</span>会社ごとに設定できます。</p><p>対象期間が3か月を超える<span class="nwp">1年単位の</span><span class="nwp">変形労働時間</span><span class="nwp">制や、</span><span class="nwp">自動車の</span><span class="nwp">運転の</span><span class="nwp">業務など、</span><span class="nwp">上限が</span><span class="nwp">異なる場合にも</span><span class="nwp">対応しています。</span></p></div>
+<figure><picture><source media="screen and (max-width: 767px)" srcset="img/k_jogen_sp.webp 1x, img/k_jogen_sp-3x.webp 3x" width="342" height="258"><source media="screen and (max-width: 999px)" srcset="img/k_jogen_m.webp 1x, img/k_jogen_m-2x.webp 2x" width="800" height="351"><img src="img/k_jogen.webp" srcset="img/k_jogen.webp 1x, img/k_jogen-2x.webp 2x" width="872" height="351" alt="12月の残業時間が36時間を超えた2名に色が付き、年度の合計と360時間までの残りが並ぶ一覧"></picture></figure>
+<p class="chu">※画面の例は起算月が4月の場合です。</p>
+<p class="chu">※一覧に表示されるのは、1か月と<span class="nwp">1年の</span><span class="nwp">残業時間です。</span><span class="nwp">休日労働を</span><span class="nwp">含めた合計と</span><span class="nwp"><span class="nw">2〜6か</span>月の</span><span class="nwp">平均は、</span><span class="nwp">CSVで</span><span class="nwp">出力した</span><span class="nw">集計をもとに</span>ご確認ください。</p>
+<p class="chu">※上限に近づいた従業員は、<span class="nwp">管理画面の</span><span class="nwp">一覧で</span><span class="nwp">ご確認ください。</span><span class="nwp">メールでの</span><span class="nwp">通知には</span><span class="nwp">対応していません。</span></p>
+<p class="modoru"><a href="#mokuji">機能の一覧へ戻る</a></p></section>
+<section class="ki" id="yukyu"><h2>年次有給休暇管理簿</h2>
+<div class="bun"><p>有給休暇の基準日、日数、<span class="nwp">時季を</span><span class="nwp">従業員ごとに</span><span class="nwp">記載した</span><span class="nwp">管理簿を、</span><span class="nwp">PDFで</span><span class="nwp">出力する</span><span class="nwp">機能です。</span><span class="nwp"><span class="nw">年10日以上</span>の</span><span class="nwp">有給休暇を</span><span class="nwp">付与した</span><span class="nwp">従業員のうち、</span><span class="nwp">取得が</span><span class="nwp">5日に</span><span class="nwp">満たない</span><span class="nwp">従業員も</span><span class="nwp">確認できます。</span><span class="nw">年5日の</span><span class="nwp">取得期限まで</span><span class="nw">3か月以内に</span><span class="nwp">なると、</span><span class="nwp">その従業員の</span><span class="nwp">行に</span>色が付きます。</p></div>
+<figure><picture><source media="screen and (max-width: 767px)" srcset="img/k_yukyu_sp.webp 1x, img/k_yukyu_sp-3x.webp 3x" width="342" height="297"><source media="screen and (max-width: 999px)" srcset="img/k_yukyu_m.webp 1x, img/k_yukyu_m-2x.webp 2x" width="800" height="427"><img src="img/k_yukyu.webp" srcset="img/k_yukyu.webp 1x, img/k_yukyu-2x.webp 2x" width="872" height="407" alt="年5日の取得期限が近い2名の行に色が付いた年次有給休暇管理簿"></picture></figure>
+<p class="modoru"><a href="#mokuji">機能の一覧へ戻る</a></p></section>
+<section class="ki" id="csv"><h2><span class="nwp">給与計算ソフト用の</span><wbr><span class="nw">CSV出力</span></h2>
+<div class="yoko"><div class="bun"><p>確定した1か月分の集計を、<span class="nwp">CSV形式の</span><span class="nwp">ファイルで</span><span class="nwp">出力します。</span>日ごとの<span class="nwp">出勤と</span>退勤の時刻も、<span class="nwp">CSVで</span>出力できます。</p><p>出力する列の順番と項目名を<span class="nwp">給与計算ソフトに</span><span class="nwp">合わせて</span>おけば、<span class="nwp">毎月</span><span class="nwp">同じ</span><span class="nwp">形式のまま</span><span class="nwp">取り込めます。</span></p><p>時間外のうち月60時間を超えた分は、<span class="nwp">別の</span>項目に分けて出力できます。</p></div>
+<figure><picture><source media="screen and (max-width: 767px)" srcset="img/k_csv_sp.webp 1x, img/k_csv_sp-3x.webp 3x" width="342" height="246"><img src="img/k_csv.webp" srcset="img/k_csv.webp 1x, img/k_csv-2x.webp 2x" width="416" height="366" alt="出力する項目の順番と名前を決めるCSV出力の設定画面"></picture></figure></div>
+<p class="modoru"><a href="#mokuji">機能の一覧へ戻る</a></p></section>
+<section class="ki" id="fuyo"><h2>有給休暇の自動付与</h2><p class="op">オプション<span class="nwp">（1名につき月額110円・税込）</span></p>
+<div class="yoko"><div class="bun"><p>入社日、勤続年数、<span class="nwp">出勤率から</span><span class="nwp">付与日数を</span><span class="nwp">計算し、</span><span class="nwp">従業員ごとに</span><span class="nwp">有給休暇を</span><span class="nwp">付与します。</span></p><p>週の勤務日数が少ない<span class="nwp">パートの</span><span class="nwp">従業員にも、</span><span class="nwp">勤務日数に</span><span class="nwp">応じて</span>付与します。</p><p>オプションを利用しない場合は、<span class="nwp">管理者が</span><span class="nwp">付与日数を</span>入力します。</p></div>
+<figure><picture><source media="screen and (max-width: 767px)" srcset="img/k_fuyo_sp.webp 1x, img/k_fuyo_sp-3x.webp 3x" width="342" height="235"><img src="img/k_fuyo.webp" srcset="img/k_fuyo.webp 1x, img/k_fuyo-2x.webp 2x" width="416" height="352" alt="週の勤務日数と勤続年数から計算した付与日数が並ぶ、有給休暇の一覧"></picture></figure></div>
+<p class="modoru"><a href="#mokuji">機能の一覧へ戻る</a></p></section>
+<section class="ki" id="shift"><h2>シフト作成</h2><p class="op">オプション<span class="nwp">（1名につき月額110円・税込）</span></p>
+<div class="bun"><p>管理者が従業員の希望休を<span class="nwp">登録し、</span><span class="nwp">「希望休を反映」を</span><span class="nwp">選ぶと、</span><span class="nwp">シフト表に</span><span class="nw">休みとして</span><span class="nwp">入ります。</span>早番、遅番、<span class="nwp">夜勤の</span><span class="nwp">ある</span><span class="nwp">部署では、</span><span class="nwp">希望休を</span><span class="nwp">確認しながら</span><span class="nw">1か月分の</span><span class="nwp">勤務を</span><span class="nwp">割り当てられます。</span></p></div>
+<figure><picture><source media="screen and (max-width: 767px)" srcset="img/k_shift_sp.webp 1x, img/k_shift_sp-3x.webp 3x" width="342" height="326"><source media="screen and (max-width: 999px)" srcset="img/k_shift_m.webp 1x, img/k_shift_m-2x.webp 2x" width="800" height="467"><img src="img/k_shift.webp" srcset="img/k_shift.webp 1x, img/k_shift-2x.webp 2x" width="872" height="467" alt="製造2係の早番、遅番、夜勤と希望休を並べたシフト表"></picture></figure>
+<p class="modoru"><a href="#mokuji">機能の一覧へ戻る</a></p></section>
+<section class="ki" id="jugyoin"><h2>従業員の画面</h2>
+<div class="bun"><p>アプリを開くと打刻画面が<span class="nwp">表示され、</span><span class="nwp">申請と</span><span class="nwp">履歴の</span>画面に<span class="nwp">切り替えられます。</span><span class="nwp">スマートフォンを</span>使わない<span class="nwp">従業員は、</span>パソコンの<span class="nwp">ブラウザから</span><span class="nwp">申請を</span><span class="nwp">送り、</span><span class="nwp">履歴を</span>確認できます。</p></div>
+<div class="sannin">
+<div><picture><source media="screen and (max-width: 767px)" srcset="img/k_tel_dakoku_sp.webp 1x, img/k_tel_dakoku_sp-3x.webp 3x" width="272" height="444"><img src="img/k_tel_dakoku.webp" srcset="img/k_tel_dakoku.webp 1x, img/k_tel_dakoku-2x.webp 2x" width="272" height="504" alt="現在の時刻と出勤・退勤のボタンが並ぶ、スマートフォンの打刻画面"></picture><h3>打刻</h3><p>現在の時刻と、<span class="nwp">出勤・退勤の</span>ボタンが並ぶ画面です。<span class="nwp">表示は</span>英語にも変更できます。</p></div>
+<div><picture><img src="img/k_tel_shinsei.webp" srcset="img/k_tel_shinsei.webp 1x, img/k_tel_shinsei-2x.webp 2x" width="272" height="504" alt="退勤の打刻漏れを修正する、スマートフォンの申請画面"></picture><h3>申請</h3><p>有給休暇の取得、早出や<span class="nwp">残業、</span><span class="nwp">打刻の</span><span class="nwp">修正は、</span><span class="nwp">この画面から</span><span class="nwp">申請します。</span><span class="nwp">休暇を</span><span class="nwp">申請するときは、</span><span class="nwp">有給休暇の</span><span class="nwp">残りの</span><span class="nwp">日数も</span><span class="nwp">確認できます。</span><span class="nwp">退勤の</span><span class="nwp">打刻漏れに</span><span class="nwp">気づいたときも、</span><span class="nwp">正しい</span><span class="nwp">時刻を</span><span class="nwp">入力して</span><span class="nwp">送信すれば</span><span class="nwp">申請は完了です。</span></p></div>
+<div><picture><source media="screen and (max-width: 767px)" srcset="img/k_tel_rireki_sp.webp 1x, img/k_tel_rireki_sp-3x.webp 3x" width="272" height="332"><img src="img/k_tel_rireki.webp" srcset="img/k_tel_rireki.webp 1x, img/k_tel_rireki-2x.webp 2x" width="272" height="504" alt="日ごとの出勤と退勤の時刻が並ぶ、スマートフォンの履歴画面"></picture><h3>履歴</h3><p>日ごとの出勤と退勤の時刻、<span class="nwp">申請の</span><span class="nwp">内容と</span>承認の<span class="nwp">結果を</span><span class="nwp">確認する画面です。</span></p></div>
+</div>
+<p class="modoru"><a href="#mokuji">機能の一覧へ戻る</a></p></section>
+<section class="ki" id="data"><h2>データの保存と安全対策</h2>
+<div class="bun"><p>打刻データは国内の<span class="nwp">データセンターに</span><span class="nwp">保管し、</span><span class="nwp">保存時も</span><span class="nwp">通信時も</span><span class="nwp">暗号化しています。</span><span class="nwp">バックアップは</span><span class="nwp"><span class="nw">1日1回</span>です。</span><span class="nwp">管理画面の</span><span class="nwp">ログインは</span><span class="nwp">担当者ごとに</span><span class="nwp">発行でき、</span><span class="nwp">メールに</span>届く<span class="nwp">確認コードを</span><span class="nwp">使った</span><span class="nwp">2段階認証も</span><span class="nwp">設定できます。</span></p><p>契約中の打刻データの<span class="nwp">保存期間は、</span><span class="nwp">締め日から</span><span class="nwp">5年間です。</span><span class="nwp">年次有給休暇管理簿と</span><span class="nwp">申請の</span><span class="nwp">履歴も、</span><span class="nwp">契約中は</span><span class="nwp">5年間保存します。</span><span class="nwp">ほかの</span><span class="nwp">勤怠システムから</span><span class="nwp">切り替える場合は、</span><span class="nwp">過去5年分までの</span><span class="nwp">データを、</span><span class="nwp">CSVなどから</span>無料で<span class="nwp">取り込みます。</span></p></div>
+</section>
+</div></div>
+<section class="setsu men"><div class="haba"><h2>料金・<span class="nw">導入の流れ・</span><wbr>導入事例</h2>
+<p class="annai"><a class="tsugi" href="ryokin.html">従業員数から月額を計算する</a><a class="tsugi" href="nagare.html">申し込みから本契約までの流れを見る</a><a class="tsugi" href="jirei-oigawa.html">製造業の導入事例を見る</a></p>
+</div></section>
+<section class="obi" id="trial"><div class="haba">
+<div><h2><span class="nw">30日間</span>の<span class="nwp">無料トライアル</span></h2>
+<p class="bun">初期設定が完了した日から<span class="nw">30日間</span>、<span class="nwp">オプションを</span><span class="nwp">含む</span><span class="nwp">すべての</span><span class="nwp">機能を</span><span class="nwp">無料で</span><span class="nwp">お試しいただけます。</span><span class="nwp">クレジットカードの</span><span class="nwp">登録は</span><span class="nwp">不要です。</span><span class="nwp">無料トライアルの</span><span class="nwp">終了後、</span><span class="nwp">自動で</span><span class="nwp">課金されることは</span>ありません。</p></div>
+<p class="oshi"><a class="btn dai" href="moushikomi.html">無料で試してみる</a><a href="moushikomi.html?kibou=shiryo">資料請求</a></p>
+</div></section>
+</main>
+<footer class="ashi"><div class="haba">
+<div class="ashi-ue">
+<div class="ashi-kaisha"><p class="logo">ハカル勤怠</p><p>ハカルワークス株式会社</p><p>東京都千代田区○○0-0-0</p></div>
+<nav aria-label="フッター"><ul><li><a href="kino.html">機能</a></li><li><a href="ryokin.html">料金</a></li><li><a href="jirei.html">導入事例</a></li><li><a href="nagare.html">導入の流れ</a></li></ul><ul><li><a href="shitsumon.html">よくある質問</a></li><li><a href="horei.html">法令への対応</a></li><li><a href="oshirase.html">お知らせ</a></li><li><a href="moushikomi.html">資料請求・無料トライアル</a></li></ul><ul><li><a href="kaisha.html">会社概要</a></li><li><a href="kiyaku.html">利用規約</a></li><li><a href="kojin.html">個人情報の取扱い</a></li><li><a href="credits.html">写真について</a></li></ul></nav>
+<div class="ashi-tel"><p>お電話でのお問い合わせ</p><p class="tel"><a href="tel:0300000000">03-0000-0000</a></p><p>平日9:00〜18:00</p></div>
+</div>
+<div class="ashi-shita"><p>ハカル勤怠は架空のサービスです。会社名・人名・数字はすべて架空で、このサイトは制作の見本です。</p><p><span class="nw">サイト制作：常夜燈</span></p></div>
+</div></footer>
+<script src="js/site.js"></script>
 </body>
 </html>

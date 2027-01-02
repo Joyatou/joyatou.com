@@ -1,108 +1,48 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>お知らせ｜ハカル勤怠</title>
-  <meta name="description" content="ハカル勤怠の新しい機能と、お問い合わせ窓口の休業日についてのお知らせです。">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;display=swap">
-  <link rel="stylesheet" href="css/site.css">
-  <script>document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お知らせ｜ハカル勤怠</title>
+<meta name="description" content="ハカル勤怠の新しい機能と、お問い合わせ窓口の休業日についてのお知らせです。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E6E6E6">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/shita.css">
+<style>@supports not (word-break:auto-phrase){.nwp{white-space:nowrap}}</style>
 </head>
-<body class="kasou">
-  <header class="atama">
-    <div class="waku">
-      <a class="na" href="index.html">ハカル勤怠</a>
-      <nav class="menu" aria-label="メニュー">
-          <a href="kino.html">機能</a>
-          <a href="ryokin.html">料金</a>
-          <a href="jirei.html">導入事例</a>
-          <a href="nagare.html">導入の流れ</a>
-          <a href="shitsumon.html">よくある質問</a>
-      </nav>
-      <a class="keika" href="index.html#kinmu" hidden><i></i><b>出勤中</b><span class="keika-na">勤務時間</span><span class="keika-ji" data-kiroku="jikan"></span></a>
-      <div class="atama-btn">
-        <a class="btn" href="moushikomi.html?kibou=shiryo">資料請求</a>
-        <a class="btn ki" href="moushikomi.html">無料で試してみる</a>
-      </div>
-      <a class="btn ki atama-ko" href="moushikomi.html">無料で試す</a>
-      <button class="hiraku" type="button" aria-haspopup="dialog">メニュー</button>
-      <noscript><a class="hiraku" href="#menu-shita">メニュー</a></noscript>
-    </div>
-  </header>
-  <dialog class="zenmen" aria-label="メニュー">
-    <div class="zenmen-atama">
-      <a class="na" href="index.html">ハカル勤怠</a>
-      <button class="tojiru" type="button">閉じる</button>
-    </div>
-    <nav aria-label="メニュー">
-        <a href="kino.html">機能</a>
-        <a href="ryokin.html">料金</a>
-        <a href="jirei.html">導入事例</a>
-        <a href="nagare.html">導入の流れ</a>
-        <a href="shitsumon.html">よくある質問</a>
-    </nav>
-    <a class="btn ki" href="moushikomi.html">無料で試してみる</a>
-    <a class="btn" href="moushikomi.html?kibou=shiryo">資料請求</a>
-    <div class="zenmen-ato">
-      <p class="sho">お電話でのお問い合わせ</p>
-      <p class="denwa"><a href="tel:0300000000">03-0000-0000</a></p>
-      <p class="sho">平日9:00〜18:00</p>
-      <p class="saki"><a class="tri" href="kaisha.html">会社概要</a></p>
-    </div>
-  </dialog>
-  <main>
-    <section class="shirase-ran">
-      <div class="waku masu">
-        <h1 class="hidari4">お知らせ</h1>
-        <ul class="shirase migi8">
-          <li><a href="oshirase-6.html"><time datetime="2026-12-25">2026.12.25</time><span>新しい<span class="nwp">年度の</span><span class="nwp">会社カレンダーを</span><span class="nwp">登録できるようになりました</span></span></a></li>
-          <li><a href="oshirase-5.html"><time datetime="2026-12-18">2026.12.18</time><span>年末年始のお問い合わせ<span class="nwp">窓口の</span><span class="nwp">休業について</span><span class="nw">（12月29日〜1月3日）</span></span></a></li>
-          <li><a href="oshirase-4.html"><time datetime="2026-11-10">2026.11.10</time><span>「残業時間」の画面に、年度の合計を表示できるようになりました</span></a></li>
-          <li><a href="oshirase-3.html"><time datetime="2026-08-12">2026.08.12</time><span><span class="ku">シフト作成画面で</span><span class="ku">従業員の希望休を</span><span class="ku">反映できるようになりました</span></span></a></li>
-          <li><a href="oshirase-2.html"><time datetime="2026-07-01">2026.07.01</time><span>年次有給休暇管理簿を<span class="nwp">PDFで</span><span class="nwp">出力できるようになりました</span></span></a></li>
-          <li><a href="oshirase-1.html"><time datetime="2026-06-02">2026.06.02</time><span>打刻画面の<span class="nwp">表示を</span><span class="nwp">英語に</span><span class="nwp">変更できるようになりました</span></span></a></li>
-        </ul>
-      </div>
-    </section>
-  </main>
-  <footer class="ashi">
-    <div class="waku">
-      <div class="masu">
-        <div class="ashi-kaisha">
-          <p class="na">ハカル勤怠</p>
-          <p class="sho">ハカルワークス株式会社</p>
-          <p class="sho">東京都千代田区○○0-0-0</p>
-          <p class="sho">03-0000-0000（平日9:00〜18:00）</p>
-        </div>
-        <nav class="ashi-link" id="menu-shita" aria-label="フッター">
-          <ul>
-            <li><a href="kino.html">機能</a></li>
-            <li><a href="ryokin.html">料金</a></li>
-            <li><a href="jirei.html">導入事例</a></li>
-            <li><a href="nagare.html">導入の流れ</a></li>
-            <li><a href="shitsumon.html">よくある質問</a></li>
-            <li><a href="horei.html">法令への対応</a></li>
-            <li><a href="oshirase.html">お知らせ</a></li>
-            <li><a href="moushikomi.html">資料請求・無料トライアル</a></li>
-            <li><a href="kaisha.html">会社概要</a></li>
-            <li><a href="kiyaku.html">利用規約</a></li>
-            <li><a href="kojin.html">個人情報の取扱い</a></li>
-          </ul>
-        </nav>
-      </div>
-      <div class="ashi-chu sho">
-        <p>ハカル勤怠は架空のサービスです。<span class="nwp">会社名・人名・数字は</span>すべて架空で、<span class="nwp">このサイトは</span>制作の見本です。</p>
-        <p>サイト制作：常夜燈</p>
-        <p>© ハカルワークス株式会社</p>
-      </div>
-    </div>
-  </footer>
-  <script src="js/site.js"></script>
+<body>
+<header class="atama">
+  <a class="logo" href="index.html">ハカル勤怠</a>
+  <nav class="menu" aria-label="メニュー"><a href="kino.html">機能</a><a href="ryokin.html">料金</a><a href="jirei.html">導入事例</a><a href="nagare.html">導入の流れ</a><a href="shitsumon.html">よくある質問</a></nav>
+  <a class="shiryo" href="moushikomi.html?kibou=shiryo">資料請求</a>
+  <a class="btn cta" href="moushikomi.html">無料で試してみる</a>
+  <details class="sp-menu"><summary><span class="aku">メニュー</span><span class="tojiru">閉じる</span></summary><nav aria-label="メニュー"><a href="kino.html">機能</a><a href="ryokin.html">料金</a><a href="jirei.html">導入事例</a><a href="nagare.html">導入の流れ</a><a href="shitsumon.html">よくある質問</a><a href="moushikomi.html?kibou=shiryo">資料請求</a></nav></details>
+</header>
+<main class="shita">
+<section class="setsu men kashira"><div class="haba">
+<nav class="pan" aria-label="現在の場所"><ol><li><a href="index.html">トップ</a></li><li aria-current="page">お知らせ</li></ol></nav>
+<h1>お知らせ</h1>
+</div></section>
+<section class="setsu"><div class="haba"><ul class="oshirase"><li><time datetime="2026-12-25">2026.12.25</time><a href="oshirase-6.html">新しい年度の会社カレンダーを登録できるようになりました</a></li><li><time datetime="2026-12-18">2026.12.18</time><a href="oshirase-5.html">年末年始のお問い合わせ窓口の休業について（12月29日〜1月3日）</a></li><li><time datetime="2026-11-10">2026.11.10</time><a href="oshirase-4.html">「残業時間」の画面に、年度の合計を表示できるようになりました</a></li><li><time datetime="2026-08-12">2026.08.12</time><a href="oshirase-3.html">シフト作成画面で従業員の希望休を反映できるようになりました</a></li><li><time datetime="2026-07-01">2026.07.01</time><a href="oshirase-2.html">年次有給休暇管理簿をPDFで出力できるようになりました</a></li><li><time datetime="2026-06-02">2026.06.02</time><a href="oshirase-1.html">打刻画面の表示を英語に変更できるようになりました</a></li></ul></div></section>
+<section class="obi" id="trial"><div class="haba">
+<div><h2><span class="nw">30日間</span>の<span class="nwp">無料トライアル</span></h2>
+<p class="bun">初期設定が完了した日から<span class="nw">30日間</span>、<span class="nwp">オプションを</span><span class="nwp">含む</span><span class="nwp">すべての</span><span class="nwp">機能を</span><span class="nwp">無料で</span><span class="nwp">お試しいただけます。</span><span class="nwp">クレジットカードの</span><span class="nwp">登録は</span><span class="nwp">不要です。</span><span class="nwp">無料トライアルの</span><span class="nwp">終了後、</span><span class="nwp">自動で</span><span class="nwp">課金されることは</span>ありません。</p></div>
+<p class="oshi"><a class="btn dai" href="moushikomi.html">無料で試してみる</a><a href="moushikomi.html?kibou=shiryo">資料請求</a></p>
+</div></section>
+</main>
+<footer class="ashi"><div class="haba">
+<div class="ashi-ue">
+<div class="ashi-kaisha"><p class="logo">ハカル勤怠</p><p>ハカルワークス株式会社</p><p>東京都千代田区○○0-0-0</p></div>
+<nav aria-label="フッター"><ul><li><a href="kino.html">機能</a></li><li><a href="ryokin.html">料金</a></li><li><a href="jirei.html">導入事例</a></li><li><a href="nagare.html">導入の流れ</a></li></ul><ul><li><a href="shitsumon.html">よくある質問</a></li><li><a href="horei.html">法令への対応</a></li><li><a href="oshirase.html">お知らせ</a></li><li><a href="moushikomi.html">資料請求・無料トライアル</a></li></ul><ul><li><a href="kaisha.html">会社概要</a></li><li><a href="kiyaku.html">利用規約</a></li><li><a href="kojin.html">個人情報の取扱い</a></li><li><a href="credits.html">写真について</a></li></ul></nav>
+<div class="ashi-tel"><p>お電話でのお問い合わせ</p><p class="tel"><a href="tel:0300000000">03-0000-0000</a></p><p>平日9:00〜18:00</p></div>
+</div>
+<div class="ashi-shita"><p>ハカル勤怠は架空のサービスです。会社名・人名・数字はすべて架空で、このサイトは制作の見本です。</p><p><span class="nw">サイト制作：常夜燈</span></p></div>
+</div></footer>
+<script src="js/site.js"></script>
 </body>
 </html>
