@@ -1,62 +1,39 @@
 (() => {
-  const root = document.documentElement;
   const button = document.querySelector(".menu-button");
   const menu = document.getElementById("menu");
+  const wide = matchMedia("(min-width: 1024px)");
   const behind = document.querySelectorAll("main, .site-footer");
-  const links = [...menu.querySelectorAll("a")];
-
-  button.setAttribute("role", "button");
-  button.setAttribute("aria-controls", "menu");
 
   const setOpen = (open) => {
-    menu.hidden = !open;
-    root.classList.toggle("menu-open", open);
+    menu.classList.toggle("hiraku", open);
     button.setAttribute("aria-expanded", String(open));
-    button.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+    button.textContent = open ? "閉じる" : "メニュー";
     behind.forEach((element) => {
       element.inert = open;
     });
   };
 
-  const toggle = () => {
-    const open = menu.hidden;
-    setOpen(open);
-    (open ? links[0] : button).focus();
-  };
-
+  button.setAttribute("role", "button");
+  button.setAttribute("aria-controls", "menu");
   button.addEventListener("click", (event) => {
     event.preventDefault();
-    toggle();
+    setOpen(!menu.classList.contains("hiraku"));
   });
-
   // リンクのままではスペースキーが画面を送ってしまう。
   button.addEventListener("keydown", (event) => {
     if (event.key === " ") {
       event.preventDefault();
-      toggle();
+      button.click();
     }
   });
-
   document.addEventListener("keydown", (event) => {
-    if (menu.hidden) return;
-    if (event.key === "Escape") {
-      toggle();
-      return;
-    }
-    if (event.key !== "Tab") return;
-
-    const last = links[links.length - 1];
-    if (event.shiftKey && document.activeElement === button) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
+    if (event.key === "Escape" && menu.classList.contains("hiraku")) {
+      setOpen(false);
       button.focus();
     }
   });
-
-  // 開いたまま別のページへ進み、戻るボタンで復元された時に閉じておく。
+  // 開いたまま画面を広げると、後ろの本文が押せないまま残る。
+  wide.addEventListener("change", () => setOpen(false));
   window.addEventListener("pageshow", () => setOpen(false));
-
-  setOpen(false);
 })();
+
